@@ -6,12 +6,12 @@
 
 ## 目录结构
 
-- `index.html`、`features.html`、`download.html`、`docs.html`、`roadmap.html`、`plan.html`、`development.html`：中文页面（仓库根目录，构建产物）
+- `index.html`、`features.html`、`download.html`、`docs.html`、`roadmap.html`、`progress.html`、`development.html`：中文页面（仓库根目录，构建产物）
 - `en/`：英文页面（构建产物）
 - `404.html`：双语 404 页（构建产物）
 - `content/zh-CN/`、`content/en/`：各页正文片段（要改页面文字就改这里）
-- `i18n/zh-CN.json`、`i18n/en.json`：导航、标题、侧栏、页脚等公共文字，以及计划页的英文任务名对照
-- `plan/symcpp-module-plan.xml`：逐模块工程计划的 Microsoft Project XML（MSPDI），`plan.html` 的任务列表与甘特图由它生成
+- `i18n/zh-CN.json`、`i18n/en.json`：导航、标题、侧栏、页脚等公共文字，以及接口进度页的说明文字
+- `progress/interfaces.json`：接口进度数据源：每个接口的上游对照路径、C++ 实现路径、状态（`todo` / `active` / `done`）和依赖列表；`progress.html` 的依赖图与接口列表由它生成，列表按依赖 DAG 自动拓扑排序（从上到下）
 - `tools/build.py`：静态站点生成脚本（只用 Python 3 标准库）
 - `site.css`：沿用原 SymPy 配色（深绿 `#3B5526`、浅绿 `#81B953`、灰底白卡片）的纯 CSS 样式
 
@@ -19,7 +19,7 @@
 
 直接用浏览器打开根目录的 `index.html` 即可，所有资源都使用相对路径，部署在 GitHub Pages 的子路径下（如 `https://cream-cn.github.io/symc3page/`）也不会丢样式。
 
-改动 `content/`、`i18n/`、`plan/` 或 `site.css` 后重新生成：
+改动 `content/`、`i18n/`、`progress/` 或 `site.css` 后重新生成：
 
 ```
 python3 tools/build.py
@@ -32,7 +32,9 @@ python3 tools/build.py
 3. 在 `tools/build.py` 的 `LANGS` 表里加一行 `{"code": "<语言代码>", "out": "<语言代码>", "root": "../"}`；
 4. 运行 `python3 tools/build.py`。
 
-计划页里的任务名翻译放在该语言 JSON 的 `plan_names`（没有翻译的条目会退回显示中文原名，构建脚本会在英文输出仍有中文时给出提示）。
+`progress/interfaces.json` 里各接口的 `name` 和 `summary` 按语言代码存放（如 `zh-CN`、`en`）；英文输出里若仍有中文，构建脚本会给出提示并返回非零退出码。
+
+**维护约定：**每次更新 SymC++ 代码（开始或完成一个接口）时，都要同步修改 `progress/interfaces.json` 中的 `status`，再运行 `python3 tools/build.py` 重新生成页面。不要写具体日期，进度只以接口状态为准。
 
 ## 部署
 

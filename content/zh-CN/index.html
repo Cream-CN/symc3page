@@ -13,7 +13,7 @@
 </ul>
 
 <h2>接口大概长什么样</h2>
-<p>下面是计划中的写法（接口草案；主代码仓库为 <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，目前仍在整理，尚未发布头文件）：</p>
+<p>下面是计划中的写法（接口草案；主代码仓库为 <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，目前尚未对外发布正式版本）：</p>
 <pre><code>#include &lt;symcpp/symcpp.h&gt;
 #include &lt;iostream&gt;
 
@@ -26,4 +26,4 @@ int main() {
 <p>同时会提供一套纯 C 接口（<code>sym_expr_t</code> 不透明句柄加函数），方便嵌进 C 工程，或者给别的语言做绑定。</p>
 
 <h2>现在进展到哪了</h2>
-<p>说实话：还在起步阶段。工程骨架、模块划分和排期正在整理，各计算模块尚未完成移植，暂时也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，逐模块的排期、工期与进程图见<a href="plan.html">计划</a>，逐模块的清单和完成状态见<a href="features.html">功能与模块</a>。</p>
+<p>说实话：还在起步阶段。工程骨架已经搭好，第一批 core 基础、打印与 C 接口的代码已写入工作树并通过 C++14 编译，正在做 golden 对拍；尚未发布正式版本，也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，各接口按依赖 DAG 排列的状态见<a href="progress.html">接口进度</a>，逐模块的清单见<a href="features.html">功能与模块</a>。</p>

@@ -355,94 +355,120 @@ tr:nth-child(even) td {
   font-size: 12px;
 }
 
-/* ---- plan page: stats, milestone table, task list ---- */
+/* ---- interface progress page ---- */
 
-table.plan-stats th {
-  width: 150px;
+.rule {
+  background: #f6f9f2;
+  border: 1px solid #c5d4b8;
+  border-left: 4px solid #3B5526;
+  padding: 7px 10px;
+  margin: 10px 0;
+  font-size: 12px;
 }
 
-table.plan-stats td {
+table.progress-stats th {
+  width: 88px;
   white-space: nowrap;
 }
 
-table.plan-ms th {
-  width: auto;
+table.progress-stats td {
+  white-space: nowrap;
+  font-weight: bold;
+  text-align: center;
 }
 
-.plan-table td,
-.plan-ms td,
-.plan-stats td {
-  word-wrap: break-word;
+td.p-done { color: #3B5526; }
+td.p-active { color: #4c7a1e; }
+td.p-todo { color: #777777; }
+
+.progress-count {
+  font-size: 12px;
+  color: #333333;
 }
 
-.plan-table {
+.progress-table {
   table-layout: fixed;
 }
 
-.plan-table th {
+.progress-table th {
   font-size: 12px;
 }
 
-.plan-table td,
-.plan-table th {
+.progress-table td,
+.progress-table th {
   padding: 4px 6px;
+  word-wrap: break-word;
 }
 
-.plan-table tr.grp td {
-  padding: 6px 6px;
-}
-
-.plan-table td.wbs,
-.plan-table td.dur,
-.plan-table td.date,
-.plan-table td.pred,
-.plan-table td.owner {
+.progress-table td.seq {
+  color: #555555;
+  text-align: right;
   white-space: nowrap;
 }
 
-.plan-table td.wbs {
-  color: #555555;
-}
-
-.plan-table td.dur {
-  text-align: right;
-}
-
-.plan-table td.owner {
+.progress-table td.ident code {
   font-size: 11px;
-}
-
-.plan-table td.name {
-  font-family: Consolas, "Courier New", "Microsoft YaHei", monospace;
-  font-size: 12px;
-}
-
-.plan-table tr.grp td {
-  background: #3B5526;
-  color: #ffffff;
   font-weight: bold;
-  border-color: #2c411d;
-  padding: 6px 8px;
 }
 
-.plan-table tr.grpnote td {
-  background: #eef3ea;
+.progress-table .iname {
   color: #444444;
   font-size: 11px;
-  border-color: #d6e2cc;
 }
 
-.plan-table tr.mile td {
+.progress-table td.path code {
+  font-size: 10px;
+  word-break: break-all;
+  background: none;
+  padding: 0;
+}
+
+.progress-table td.deps {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.progress-table td.summary {
+  font-size: 11px;
+}
+
+.progress-table tr.prow-done td {
   background: #f6f9f2;
 }
 
-.plan-table tr.mile td.name {
-  color: #2F5E1E;
-  font-weight: bold;
+.progress-table tr.prow-active td {
+  background: #f1f8ea;
 }
 
-.plan-table tr.mile td.dur {
-  color: #777777;
+.progress-table tr.prow-todo td {
+  background: #ffffff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 5px;
+  font-size: 11px;
+  white-space: nowrap;
+  border: 1px solid #9aa78f;
+}
+
+.badge-done {
+  background: #3B5526;
+  border-color: #2c411d;
+  color: #ffffff;
+}
+
+.badge-active {
+  background: #81B953;
+  border-color: #3B5526;
+  color: #ffffff;
+}
+
+.badge-todo {
+  background: #fbfbf8;
+  border-color: #b5b5b5;
+  color: #555555;
 }
 
 .scroll {
@@ -450,80 +476,36 @@ table.plan-ms th {
   overflow-x: auto;
 }
 
-/* ---- plan page: Gantt chart (inline SVG) ---- */
+/* ---- interface DAG (inline SVG) ---- */
 
-.gantt {
+.dag {
   margin: 8px 0 14px 0;
   overflow-x: auto;
 }
 
-.gantt svg {
+.dag svg {
   display: block;
-  font-family: Verdana, Arial, "Microsoft YaHei", sans-serif;
+  font-family: Consolas, "Courier New", "Microsoft YaHei", monospace;
 }
 
-.gantt text {
-  fill: #333333;
+.dag .edge {
+  fill: none;
+  stroke: #7a8a6a;
+  stroke-width: 1.1;
 }
 
-.gantt .yr {
-  font-size: 10px;
-  font-weight: bold;
-  fill: #3B5526;
+.dag .node text {
+  font-size: 11px;
+  pointer-events: none;
 }
 
-.gantt .mo {
-  font-size: 9px;
-  fill: #444444;
+.dag .node a {
+  text-decoration: none;
 }
 
-.gantt .rowlabel {
-  font-size: 9px;
-  fill: #333333;
-}
-
-.gantt .phase .rowlabel {
-  font-size: 10px;
-  font-weight: bold;
-  fill: #1d2b14;
-}
-
-.gantt .grid {
-  stroke: #e6e6e6;
-  stroke-width: 1;
-}
-
-.gantt .gridq {
-  stroke: #c9c9c9;
-  stroke-width: 1;
-}
-
-.gantt .gridy {
-  stroke: #8a8a8a;
-  stroke-width: 1;
-}
-
-.gantt .bar {
-  fill: #3B5526;
-}
-
-.gantt .ms {
-  fill: #81B953;
-  stroke: #3B5526;
-  stroke-width: 1;
-}
-
-.gantt .sum {
-  stroke: #222222;
-  stroke-width: 3;
-}
-
-.gantt .tri {
-  fill: #222222;
-}
-
-.gantt g.row:hover rect.bar {
-  fill: #81B953;
+.dag .node:hover rect {
+  stroke: #1d2b14;
+  stroke-width: 2;
 }
 
 @media screen and (max-width: 780px) {

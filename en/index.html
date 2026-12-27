@@ -22,7 +22,7 @@
     <li><a href="../download.html">Download</a></li>
     <li><a href="../docs.html">Docs</a></li>
     <li><a href="../roadmap.html">Roadmap</a></li>
-    <li><a href="../plan.html">Plan</a></li>
+    <li><a href="../progress.html">Interface Progress</a></li>
     <li><a href="../development.html">Development</a></li>
     </ul>
   </div>
@@ -43,7 +43,7 @@
 </ul>
 
 <h2>What the interface will look like</h2>
-<p>This is the planned usage (draft interface; the code lives in <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a> and no headers have been published yet):</p>
+<p>This is the planned usage (draft interface; the code lives in <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a> and no release has been published yet):</p>
 <pre><code>#include &lt;symcpp/symcpp.h&gt;
 #include &lt;iostream&gt;
 
@@ -56,7 +56,7 @@ int main() {
 <p>A pure C interface will also be provided (an opaque <code>sym_expr_t</code> handle plus functions), so the library can be embedded in C projects or wrapped for other languages.</p>
 
 <h2>Where things stand</h2>
-<p>Honestly: early days. The project skeleton, module breakdown and schedule are still being put together; no computational module has been ported yet, and there is nothing to download. The order of work is on the <a href="roadmap.html">Roadmap</a> page, the per-module schedule and chart are on the <a href="plan.html">Plan</a> page, and the module list with its status is under <a href="features.html">Features</a>.</p>
+<p>Honestly: early days. The project skeleton is in place, and the first batch of core, printing and C ABI interfaces is written in the working tree, compiles as C++14 and is being compared against SymPy golden cases; there is no release yet and nothing to download. The order of work is on the <a href="roadmap.html">Roadmap</a> page, the status of every interface in dependency-DAG order is on the <a href="progress.html">Interface Progress</a> page, and the module list is under <a href="features.html">Features</a>.</p>
   </div>
   <div id="sidebar">
 <div class="sidebar-card">
@@ -73,12 +73,12 @@ int main() {
 </div>
 <div class="sidebar-card">
   <h3>Recent news</h3>
-  <p><span class="date">2026-12-27</span><br>Plan page added: the per-module Project task list and Gantt chart are now on the site. The main repository is set to Cream-CN/symcpp, and English pages were added.</p><p><span class="date">2026-12-27</span><br>Homepage replaced with SymC++ content; original SymPy templates and multilingual build scripts removed.</p><p><span class="date">2026-12</span><br>C++14 route and module-by-module porting order fixed; the comparison test tool comes first.</p>
+  <p>New Interface Progress page: every interface and its status, ordered top to bottom by the dependency DAG; update it whenever the code changes. Dates are no longer shown.</p><p>The main repository is Cream-CN/symcpp, and English pages were added.</p><p>Homepage replaced with SymC++ content; original SymPy templates and multilingual build scripts removed.</p><p>C++14 route and module-by-module porting order fixed; the comparison test tool comes first.</p>
 </div>
   </div>
   </div>
   <div id="footer">
-    <p>Copyright &copy; 2026 SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
+    <p>Copyright &copy; SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
     <p>SymPy is a project of the SymPy Development Team; SymC++ is not affiliated with it. The source of this site is hosted on <a href="https://github.com/Cream-CN/symc3page">GitHub</a>; patches are welcome.</p>
     <p class="credit">By Cream-CN. Thanks to all the SymPy developers for their contributions.</p>
   </div>

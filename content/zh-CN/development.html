@@ -21,7 +21,7 @@
 <p>测试分两层：一层是从 SymPy 导出的固定用例（JSON 格式），拿 C++ 结果直接比对；另一层是随机生成的表达式树，同一份表达式同时喂给两边，一旦出现分歧就自动缩减成最小反例。随机测试发现的反例会挑出来放进固定用例里，防止以后复发。</p>
 
 <h3>这个网站怎么改</h3>
-<p>你现在看到的网页源码就在 <a href="https://github.com/Cream-CN/symc3page">Cream-CN/symc3page</a> 仓库里。页面是生成出来的静态 HTML：中文页面在仓库根目录，英文页面在 <code>en/</code> 目录；正文片段放在 <code>content/zh-CN/</code> 和 <code>content/en/</code>，导航、侧栏、页脚等公共文字放在 <code>i18n/</code>，<a href="plan.html">计划</a>页由 <code>plan/symcpp-module-plan.xml</code> 生成。改完源文件后运行 <code>tools/build.py</code>（只用 Python 3 标准库，不装第三方包）重新生成页面。生成好的 HTML 也提交进仓库，所以克隆下来直接双击 <code>index.html</code> 就能预览。</p>
+<p>你现在看到的网页源码就在 <a href="https://github.com/Cream-CN/symc3page">Cream-CN/symc3page</a> 仓库里。页面是生成出来的静态 HTML：中文页面在仓库根目录，英文页面在 <code>en/</code> 目录；正文片段放在 <code>content/zh-CN/</code> 和 <code>content/en/</code>，导航、侧栏、页脚等公共文字放在 <code>i18n/</code>，<a href="progress.html">接口进度</a>页由 <code>progress/interfaces.json</code> 生成：改代码时要同步改里面的 <code>status</code>，顺序按依赖自动拓扑排序。改完源文件后运行 <code>tools/build.py</code>（只用 Python 3 标准库，不装第三方包）重新生成页面。生成好的 HTML 也提交进仓库，所以克隆下来直接双击 <code>index.html</code> 就能预览。</p>
 <pre><code>git clone git@github.com:Cream-CN/symc3page.git
 cd symc3page
 python3 tools/build.py</code></pre>

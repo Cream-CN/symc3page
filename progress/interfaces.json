@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "maintenance": "每次更新 SymC++ 代码（开始或完成一个接口）时，必须同步修改本文件的 status：todo / active / done。每个接口对应主仓库中的一个 commit。列表顺序由 depends 自动做拓扑排序，不要手工重排。",
+  "statuses": ["todo", "active", "done"],
+  "interfaces": [
+    {
+      "id": "core.errors",
+      "source": "sympy/core/coreerrors.py",
+      "target": "include/symcpp/core/coreerrors.hpp",
+      "status": "active",
+      "depends": [],
+      "name": {"zh-CN": "错误类型", "en": "Error types"},
+      "summary": {
+        "zh-CN": "定义 BaseCoreError 与本切片各异常，供上层接口统一抛出。",
+        "en": "Defines BaseCoreError and the slice exceptions thrown by higher layers."
+      }
+    },
+    {
+      "id": "core.basic",
+      "source": "sympy/core/basic.py",
+      "target": "include/symcpp/core/basic.hpp",
+      "status": "active",
+      "depends": ["core.errors"],
+      "name": {"zh-CN": "基础表达式对象", "en": "Basic expression object"},
+      "summary": {
+        "zh-CN": "Basic 抽象基类：参数访问、哈希、结构相等、冻结排序与 compare。",
+        "en": "The Basic abstract base: args, hashing, structural equality, frozen ordering and compare."
+      }
+    },
+    {
+      "id": "core.singleton",
+      "source": "sympy/core/singleton.py",
+      "target": "include/symcpp/core/singleton.hpp",
+      "status": "active",
+      "depends": ["core.basic"],
+      "name": {"zh-CN": "单例缓存", "en": "Singleton cache"},
+      "summary": {
+        "zh-CN": "单例对象的注册与复用（零、一、负一等小常数）。",
+        "en": "Registration and reuse of singleton objects (zero, one, negative one and friends)."
+      }
+    },
+    {
+      "id": "core.symbol",
+      "source": "sympy/core/symbol.py",
+      "target": "include/symcpp/core/symbol.hpp",
+      "status": "active",
+      "depends": ["core.basic", "core.singleton"],
+      "name": {"zh-CN": "符号", "en": "Symbol"},
+      "summary": {
+        "zh-CN": "Symbol 节点及名称访问。",
+        "en": "The Symbol node and access to its name."
+      }
+    },
+    {
+      "id": "core.numbers",
+      "source": "sympy/core/numbers.py",
+      "target": "include/symcpp/core/numbers.hpp",
+      "status": "active",
+      "depends": ["core.basic", "core.singleton"],
+      "name": {"zh-CN": "数值", "en": "Numbers"},
+      "summary": {
+        "zh-CN": "Integer 与 Rational：用 Boost.Multiprecision 的 cpp_int 存分子分母，公共头不暴露 Boost 类型。",
+        "en": "Integer and Rational backed by Boost.Multiprecision cpp_int; public headers do not expose Boost types."
+      }
+    },
+    {
+      "id": "core.expr",
+      "source": "sympy/core/expr.py",
+      "target": "include/symcpp/core/expr.hpp",
+      "status": "active",
+      "depends": ["core.basic", "core.symbol", "core.numbers"],
+      "name": {"zh-CN": "表达式基类", "en": "Expr base"},
+      "summary": {
+        "zh-CN": "Expr 公共接口、有序项与有序因子、default_sort_key 等排序规则。",
+        "en": "The Expr interface, ordered terms and factors, and ordering rules such as default_sort_key."
+      }
+    },
+    {
+      "id": "core.add",
+      "source": "sympy/core/add.py",
+      "target": "include/symcpp/core/add.hpp",
+      "status": "active",
+      "depends": ["core.expr", "core.numbers"],
+      "name": {"zh-CN": "加法", "en": "Add"},
+      "summary": {
+        "zh-CN": "Add 的展平、合并同类项、取负及打印所需的项排序。",
+        "en": "Add flattening, like-term collection, negation and term ordering for printing."
+      }
+    },
+    {
+      "id": "core.mul",
+      "source": "sympy/core/mul.py",
+      "target": "include/symcpp/core/mul.hpp",
+      "status": "active",
+      "depends": ["core.add", "core.expr"],
+      "name": {"zh-CN": "乘法", "en": "Mul"},
+      "summary": {
+        "zh-CN": "Mul 的展平、系数合并、分母拆分与有理系数的分配规则。",
+        "en": "Mul flattening, coefficient collection, denominator splitting and rational coefficient distribution."
+      }
+    },
+    {
+      "id": "core.power",
+      "source": "sympy/core/power.py",
+      "target": "include/symcpp/core/power.hpp",
+      "status": "active",
+      "depends": ["core.mul", "core.numbers"],
+      "name": {"zh-CN": "幂", "en": "Pow"},
+      "summary": {
+        "zh-CN": "Pow 的指数合并、整数指数分配与有理数完全幂求值。",
+        "en": "Pow exponent merging, integer exponent distribution and exact rational perfect-power evaluation."
+      }
+    },
+    {
+      "id": "printing.str",
+      "source": "sympy/printing/str.py",
+      "target": "include/symcpp/printing/str.hpp",
+      "status": "active",
+      "depends": ["core.add", "core.mul", "core.power"],
+      "name": {"zh-CN": "字符串打印", "en": "String printer"},
+      "summary": {
+        "zh-CN": "StrPrinter：Add / Mul / Pow / Rational 的括号和符号规则，输出与 SymPy str() 逐字符一致。",
+        "en": "StrPrinter: parentheses and sign rules for Add/Mul/Pow/Rational, matching SymPy str() character for character."
+      }
+    },
+    {
+      "id": "printing.repr",
+      "source": "sympy/printing/repr.py",
+      "target": "include/symcpp/printing/repr.hpp",
+      "status": "active",
+      "depends": ["printing.str"],
+      "name": {"zh-CN": "srepr 打印", "en": "srepr printer"},
+      "summary": {
+        "zh-CN": "ReprPrinter：输出 Integer(...)、Rational(...)、Symbol(...) 等可读结构。",
+        "en": "ReprPrinter: prints Integer(...), Rational(...), Symbol(...) and other readable structures."
+      }
+    },
+    {
+      "id": "capi",
+      "source": "src/capi/symcpp_c.cpp",
+      "target": "include/symcpp/symcpp.h",
+      "status": "active",
+      "depends": ["printing.repr"],
+      "name": {"zh-CN": "C ABI 接口", "en": "C ABI"},
+      "summary": {
+        "zh-CN": "纯 C 不透明句柄与 sym_expr_* 函数，支持从输入表达式得到 str 与 srepr 结果。",
+        "en": "Pure-C opaque handles and sym_expr_* functions that turn input expressions into str and srepr output."
+      }
+    },
+    {
+      "id": "core.assumptions",
+      "source": "sympy/core/assumptions.py",
+      "target": "include/symcpp/core/assumptions.hpp",
+      "status": "todo",
+      "depends": ["core.basic", "core.symbol"],
+      "name": {"zh-CN": "假设系统", "en": "Assumptions"},
+      "summary": {
+        "zh-CN": "表达式属性查询与假设派生（positive、real、integer 等）。",
+        "en": "Expression property queries and assumption deduction (positive, real, integer and so on)."
+      }
+    },
+    {
+      "id": "core.evalf",
+      "source": "sympy/core/evalf.py",
+      "target": "include/symcpp/core/evalf.hpp",
+      "status": "todo",
+      "depends": ["core.numbers", "core.expr"],
+      "name": {"zh-CN": "数值求值", "en": "Numerical evaluation"},
+      "summary": {
+        "zh-CN": "按指定精度求值，并与 mpmath 的输出格式对齐。",
+        "en": "Evaluates to a chosen precision and matches the mpmath output format."
+      }
+    },
+    {
+      "id": "logic.boolalg",
+      "source": "sympy/logic/boolalg.py",
+      "target": "include/symcpp/logic/boolalg.hpp",
+      "status": "todo",
+      "depends": ["core.basic", "core.assumptions"],
+      "name": {"zh-CN": "布尔代数", "en": "Boolean algebra"},
+      "summary": {
+        "zh-CN": "布尔表达式、化简与 SAT 相关基础。",
+        "en": "Boolean expressions, simplification and SAT foundations."
+      }
+    },
+    {
+      "id": "functions.elementary",
+      "source": "sympy/functions/elementary/",
+      "target": "include/symcpp/functions/elementary/",
+      "status": "todo",
+      "depends": ["core.evalf", "core.assumptions", "core.add", "core.mul", "core.power"],
+      "name": {"zh-CN": "初等函数", "en": "Elementary functions"},
+      "summary": {
+        "zh-CN": "exp / log、三角、双曲与复数函数。",
+        "en": "exp/log, trigonometric, hyperbolic and complex functions."
+      }
+    },
+    {
+      "id": "functions.combinatorial",
+      "source": "sympy/functions/combinatorial/",
+      "target": "include/symcpp/functions/combinatorial/",
+      "status": "todo",
+      "depends": ["core.numbers", "core.evalf"],
+      "name": {"zh-CN": "组合与特殊函数", "en": "Combinatorial functions"},
+      "summary": {
+        "zh-CN": "阶乘、二项式、Gamma 等组合函数。",
+        "en": "Factorials, binomials, Gamma and other combinatorial functions."
+      }
+    },
+    {
+      "id": "printing.latex",
+      "source": "sympy/printing/latex.py",
+      "target": "include/symcpp/printing/latex.hpp",
+      "status": "todo",
+      "depends": ["printing.str"],
+      "name": {"zh-CN": "LaTeX 打印", "en": "LaTeX printer"},
+      "summary": {
+        "zh-CN": "与 SymPy latex() 对齐的 LaTeX 输出。",
+        "en": "LaTeX output aligned with SymPy latex()."
+      }
+    },
+    {
+      "id": "parsing.sympify",
+      "source": "sympy/parsing/sympy_parser.py",
+      "target": "include/symcpp/parsing/sympify.hpp",
+      "status": "todo",
+      "depends": ["printing.str", "core.numbers", "core.add", "core.mul", "core.power"],
+      "name": {"zh-CN": "解析与 sympify", "en": "Parsing and sympify"},
+      "summary": {
+        "zh-CN": "字符串表达式解析与 sympify 入口。",
+        "en": "String expression parsing and the sympify entry point."
+      }
+    },
+    {
+      "id": "ntheory",
+      "source": "sympy/ntheory/",
+      "target": "include/symcpp/ntheory/",
+      "status": "todo",
+      "depends": ["core.numbers"],
+      "name": {"zh-CN": "数论", "en": "Number theory"},
+      "summary": {
+        "zh-CN": "素数、因数分解、模运算等基础数论。",
+        "en": "Primes, factorisation, modular arithmetic and other number theory basics."
+      }
+    },
+    {
+      "id": "polys.domains",
+      "source": "sympy/polys/domains/",
+      "target": "include/symcpp/polys/domains/",
+      "status": "todo",
+      "depends": ["core.numbers"],
+      "name": {"zh-CN": "多项式域", "en": "Polynomial domains"},
+      "summary": {
+        "zh-CN": "整数环、有理数域及数域运算。",
+        "en": "Integer rings, the rational field and number-field arithmetic."
+      }
+    },
+    {
+      "id": "polys.polytools",
+      "source": "sympy/polys/polytools.py",
+      "target": "include/symcpp/polys/polytools.hpp",
+      "status": "todo",
+      "depends": ["polys.domains", "core.expr"],
+      "name": {"zh-CN": "多项式工具", "en": "Polynomial tools"},
+      "summary": {
+        "zh-CN": "多项式环、GCD、因式分解、结式、Gröbner 基与求根。",
+        "en": "Polynomial rings, GCD, factorisation, resultants, Gröbner bases and root finding."
+      }
+    },
+    {
+      "id": "expand",
+      "source": "sympy/core/expr.py",
+      "target": "include/symcpp/core/expand.hpp",
+      "status": "todo",
+      "depends": ["core.add", "core.mul", "core.power"],
+      "name": {"zh-CN": "展开", "en": "Expansion"},
+      "summary": {
+        "zh-CN": "expand 系列：分配律展开与三角展开等。",
+        "en": "The expand family: distributive expansion, trigonometric expansion and more."
+      }
+    },
+    {
+      "id": "utilities",
+      "source": "sympy/utilities/",
+      "target": "include/symcpp/utilities/",
+      "status": "todo",
+      "depends": ["core.basic"],
+      "name": {"zh-CN": "辅助工具", "en": "Utilities"},
+      "summary": {
+        "zh-CN": "迭代、缓存、计时等基础辅助。",
+        "en": "Iteration, caching, timing and other basic helpers."
+      }
+    },
+    {
+      "id": "sets",
+      "source": "sympy/sets/",
+      "target": "include/symcpp/sets/",
+      "status": "todo",
+      "depends": ["core.basic", "logic.boolalg"],
+      "name": {"zh-CN": "集合与区间", "en": "Sets and intervals"},
+      "summary": {
+        "zh-CN": "有限集、区间、并交差及集合关系。",
+        "en": "Finite sets, intervals, union/intersection/difference and set relations."
+      }
+    },
+    {
+      "id": "simplify",
+      "source": "sympy/simplify/",
+      "target": "include/symcpp/simplify/",
+      "status": "todo",
+      "depends": ["expand", "functions.elementary", "core.assumptions"],
+      "name": {"zh-CN": "化简", "en": "Simplification"},
+      "summary": {
+        "zh-CN": "simplify 主流程以及 trigsimp / powsimp / radsimp 等。",
+        "en": "The simplify main loop plus trigsimp, powsimp, radsimp and related routines."
+      }
+    },
+    {
+      "id": "matrices",
+      "source": "sympy/matrices/",
+      "target": "include/symcpp/matrices/",
+      "status": "todo",
+      "depends": ["core.add", "core.mul", "core.power"],
+      "name": {"zh-CN": "矩阵", "en": "Matrices"},
+      "summary": {
+        "zh-CN": "矩阵基础运算、行列式、逆与特征值。",
+        "en": "Basic matrix algebra, determinants, inverses and eigenvalues."
+      }
+    },
+    {
+      "id": "solvers",
+      "source": "sympy/solvers/",
+      "target": "include/symcpp/solvers/",
+      "status": "todo",
+      "depends": ["polys.polytools", "sets", "simplify"],
+      "name": {"zh-CN": "求解器", "en": "Solvers"},
+      "summary": {
+        "zh-CN": "方程、不等式与基础 ODE 求解。",
+        "en": "Equation, inequality and basic ODE solving."
+      }
+    },
+    {
+      "id": "series",
+      "source": "sympy/series/",
+      "target": "include/symcpp/series/",
+      "status": "todo",
+      "depends": ["functions.elementary", "core.evalf"],
+      "name": {"zh-CN": "级数", "en": "Series"},
+      "summary": {
+        "zh-CN": "series、Order 项与级数运算。",
+        "en": "series, Order terms and series arithmetic."
+      }
+    },
+    {
+      "id": "limits",
+      "source": "sympy/series/limits.py",
+      "target": "include/symcpp/series/limits.hpp",
+      "status": "todo",
+      "depends": ["series"],
+      "name": {"zh-CN": "极限", "en": "Limits"},
+      "summary": {
+        "zh-CN": "limit 与左右极限。",
+        "en": "limit and one-sided limits."
+      }
+    },
+    {
+      "id": "integrals",
+      "source": "sympy/integrals/",
+      "target": "include/symcpp/integrals/",
+      "status": "todo",
+      "depends": ["simplify", "polys.polytools", "series"],
+      "name": {"zh-CN": "积分", "en": "Integrals"},
+      "summary": {
+        "zh-CN": "符号积分、有理函数积分与常用启发式。",
+        "en": "Symbolic integration, rational-function integration and common heuristics."
+      }
+    },
+    {
+      "id": "codegen",
+      "source": "sympy/printing/codeprinter.py",
+      "target": "include/symcpp/printing/codegen.hpp",
+      "status": "todo",
+      "depends": ["printing.latex", "printing.str"],
+      "name": {"zh-CN": "代码打印", "en": "Code printers"},
+      "summary": {
+        "zh-CN": "C / Python 等目标语言的代码生成。",
+        "en": "Code generation for targets such as C and Python."
+      }
+    }
+  ]
+}

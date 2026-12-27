@@ -7,7 +7,7 @@
     "download": "下载",
     "docs": "文档",
     "roadmap": "开发路线",
-    "plan": "计划",
+    "progress": "接口进度",
     "development": "开发与贡献"
   },
   "titles": {
@@ -16,9 +16,9 @@
     "download": "下载 - SymC++",
     "docs": "文档 - SymC++",
     "roadmap": "开发路线 - SymC++",
-    "plan": "计划 - SymC++",
     "development": "开发与贡献 - SymC++",
-    "notfound": "404 页面不存在 - SymC++"
+    "notfound": "404 页面不存在 - SymC++",
+    "progress": "接口进度 - SymC++"
   },
   "lang_label": "语言：",
   "lang_current": "中文",
@@ -31,48 +31,40 @@
     "links_title": "快速链接",
     "links_html": "<ul><li><a href=\"https://github.com/Cream-CN/symc3page\">本主页源码</a></li><li><a href=\"https://github.com/Cream-CN/symc3page/issues\">问题反馈（网页仓库）</a></li><li><a href=\"https://github.com/Cream-CN/symcpp\">SymC++ 主代码仓库</a></li><li><a href=\"https://github.com/sympy/sympy\">上游 SymPy 仓库</a></li><li><a href=\"https://docs.sympy.org/\">SymPy 官方文档（供对照）</a></li><li><a href=\"https://github.com/symengine/symengine\">SymEngine（另一个 C++ 符号库）</a></li></ul>",
     "news_title": "近况",
-    "news_html": "<p><span class=\"date\">2026-12-27</span><br>新增计划页：把逐模块 Project 计划的任务列表与进程图放进网站；主代码仓库定为 Cream-CN/symcpp；站点补充英文页面。</p><p><span class=\"date\">2026-12-27</span><br>主页换为 SymC++ 内容，移除原 SymPy 模板和多语言构建脚本。</p><p><span class=\"date\">2026-12</span><br>定下 C++14 路线与逐模块移植顺序，先做对照测试工具。</p>"
+    "news_html": "<p>新增「接口进度」页：按依赖 DAG 从上到下列出各接口及状态；每次更新代码时同步更新这一页，不再使用具体日期。</p><p>主代码仓库定为 Cream-CN/symcpp；站点补充英文页面。</p><p>主页换为 SymC++ 内容，移除原 SymPy 模板和多语言构建脚本。</p><p>定下 C++14 路线与逐模块移植顺序，先做对照测试工具。</p>"
   },
   "footer": {
-    "copy": "Copyright &copy; 2026 SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。",
+    "copy": "Copyright &copy; SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。",
     "disclaimer": "SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。本站源码托管在 <a href=\"https://github.com/Cream-CN/symc3page\">GitHub</a>，可直接提交补丁。",
     "credit": "By Cream-CN，感谢SymPy的各位开发者的贡献"
   },
-  "plan": {
-    "intro": "<p>这一页是 SymC++ 的逐模块工程计划，由 Microsoft Project 计划文件自动生成：先给出总体进度和进程图（甘特图），再按阶段列出全部任务。</p><p>计划以上游 SymPy 源码冻结在 commit <code>0e98924aa6e5</code> 为基准。C++ 实现只用 C++14，允许 Boost 作为前置依赖；每个模块的验收都是同一件事：同一批输入在 C++ 和 SymPy 两边跑，输出一致才算完成。</p>",
-    "summary_h2": "总体进度",
-    "summary_note": "排期按 9 个并行开发角色、周一至周五 8 小时工作制估算，未扣除法定节假日。人力投入变化时日期会跟着变，所以这里只写计划文件算出的日期，不另设手写目标。",
-    "gantt_h3": "进程图（甘特图）",
-    "gantt_note": "横轴为日历日期。深绿色横条是任务，菱形是里程碑，深色横线加两端三角是阶段汇总；鼠标停在条上可以看到任务名和起止日期。",
-    "gantt_title": "SymC++ 逐模块移植计划进程图",
-    "list_h3": "任务列表",
-    "list_note": "共 {phases} 个阶段、{tasks} 项任务（含 {milestones} 个里程碑）。编号沿用 Project 的大纲编号（WBS），“前置任务”一列也使用同一套编号；工期单位为工作日。",
-    "download": "原始计划文件：<a href=\"{root}plan/symcpp-module-plan.xml\">symcpp-module-plan.xml</a>（MSPDI XML，可直接用 Microsoft Project 打开；本页内容由它生成）。",
+  "progress": {
+    "intro": "<p>这一页记录 SymC++ 各接口的移植进度。接口按依赖 DAG 从上到下排列：没有依赖的排在最上面，被依赖的接口排在前面；同一层内保持数据文件里的顺序。每个接口对应主仓库里的一个提交，提交完成并通过对照测试后才把状态改为“已完成”。</p><p>对拍基准是冻结在 commit <code>0e98924aa6e5</code> 的上游 SymPy。C++ 实现只用 C++14，允许 Boost 作为前置依赖；同一批输入在两边跑，输出一致才算完成。</p>",
+    "rule": "维护约定：每次更新 SymC++ 代码（开始或完成一个接口）时，必须同步修改 <code>progress/interfaces.json</code> 里的 <code>status</code>（<code>todo</code> / <code>active</code> / <code>done</code>），再运行 <code>python3 tools/build.py</code> 生成本页。不要手工改 HTML，也不要手工调整顺序——顺序由依赖关系自动拓扑排序得到。",
+    "summary_h2": "进度概览",
+    "summary_note": "状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态。",
+    "count": "共 {total} 个接口：已完成 {done} 个，进行中 {active} 个，待开始 {todo} 个。",
+    "status": {
+      "done": "已完成",
+      "active": "进行中",
+      "todo": "待开始"
+    },
+    "graph_h3": "依赖图（自上而下）",
+    "graph_note": "每个方框是一个接口，箭头从被依赖的接口指向依赖它的接口；方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始）。点击方框可跳到下面的接口行。",
+    "graph_title": "SymC++ 接口依赖图",
+    "list_h3": "接口列表",
+    "list_note": "列表按依赖 DAG 的拓扑顺序自上而下排列：任一接口都排在它依赖的所有接口之后；这个顺序同时也是提交顺序，一个接口一个 commit。",
     "col": {
-      "wbs": "编号",
-      "name": "任务名称",
-      "duration": "工期",
-      "start": "开始",
-      "finish": "完成",
-      "pred": "前置任务",
-      "owner": "负责角色"
+      "seq": "序号",
+      "status": "状态",
+      "interface": "接口",
+      "source": "上游对照",
+      "target": "C++ 实现",
+      "deps": "依赖",
+      "summary": "说明",
+      "total": "接口总数"
     },
-    "days": "{n} 天",
-    "tasks_value": "{tasks}（含 {milestones} 个里程碑）",
     "none": "—",
-    "stats": {
-      "start": "计划开始",
-      "finish": "计划完成",
-      "duration": "工期（工作日）",
-      "roles": "并行开发角色",
-      "tasks": "任务数",
-      "phases": "阶段数",
-      "milestones": "里程碑数"
-    },
-    "milestones_h3": "里程碑",
-    "ms_col": {
-      "name": "里程碑",
-      "date": "日期"
-    }
+    "no_dates": "说明：本页不记录任何日期，也不使用 Project 排期；接口是否完成只以这里的状态和主仓库的提交为准。"
   }
 }

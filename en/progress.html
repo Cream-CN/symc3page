@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interface Progress - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="../index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">Language: <strong>English</strong> | <a href="../progress.html">中文</a></div>
+    <p class="desc">A C++ symbolic computation library, ported module by module from the SymPy source (unofficial fork)</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../features.html">Features</a></li>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="../docs.html">Docs</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+    <li class="active"><a href="../progress.html">Interface Progress</a></li>
+    <li><a href="../development.html">Development</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content" class="wide">
+<p>This page records the porting progress of every SymC++ interface. Interfaces are ordered top to bottom by the dependency DAG: roots with no dependencies come first, and an interface always comes after everything it depends on; ties keep the order in the data file. Each interface corresponds to one commit in the main repository; its status becomes done only after that commit and the comparison tests pass.</p><p>The comparison baseline is upstream SymPy frozen at commit <code>0e98924aa6e5</code>. The C++ implementation is C++14 only and may use Boost as a prerequisite; the same inputs must produce the same output on both sides.</p>
+<p class="rule">Maintenance rule: whenever the SymC++ code changes (starting or finishing an interface), update <code>status</code> (<code>todo</code> / <code>active</code> / <code>done</code>) in <code>progress/interfaces.json</code> and run <code>python3 tools/build.py</code>. Do not edit the generated HTML or reorder the list by hand: the order is a topological sort of the dependencies.</p>
+<h2>Progress summary</h2>
+<p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only.</p>
+<table class="progress-stats"><tr>
+<th>Done</th><td class="p-done">0</td>
+<th>In progress</th><td class="p-active">12</td>
+<th>Not started</th><td class="p-todo">20</td>
+<th>Total</th><td>32</td>
+</tr></table>
+<p class="progress-count">32 interfaces in total: 0 done, 12 in progress, 20 not started.</p>
+<h3>Dependency graph (top to bottom)</h3>
+<p class="note">Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below.</p>
+<div class="dag">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="798" viewBox="0 0 960 798" role="img" aria-label="SymC++ interface dependency graph">
+<title>SymC++ interface dependency graph</title>
+<defs><marker id="dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a8a6a"/></marker></defs>
+<path class="edge" d="M 480.0 44.0 C 480.0 66.0, 480.0 66.0, 480.0 88.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 140.0, 370.0 140.0, 370.0 162.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 177.0, 370.0 177.0, 370.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 192.0 C 370.0 214.0, 370.0 214.0, 370.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 177.0, 590.0 177.0, 590.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 192.0 C 370.0 214.0, 590.0 214.0, 590.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 214.0, 150.0 214.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 266.0 C 370.0 288.0, 150.0 288.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 150.0 288.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 150.0 362.0, 150.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 325.0, 150.0 325.0, 150.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 436.0, 260.0 436.0, 260.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 399.0, 260.0 399.0, 260.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 510.0, 480.0 510.0, 480.0 532.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 399.0, 480.0 399.0, 480.0 532.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 150.0 510.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 150.0 547.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 150.0 584.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 90.0 658.0, 90.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 90.0 710.0 C 90.0 732.0, 90.0 732.0, 90.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 214.0, 370.0 214.0, 370.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 266.0 C 370.0 288.0, 370.0 288.0, 370.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 325.0, 370.0 325.0, 370.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 370.0 362.0, 370.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 251.0, 590.0 251.0, 590.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 340.0 C 370.0 362.0, 590.0 362.0, 590.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 414.0 C 370.0 510.0, 370.0 510.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 340.0 C 370.0 473.0, 370.0 473.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 370.0 510.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 370.0 547.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 370.0 584.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 362.0, 480.0 362.0, 480.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 414.0 C 370.0 436.0, 480.0 436.0, 480.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 285.0 658.0, 285.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 480.0 658.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 473.0, 480.0 473.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 547.0, 480.0 547.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 584.0, 480.0 584.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 621.0, 480.0 621.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 590.0 288.0, 590.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 810.0 288.0, 810.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 810.0 340.0 C 810.0 362.0, 810.0 362.0, 810.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 810.0 362.0, 810.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 590.0 510.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 590.0 547.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 590.0 584.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 140.0, 590.0 140.0, 590.0 162.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 288.0, 700.0 288.0, 700.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 414.0 C 590.0 436.0, 700.0 436.0, 700.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 636.0 C 590.0 658.0, 675.0 658.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 636.0 C 370.0 658.0, 675.0 658.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 340.0 C 370.0 510.0, 675.0 510.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 810.0 510.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 810.0 547.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 810.0 584.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 810.0 414.0 C 810.0 584.0, 285.0 584.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 700.0 488.0 C 700.0 621.0, 285.0 621.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 675.0 710.0 C 675.0 732.0, 285.0 732.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 636.0 C 370.0 658.0, 870.0 658.0, 870.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 414.0 C 370.0 547.0, 870.0 547.0, 870.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 870.0 710.0 C 870.0 732.0, 480.0 732.0, 480.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 675.0 710.0 C 675.0 732.0, 675.0 732.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 810.0 414.0 C 810.0 584.0, 675.0 584.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 870.0 710.0 C 870.0 732.0, 675.0 732.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 285.0 710.0 C 285.0 732.0, 870.0 732.0, 870.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 695.0, 870.0 695.0, 870.0 754.0" marker-end="url(#dag-arrow)"/>
+<g class="node node-active">
+<title>core.errors — In progress
+Error types</title>
+<rect x="402.0" y="16.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-errors">
+<text x="480.0" y="34.5" text-anchor="middle" fill="#ffffff">core.errors</text>
+</a>
+<circle cx="411.0" cy="30.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.basic — In progress
+Basic expression object</title>
+<rect x="402.0" y="90.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-basic">
+<text x="480.0" y="108.5" text-anchor="middle" fill="#ffffff">core.basic</text>
+</a>
+<circle cx="411.0" cy="104.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.singleton — In progress
+Singleton cache</title>
+<rect x="292.0" y="164.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-singleton">
+<text x="370.0" y="182.5" text-anchor="middle" fill="#ffffff">core.singleton</text>
+</a>
+<circle cx="301.0" cy="178.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.symbol — In progress
+Symbol</title>
+<rect x="292.0" y="238.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-symbol">
+<text x="370.0" y="256.5" text-anchor="middle" fill="#ffffff">core.symbol</text>
+</a>
+<circle cx="301.0" cy="252.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.numbers — In progress
+Numbers</title>
+<rect x="512.0" y="238.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-numbers">
+<text x="590.0" y="256.5" text-anchor="middle" fill="#ffffff">core.numbers</text>
+</a>
+<circle cx="521.0" cy="252.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.expr — In progress
+Expr base</title>
+<rect x="72.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-expr">
+<text x="150.0" y="330.5" text-anchor="middle" fill="#ffffff">core.expr</text>
+</a>
+<circle cx="81.0" cy="326.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.add — In progress
+Add</title>
+<rect x="72.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-add">
+<text x="150.0" y="404.5" text-anchor="middle" fill="#ffffff">core.add</text>
+</a>
+<circle cx="81.0" cy="400.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.mul — In progress
+Mul</title>
+<rect x="182.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-mul">
+<text x="260.0" y="478.5" text-anchor="middle" fill="#ffffff">core.mul</text>
+</a>
+<circle cx="191.0" cy="474.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.power — In progress
+Pow</title>
+<rect x="402.0" y="534.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-power">
+<text x="480.0" y="552.5" text-anchor="middle" fill="#ffffff">core.power</text>
+</a>
+<circle cx="411.0" cy="548.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>printing.str — In progress
+String printer</title>
+<rect x="72.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-printing-str">
+<text x="150.0" y="626.5" text-anchor="middle" fill="#ffffff">printing.str</text>
+</a>
+<circle cx="81.0" cy="622.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>printing.repr — In progress
+srepr printer</title>
+<rect x="12.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-printing-repr">
+<text x="90.0" y="700.5" text-anchor="middle" fill="#ffffff">printing.repr</text>
+</a>
+<circle cx="21.0" cy="696.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>capi — In progress
+C ABI</title>
+<rect x="12.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-capi">
+<text x="90.0" y="774.5" text-anchor="middle" fill="#ffffff">capi</text>
+</a>
+<circle cx="21.0" cy="770.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-todo">
+<title>core.assumptions — Not started
+Assumptions</title>
+<rect x="292.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-core-assumptions">
+<text x="370.0" y="330.5" text-anchor="middle" fill="#444444">core.assumptions</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>core.evalf — Not started
+Numerical evaluation</title>
+<rect x="292.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-core-evalf">
+<text x="370.0" y="404.5" text-anchor="middle" fill="#444444">core.evalf</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>logic.boolalg — Not started
+Boolean algebra</title>
+<rect x="512.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-logic-boolalg">
+<text x="590.0" y="404.5" text-anchor="middle" fill="#444444">logic.boolalg</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>functions.elementary — Not started
+Elementary functions</title>
+<rect x="292.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-functions-elementary">
+<text x="370.0" y="626.5" text-anchor="middle" fill="#444444">functions.elementary</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>functions.combinatorial — Not started
+Combinatorial functions</title>
+<rect x="402.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-functions-combinatorial">
+<text x="480.0" y="478.5" text-anchor="middle" fill="#444444">functions.combinatorial</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>printing.latex — Not started
+LaTeX printer</title>
+<rect x="207.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-printing-latex">
+<text x="285.0" y="700.5" text-anchor="middle" fill="#444444">printing.latex</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>parsing.sympify — Not started
+Parsing and sympify</title>
+<rect x="402.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-parsing-sympify">
+<text x="480.0" y="700.5" text-anchor="middle" fill="#444444">parsing.sympify</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>ntheory — Not started
+Number theory</title>
+<rect x="512.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-ntheory">
+<text x="590.0" y="330.5" text-anchor="middle" fill="#444444">ntheory</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>polys.domains — Not started
+Polynomial domains</title>
+<rect x="732.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-polys-domains">
+<text x="810.0" y="330.5" text-anchor="middle" fill="#444444">polys.domains</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>polys.polytools — Not started
+Polynomial tools</title>
+<rect x="732.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-polys-polytools">
+<text x="810.0" y="404.5" text-anchor="middle" fill="#444444">polys.polytools</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>expand — Not started
+Expansion</title>
+<rect x="512.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-expand">
+<text x="590.0" y="626.5" text-anchor="middle" fill="#444444">expand</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>utilities — Not started
+Utilities</title>
+<rect x="512.0" y="164.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-utilities">
+<text x="590.0" y="182.5" text-anchor="middle" fill="#444444">utilities</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>sets — Not started
+Sets and intervals</title>
+<rect x="622.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-sets">
+<text x="700.0" y="478.5" text-anchor="middle" fill="#444444">sets</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>simplify — Not started
+Simplification</title>
+<rect x="597.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-simplify">
+<text x="675.0" y="700.5" text-anchor="middle" fill="#444444">simplify</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>matrices — Not started
+Matrices</title>
+<rect x="732.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-matrices">
+<text x="810.0" y="626.5" text-anchor="middle" fill="#444444">matrices</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>solvers — Not started
+Solvers</title>
+<rect x="207.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-solvers">
+<text x="285.0" y="774.5" text-anchor="middle" fill="#444444">solvers</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>series — Not started
+Series</title>
+<rect x="792.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-series">
+<text x="870.0" y="700.5" text-anchor="middle" fill="#444444">series</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>limits — Not started
+Limits</title>
+<rect x="402.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-limits">
+<text x="480.0" y="774.5" text-anchor="middle" fill="#444444">limits</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>integrals — Not started
+Integrals</title>
+<rect x="597.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-integrals">
+<text x="675.0" y="774.5" text-anchor="middle" fill="#444444">integrals</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>codegen — Not started
+Code printers</title>
+<rect x="792.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-codegen">
+<text x="870.0" y="774.5" text-anchor="middle" fill="#444444">codegen</text>
+</a>
+</g>
+</svg>
+</div>
+<h3>Interface list</h3>
+<p class="note">The list is ordered top to bottom by a topological sort of the dependency DAG: every interface comes after all of its dependencies. This is also the commit order: one interface, one commit.</p>
+<div class="scroll"><table class="progress-table">
+<colgroup><col style="width:40px"><col style="width:62px"><col style="width:158px"><col style="width:172px"><col style="width:182px"><col style="width:130px"><col></colgroup>
+<thead><tr><th>No.</th><th>Status</th><th>Interface</th><th>Upstream</th><th>C++ implementation</th><th>Depends on</th><th>Summary</th></tr></thead>
+<tbody>
+<tr id="if-core-errors" class="prow-active"><td class="seq">1</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.errors</code><br><span class="iname">Error types</span></td><td class="path"><code>sympy/core/coreerrors.py</code></td><td class="path"><code>include/symcpp/core/coreerrors.hpp</code></td><td class="deps">—</td><td class="summary">Defines BaseCoreError and the slice exceptions thrown by higher layers.</td></tr>
+<tr id="if-core-basic" class="prow-active"><td class="seq">2</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.basic</code><br><span class="iname">Basic expression object</span></td><td class="path"><code>sympy/core/basic.py</code></td><td class="path"><code>include/symcpp/core/basic.hpp</code></td><td class="deps">core.errors</td><td class="summary">The Basic abstract base: args, hashing, structural equality, frozen ordering and compare.</td></tr>
+<tr id="if-core-singleton" class="prow-active"><td class="seq">3</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.singleton</code><br><span class="iname">Singleton cache</span></td><td class="path"><code>sympy/core/singleton.py</code></td><td class="path"><code>include/symcpp/core/singleton.hpp</code></td><td class="deps">core.basic</td><td class="summary">Registration and reuse of singleton objects (zero, one, negative one and friends).</td></tr>
+<tr id="if-core-symbol" class="prow-active"><td class="seq">4</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.symbol</code><br><span class="iname">Symbol</span></td><td class="path"><code>sympy/core/symbol.py</code></td><td class="path"><code>include/symcpp/core/symbol.hpp</code></td><td class="deps">core.basic<br>core.singleton</td><td class="summary">The Symbol node and access to its name.</td></tr>
+<tr id="if-core-numbers" class="prow-active"><td class="seq">5</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.numbers</code><br><span class="iname">Numbers</span></td><td class="path"><code>sympy/core/numbers.py</code></td><td class="path"><code>include/symcpp/core/numbers.hpp</code></td><td class="deps">core.basic<br>core.singleton</td><td class="summary">Integer and Rational backed by Boost.Multiprecision cpp_int; public headers do not expose Boost types.</td></tr>
+<tr id="if-core-expr" class="prow-active"><td class="seq">6</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.expr</code><br><span class="iname">Expr base</span></td><td class="path"><code>sympy/core/expr.py</code></td><td class="path"><code>include/symcpp/core/expr.hpp</code></td><td class="deps">core.basic<br>core.symbol<br>core.numbers</td><td class="summary">The Expr interface, ordered terms and factors, and ordering rules such as default_sort_key.</td></tr>
+<tr id="if-core-add" class="prow-active"><td class="seq">7</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.add</code><br><span class="iname">Add</span></td><td class="path"><code>sympy/core/add.py</code></td><td class="path"><code>include/symcpp/core/add.hpp</code></td><td class="deps">core.expr<br>core.numbers</td><td class="summary">Add flattening, like-term collection, negation and term ordering for printing.</td></tr>
+<tr id="if-core-mul" class="prow-active"><td class="seq">8</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.mul</code><br><span class="iname">Mul</span></td><td class="path"><code>sympy/core/mul.py</code></td><td class="path"><code>include/symcpp/core/mul.hpp</code></td><td class="deps">core.add<br>core.expr</td><td class="summary">Mul flattening, coefficient collection, denominator splitting and rational coefficient distribution.</td></tr>
+<tr id="if-core-power" class="prow-active"><td class="seq">9</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>core.power</code><br><span class="iname">Pow</span></td><td class="path"><code>sympy/core/power.py</code></td><td class="path"><code>include/symcpp/core/power.hpp</code></td><td class="deps">core.mul<br>core.numbers</td><td class="summary">Pow exponent merging, integer exponent distribution and exact rational perfect-power evaluation.</td></tr>
+<tr id="if-printing-str" class="prow-active"><td class="seq">10</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>printing.str</code><br><span class="iname">String printer</span></td><td class="path"><code>sympy/printing/str.py</code></td><td class="path"><code>include/symcpp/printing/str.hpp</code></td><td class="deps">core.add<br>core.mul<br>core.power</td><td class="summary">StrPrinter: parentheses and sign rules for Add/Mul/Pow/Rational, matching SymPy str() character for character.</td></tr>
+<tr id="if-printing-repr" class="prow-active"><td class="seq">11</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>printing.repr</code><br><span class="iname">srepr printer</span></td><td class="path"><code>sympy/printing/repr.py</code></td><td class="path"><code>include/symcpp/printing/repr.hpp</code></td><td class="deps">printing.str</td><td class="summary">ReprPrinter: prints Integer(...), Rational(...), Symbol(...) and other readable structures.</td></tr>
+<tr id="if-capi" class="prow-active"><td class="seq">12</td><td><span class="badge badge-active">In progress</span></td><td class="ident"><code>capi</code><br><span class="iname">C ABI</span></td><td class="path"><code>src/capi/symcpp_c.cpp</code></td><td class="path"><code>include/symcpp/symcpp.h</code></td><td class="deps">printing.repr</td><td class="summary">Pure-C opaque handles and sym_expr_* functions that turn input expressions into str and srepr output.</td></tr>
+<tr id="if-core-assumptions" class="prow-todo"><td class="seq">13</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>core.assumptions</code><br><span class="iname">Assumptions</span></td><td class="path"><code>sympy/core/assumptions.py</code></td><td class="path"><code>include/symcpp/core/assumptions.hpp</code></td><td class="deps">core.basic<br>core.symbol</td><td class="summary">Expression property queries and assumption deduction (positive, real, integer and so on).</td></tr>
+<tr id="if-core-evalf" class="prow-todo"><td class="seq">14</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>core.evalf</code><br><span class="iname">Numerical evaluation</span></td><td class="path"><code>sympy/core/evalf.py</code></td><td class="path"><code>include/symcpp/core/evalf.hpp</code></td><td class="deps">core.numbers<br>core.expr</td><td class="summary">Evaluates to a chosen precision and matches the mpmath output format.</td></tr>
+<tr id="if-logic-boolalg" class="prow-todo"><td class="seq">15</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>logic.boolalg</code><br><span class="iname">Boolean algebra</span></td><td class="path"><code>sympy/logic/boolalg.py</code></td><td class="path"><code>include/symcpp/logic/boolalg.hpp</code></td><td class="deps">core.basic<br>core.assumptions</td><td class="summary">Boolean expressions, simplification and SAT foundations.</td></tr>
+<tr id="if-functions-elementary" class="prow-todo"><td class="seq">16</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>functions.elementary</code><br><span class="iname">Elementary functions</span></td><td class="path"><code>sympy/functions/elementary/</code></td><td class="path"><code>include/symcpp/functions/elementary/</code></td><td class="deps">core.evalf<br>core.assumptions<br>core.add<br>core.mul<br>core.power</td><td class="summary">exp/log, trigonometric, hyperbolic and complex functions.</td></tr>
+<tr id="if-functions-combinatorial" class="prow-todo"><td class="seq">17</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>functions.combinatorial</code><br><span class="iname">Combinatorial functions</span></td><td class="path"><code>sympy/functions/combinatorial/</code></td><td class="path"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps">core.numbers<br>core.evalf</td><td class="summary">Factorials, binomials, Gamma and other combinatorial functions.</td></tr>
+<tr id="if-printing-latex" class="prow-todo"><td class="seq">18</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>printing.latex</code><br><span class="iname">LaTeX printer</span></td><td class="path"><code>sympy/printing/latex.py</code></td><td class="path"><code>include/symcpp/printing/latex.hpp</code></td><td class="deps">printing.str</td><td class="summary">LaTeX output aligned with SymPy latex().</td></tr>
+<tr id="if-parsing-sympify" class="prow-todo"><td class="seq">19</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>parsing.sympify</code><br><span class="iname">Parsing and sympify</span></td><td class="path"><code>sympy/parsing/sympy_parser.py</code></td><td class="path"><code>include/symcpp/parsing/sympify.hpp</code></td><td class="deps">printing.str<br>core.numbers<br>core.add<br>core.mul<br>core.power</td><td class="summary">String expression parsing and the sympify entry point.</td></tr>
+<tr id="if-ntheory" class="prow-todo"><td class="seq">20</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>ntheory</code><br><span class="iname">Number theory</span></td><td class="path"><code>sympy/ntheory/</code></td><td class="path"><code>include/symcpp/ntheory/</code></td><td class="deps">core.numbers</td><td class="summary">Primes, factorisation, modular arithmetic and other number theory basics.</td></tr>
+<tr id="if-polys-domains" class="prow-todo"><td class="seq">21</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>polys.domains</code><br><span class="iname">Polynomial domains</span></td><td class="path"><code>sympy/polys/domains/</code></td><td class="path"><code>include/symcpp/polys/domains/</code></td><td class="deps">core.numbers</td><td class="summary">Integer rings, the rational field and number-field arithmetic.</td></tr>
+<tr id="if-polys-polytools" class="prow-todo"><td class="seq">22</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>polys.polytools</code><br><span class="iname">Polynomial tools</span></td><td class="path"><code>sympy/polys/polytools.py</code></td><td class="path"><code>include/symcpp/polys/polytools.hpp</code></td><td class="deps">polys.domains<br>core.expr</td><td class="summary">Polynomial rings, GCD, factorisation, resultants, Gröbner bases and root finding.</td></tr>
+<tr id="if-expand" class="prow-todo"><td class="seq">23</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>expand</code><br><span class="iname">Expansion</span></td><td class="path"><code>sympy/core/expr.py</code></td><td class="path"><code>include/symcpp/core/expand.hpp</code></td><td class="deps">core.add<br>core.mul<br>core.power</td><td class="summary">The expand family: distributive expansion, trigonometric expansion and more.</td></tr>
+<tr id="if-utilities" class="prow-todo"><td class="seq">24</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>utilities</code><br><span class="iname">Utilities</span></td><td class="path"><code>sympy/utilities/</code></td><td class="path"><code>include/symcpp/utilities/</code></td><td class="deps">core.basic</td><td class="summary">Iteration, caching, timing and other basic helpers.</td></tr>
+<tr id="if-sets" class="prow-todo"><td class="seq">25</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>sets</code><br><span class="iname">Sets and intervals</span></td><td class="path"><code>sympy/sets/</code></td><td class="path"><code>include/symcpp/sets/</code></td><td class="deps">core.basic<br>logic.boolalg</td><td class="summary">Finite sets, intervals, union/intersection/difference and set relations.</td></tr>
+<tr id="if-simplify" class="prow-todo"><td class="seq">26</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>simplify</code><br><span class="iname">Simplification</span></td><td class="path"><code>sympy/simplify/</code></td><td class="path"><code>include/symcpp/simplify/</code></td><td class="deps">expand<br>functions.elementary<br>core.assumptions</td><td class="summary">The simplify main loop plus trigsimp, powsimp, radsimp and related routines.</td></tr>
+<tr id="if-matrices" class="prow-todo"><td class="seq">27</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>matrices</code><br><span class="iname">Matrices</span></td><td class="path"><code>sympy/matrices/</code></td><td class="path"><code>include/symcpp/matrices/</code></td><td class="deps">core.add<br>core.mul<br>core.power</td><td class="summary">Basic matrix algebra, determinants, inverses and eigenvalues.</td></tr>
+<tr id="if-solvers" class="prow-todo"><td class="seq">28</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>solvers</code><br><span class="iname">Solvers</span></td><td class="path"><code>sympy/solvers/</code></td><td class="path"><code>include/symcpp/solvers/</code></td><td class="deps">polys.polytools<br>sets<br>simplify</td><td class="summary">Equation, inequality and basic ODE solving.</td></tr>
+<tr id="if-series" class="prow-todo"><td class="seq">29</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>series</code><br><span class="iname">Series</span></td><td class="path"><code>sympy/series/</code></td><td class="path"><code>include/symcpp/series/</code></td><td class="deps">functions.elementary<br>core.evalf</td><td class="summary">series, Order terms and series arithmetic.</td></tr>
+<tr id="if-limits" class="prow-todo"><td class="seq">30</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>limits</code><br><span class="iname">Limits</span></td><td class="path"><code>sympy/series/limits.py</code></td><td class="path"><code>include/symcpp/series/limits.hpp</code></td><td class="deps">series</td><td class="summary">limit and one-sided limits.</td></tr>
+<tr id="if-integrals" class="prow-todo"><td class="seq">31</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>integrals</code><br><span class="iname">Integrals</span></td><td class="path"><code>sympy/integrals/</code></td><td class="path"><code>include/symcpp/integrals/</code></td><td class="deps">simplify<br>polys.polytools<br>series</td><td class="summary">Symbolic integration, rational-function integration and common heuristics.</td></tr>
+<tr id="if-codegen" class="prow-todo"><td class="seq">32</td><td><span class="badge badge-todo">Not started</span></td><td class="ident"><code>codegen</code><br><span class="iname">Code printers</span></td><td class="path"><code>sympy/printing/codeprinter.py</code></td><td class="path"><code>include/symcpp/printing/codegen.hpp</code></td><td class="deps">printing.latex<br>printing.str</td><td class="summary">Code generation for targets such as C and Python.</td></tr>
+</tbody></table></div>
+<p class="note">Note: this page records no dates and does not use the Project schedule; whether an interface is finished is determined only by its status here and by commits in the main repository.</p>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
+    <p>SymPy is a project of the SymPy Development Team; SymC++ is not affiliated with it. The source of this site is hosted on <a href="https://github.com/Cream-CN/symc3page">GitHub</a>; patches are welcome.</p>
+    <p class="credit">By Cream-CN. Thanks to all the SymPy developers for their contributions.</p>
+  </div>
+</div>
+</body>
+</html>

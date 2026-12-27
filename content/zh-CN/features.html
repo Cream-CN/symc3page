@@ -1,13 +1,13 @@
 <h2>功能与模块</h2>
 <p>SymC++ 的功能范围直接按上游 SymPy 的模块目录划分。下面先列 v1 计划覆盖的范围和当前状态，再列出更细的模块文件清单。</p>
-<p><strong>状态说明：</strong>“未开始”表示尚未写 C++ 代码；“移植中”表示代码在写但对照测试还没全过；“已完成”只在该模块的对照用例全部通过后才标记。截至本站更新，各计算模块均为未开始。</p>
+<p><strong>状态说明：</strong>“未开始”表示尚未写 C++ 代码；“移植中”表示代码在写但对照测试还没全过；“已完成”只在该模块的对照用例全部通过后才标记。目前 core 基础、printing 与 C 接口的第一批接口正在移植，其余模块尚未开始；逐接口状态以<a href="progress.html">接口进度</a>页为准。</p>
 
 <h3>v1 覆盖范围与状态</h3>
 <table>
   <tr><th style="width:20%">模块组</th><th style="width:27%">对应上游目录</th><th style="width:43%">目标内容</th><th style="width:10%">状态</th></tr>
-  <tr><td>core</td><td>sympy/core</td><td>表达式树、不可变节点、Add/Mul/Pow 规范化、Symbol、Integer/Rational/Float、基本假设</td><td>未开始</td></tr>
+  <tr><td>core</td><td>sympy/core</td><td>表达式树、不可变节点、Add/Mul/Pow 规范化、Symbol、Integer/Rational/Float、基本假设</td><td>移植中</td></tr>
   <tr><td>assumptions / logic</td><td>sympy/assumptions, sympy/logic</td><td>假设查询与基础推理、布尔表达式与逻辑运算</td><td>未开始</td></tr>
-  <tr><td>printing</td><td>sympy/printing</td><td>str / srepr / repr / LaTeX / pretty 字符串输出</td><td>未开始</td></tr>
+  <tr><td>printing</td><td>sympy/printing</td><td>str / srepr / repr / LaTeX / pretty 字符串输出</td><td>移植中</td></tr>
   <tr><td>parsing</td><td>sympy/parsing</td><td>字符串表达式解析（parse_expr 子集）</td><td>未开始</td></tr>
   <tr><td>functions</td><td>sympy/functions</td><td>初等函数、组合函数、常用特殊函数及其求值规则</td><td>未开始</td></tr>
   <tr><td>polys</td><td>sympy/polys</td><td>多项式表示与域、GCD、因式分解、Gröbner 基、求根</td><td>未开始</td></tr>
@@ -15,14 +15,14 @@
   <tr><td>matrices</td><td>sympy/matrices</td><td>稠密/稀疏矩阵、行列式、逆、rref、LU、特征值</td><td>未开始</td></tr>
   <tr><td>sets / solvers</td><td>sympy/sets, sympy/solvers</td><td>区间与集合、方程/不等式/方程组/常微分方程求解</td><td>未开始</td></tr>
   <tr><td>微积分与级数</td><td>sympy/series, sympy/integrals, sympy/concrete, sympy/calculus</td><td>极限 limit、级数展开 series、符号积分、求和求积</td><td>未开始</td></tr>
-  <tr><td>C 接口</td><td>无（对外接口层）</td><td>extern "C" 不透明句柄、错误码、字符串输出与释放函数</td><td>未开始</td></tr>
+  <tr><td>C 接口</td><td>无（对外接口层）</td><td>extern "C" 不透明句柄、错误码、字符串输出与释放函数</td><td>移植中</td></tr>
 </table>
 
 <h3>v1 暂不覆盖的模块</h3>
 <p><code>sympy/physics</code>、<code>sympy/stats</code>、<code>sympy/plotting</code>、<code>sympy/geometry</code>、<code>sympy/tensor</code>、<code>sympy/vector</code> 等放到 v1 之后的版本再做。原因不是这些不重要，而是它们依赖的符号内核还没站稳，先铺开会拖慢主线。绘图功能本身依赖 Python 生态（如 Matplotlib），C++ 版不计划照搬绘图接口。</p>
 
 <h3>逐文件对照清单（部分核心模块）</h3>
-<p>下面按上游真实文件列出第一批移植清单。C++ 侧统一放在 <code>include/symcpp/&lt;包&gt;/</code> 和 <code>src/&lt;包&gt;/</code> 下，文件名与上游保持一致（.py 换成 .h/.cpp）。完整的逐模块工期、前置依赖和进程图见<a href="plan.html">计划</a>页。</p>
+<p>下面按上游真实文件列出第一批移植清单。C++ 侧统一放在 <code>include/symcpp/&lt;包&gt;/</code> 和 <code>src/&lt;包&gt;/</code> 下，文件名与上游保持一致（.py 换成 .h/.cpp）。各接口的状态、依赖与依赖图见<a href="progress.html">接口进度</a>页。</p>
 <h4 style='color:#3B5526;margin:12px 0 4px 0;'>core（表达式与数值内核）</h4><table><tr><th style='width:34%'>上游文件（sympy/core/）</th><th>移植内容说明</th></tr>
 <tr><td><code>basic.py</code></td><td>Basic/Expr 基础接口、args、subs、相等与哈希约定</td></tr>
 <tr><td><code>cache.py / singleton.py</code></td><td>缓存开关、单例与共享节点策略</td></tr>

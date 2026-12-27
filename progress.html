@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接口进度 - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">语言：<strong>中文</strong> | <a href="en/progress.html">English</a></div>
+    <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="index.html">主页</a></li>
+    <li><a href="features.html">功能与模块</a></li>
+    <li><a href="download.html">下载</a></li>
+    <li><a href="docs.html">文档</a></li>
+    <li><a href="roadmap.html">开发路线</a></li>
+    <li class="active"><a href="progress.html">接口进度</a></li>
+    <li><a href="development.html">开发与贡献</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content" class="wide">
+<p>这一页记录 SymC++ 各接口的移植进度。接口按依赖 DAG 从上到下排列：没有依赖的排在最上面，被依赖的接口排在前面；同一层内保持数据文件里的顺序。每个接口对应主仓库里的一个提交，提交完成并通过对照测试后才把状态改为“已完成”。</p><p>对拍基准是冻结在 commit <code>0e98924aa6e5</code> 的上游 SymPy。C++ 实现只用 C++14，允许 Boost 作为前置依赖；同一批输入在两边跑，输出一致才算完成。</p>
+<p class="rule">维护约定：每次更新 SymC++ 代码（开始或完成一个接口）时，必须同步修改 <code>progress/interfaces.json</code> 里的 <code>status</code>（<code>todo</code> / <code>active</code> / <code>done</code>），再运行 <code>python3 tools/build.py</code> 生成本页。不要手工改 HTML，也不要手工调整顺序——顺序由依赖关系自动拓扑排序得到。</p>
+<h2>进度概览</h2>
+<p class="note">状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态。</p>
+<table class="progress-stats"><tr>
+<th>已完成</th><td class="p-done">0</td>
+<th>进行中</th><td class="p-active">12</td>
+<th>待开始</th><td class="p-todo">20</td>
+<th>接口总数</th><td>32</td>
+</tr></table>
+<p class="progress-count">共 32 个接口：已完成 0 个，进行中 12 个，待开始 20 个。</p>
+<h3>依赖图（自上而下）</h3>
+<p class="note">每个方框是一个接口，箭头从被依赖的接口指向依赖它的接口；方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始）。点击方框可跳到下面的接口行。</p>
+<div class="dag">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="798" viewBox="0 0 960 798" role="img" aria-label="SymC++ 接口依赖图">
+<title>SymC++ 接口依赖图</title>
+<defs><marker id="dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a8a6a"/></marker></defs>
+<path class="edge" d="M 480.0 44.0 C 480.0 66.0, 480.0 66.0, 480.0 88.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 140.0, 370.0 140.0, 370.0 162.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 177.0, 370.0 177.0, 370.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 192.0 C 370.0 214.0, 370.0 214.0, 370.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 177.0, 590.0 177.0, 590.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 192.0 C 370.0 214.0, 590.0 214.0, 590.0 236.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 214.0, 150.0 214.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 266.0 C 370.0 288.0, 150.0 288.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 150.0 288.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 150.0 362.0, 150.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 325.0, 150.0 325.0, 150.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 436.0, 260.0 436.0, 260.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 399.0, 260.0 399.0, 260.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 510.0, 480.0 510.0, 480.0 532.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 399.0, 480.0 399.0, 480.0 532.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 150.0 510.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 150.0 547.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 150.0 584.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 90.0 658.0, 90.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 90.0 710.0 C 90.0 732.0, 90.0 732.0, 90.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 214.0, 370.0 214.0, 370.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 266.0 C 370.0 288.0, 370.0 288.0, 370.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 325.0, 370.0 325.0, 370.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 370.0 362.0, 370.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 251.0, 590.0 251.0, 590.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 340.0 C 370.0 362.0, 590.0 362.0, 590.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 414.0 C 370.0 510.0, 370.0 510.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 340.0 C 370.0 473.0, 370.0 473.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 370.0 510.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 370.0 547.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 370.0 584.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 362.0, 480.0 362.0, 480.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 414.0 C 370.0 436.0, 480.0 436.0, 480.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 285.0 658.0, 285.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 480.0 658.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 473.0, 480.0 473.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 547.0, 480.0 547.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 584.0, 480.0 584.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 621.0, 480.0 621.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 590.0 288.0, 590.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 810.0 288.0, 810.0 310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 810.0 340.0 C 810.0 362.0, 810.0 362.0, 810.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 810.0 362.0, 810.0 384.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 590.0 510.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 590.0 547.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 590.0 584.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 140.0, 590.0 140.0, 590.0 162.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 118.0 C 480.0 288.0, 700.0 288.0, 700.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 414.0 C 590.0 436.0, 700.0 436.0, 700.0 458.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 590.0 636.0 C 590.0 658.0, 675.0 658.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 636.0 C 370.0 658.0, 675.0 658.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 340.0 C 370.0 510.0, 675.0 510.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 810.0 510.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 810.0 547.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 810.0 584.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 810.0 414.0 C 810.0 584.0, 285.0 584.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 700.0 488.0 C 700.0 621.0, 285.0 621.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 675.0 710.0 C 675.0 732.0, 285.0 732.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 636.0 C 370.0 658.0, 870.0 658.0, 870.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 370.0 414.0 C 370.0 547.0, 870.0 547.0, 870.0 680.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 870.0 710.0 C 870.0 732.0, 480.0 732.0, 480.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 675.0 710.0 C 675.0 732.0, 675.0 732.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 810.0 414.0 C 810.0 584.0, 675.0 584.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 870.0 710.0 C 870.0 732.0, 675.0 732.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 285.0 710.0 C 285.0 732.0, 870.0 732.0, 870.0 754.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 150.0 636.0 C 150.0 695.0, 870.0 695.0, 870.0 754.0" marker-end="url(#dag-arrow)"/>
+<g class="node node-active">
+<title>core.errors — 进行中
+错误类型</title>
+<rect x="402.0" y="16.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-errors">
+<text x="480.0" y="34.5" text-anchor="middle" fill="#ffffff">core.errors</text>
+</a>
+<circle cx="411.0" cy="30.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.basic — 进行中
+基础表达式对象</title>
+<rect x="402.0" y="90.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-basic">
+<text x="480.0" y="108.5" text-anchor="middle" fill="#ffffff">core.basic</text>
+</a>
+<circle cx="411.0" cy="104.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.singleton — 进行中
+单例缓存</title>
+<rect x="292.0" y="164.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-singleton">
+<text x="370.0" y="182.5" text-anchor="middle" fill="#ffffff">core.singleton</text>
+</a>
+<circle cx="301.0" cy="178.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.symbol — 进行中
+符号</title>
+<rect x="292.0" y="238.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-symbol">
+<text x="370.0" y="256.5" text-anchor="middle" fill="#ffffff">core.symbol</text>
+</a>
+<circle cx="301.0" cy="252.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.numbers — 进行中
+数值</title>
+<rect x="512.0" y="238.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-numbers">
+<text x="590.0" y="256.5" text-anchor="middle" fill="#ffffff">core.numbers</text>
+</a>
+<circle cx="521.0" cy="252.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.expr — 进行中
+表达式基类</title>
+<rect x="72.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-expr">
+<text x="150.0" y="330.5" text-anchor="middle" fill="#ffffff">core.expr</text>
+</a>
+<circle cx="81.0" cy="326.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.add — 进行中
+加法</title>
+<rect x="72.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-add">
+<text x="150.0" y="404.5" text-anchor="middle" fill="#ffffff">core.add</text>
+</a>
+<circle cx="81.0" cy="400.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.mul — 进行中
+乘法</title>
+<rect x="182.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-mul">
+<text x="260.0" y="478.5" text-anchor="middle" fill="#ffffff">core.mul</text>
+</a>
+<circle cx="191.0" cy="474.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>core.power — 进行中
+幂</title>
+<rect x="402.0" y="534.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-core-power">
+<text x="480.0" y="552.5" text-anchor="middle" fill="#ffffff">core.power</text>
+</a>
+<circle cx="411.0" cy="548.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>printing.str — 进行中
+字符串打印</title>
+<rect x="72.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-printing-str">
+<text x="150.0" y="626.5" text-anchor="middle" fill="#ffffff">printing.str</text>
+</a>
+<circle cx="81.0" cy="622.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>printing.repr — 进行中
+srepr 打印</title>
+<rect x="12.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-printing-repr">
+<text x="90.0" y="700.5" text-anchor="middle" fill="#ffffff">printing.repr</text>
+</a>
+<circle cx="21.0" cy="696.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-active">
+<title>capi — 进行中
+C ABI 接口</title>
+<rect x="12.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<a href="#if-capi">
+<text x="90.0" y="774.5" text-anchor="middle" fill="#ffffff">capi</text>
+</a>
+<circle cx="21.0" cy="770.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-todo">
+<title>core.assumptions — 待开始
+假设系统</title>
+<rect x="292.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-core-assumptions">
+<text x="370.0" y="330.5" text-anchor="middle" fill="#444444">core.assumptions</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>core.evalf — 待开始
+数值求值</title>
+<rect x="292.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-core-evalf">
+<text x="370.0" y="404.5" text-anchor="middle" fill="#444444">core.evalf</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>logic.boolalg — 待开始
+布尔代数</title>
+<rect x="512.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-logic-boolalg">
+<text x="590.0" y="404.5" text-anchor="middle" fill="#444444">logic.boolalg</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>functions.elementary — 待开始
+初等函数</title>
+<rect x="292.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-functions-elementary">
+<text x="370.0" y="626.5" text-anchor="middle" fill="#444444">functions.elementary</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>functions.combinatorial — 待开始
+组合与特殊函数</title>
+<rect x="402.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-functions-combinatorial">
+<text x="480.0" y="478.5" text-anchor="middle" fill="#444444">functions.combinatorial</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>printing.latex — 待开始
+LaTeX 打印</title>
+<rect x="207.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-printing-latex">
+<text x="285.0" y="700.5" text-anchor="middle" fill="#444444">printing.latex</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>parsing.sympify — 待开始
+解析与 sympify</title>
+<rect x="402.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-parsing-sympify">
+<text x="480.0" y="700.5" text-anchor="middle" fill="#444444">parsing.sympify</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>ntheory — 待开始
+数论</title>
+<rect x="512.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-ntheory">
+<text x="590.0" y="330.5" text-anchor="middle" fill="#444444">ntheory</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>polys.domains — 待开始
+多项式域</title>
+<rect x="732.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-polys-domains">
+<text x="810.0" y="330.5" text-anchor="middle" fill="#444444">polys.domains</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>polys.polytools — 待开始
+多项式工具</title>
+<rect x="732.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-polys-polytools">
+<text x="810.0" y="404.5" text-anchor="middle" fill="#444444">polys.polytools</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>expand — 待开始
+展开</title>
+<rect x="512.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-expand">
+<text x="590.0" y="626.5" text-anchor="middle" fill="#444444">expand</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>utilities — 待开始
+辅助工具</title>
+<rect x="512.0" y="164.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-utilities">
+<text x="590.0" y="182.5" text-anchor="middle" fill="#444444">utilities</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>sets — 待开始
+集合与区间</title>
+<rect x="622.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-sets">
+<text x="700.0" y="478.5" text-anchor="middle" fill="#444444">sets</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>simplify — 待开始
+化简</title>
+<rect x="597.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-simplify">
+<text x="675.0" y="700.5" text-anchor="middle" fill="#444444">simplify</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>matrices — 待开始
+矩阵</title>
+<rect x="732.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-matrices">
+<text x="810.0" y="626.5" text-anchor="middle" fill="#444444">matrices</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>solvers — 待开始
+求解器</title>
+<rect x="207.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-solvers">
+<text x="285.0" y="774.5" text-anchor="middle" fill="#444444">solvers</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>series — 待开始
+级数</title>
+<rect x="792.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-series">
+<text x="870.0" y="700.5" text-anchor="middle" fill="#444444">series</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>limits — 待开始
+极限</title>
+<rect x="402.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-limits">
+<text x="480.0" y="774.5" text-anchor="middle" fill="#444444">limits</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>integrals — 待开始
+积分</title>
+<rect x="597.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-integrals">
+<text x="675.0" y="774.5" text-anchor="middle" fill="#444444">integrals</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>codegen — 待开始
+代码打印</title>
+<rect x="792.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-codegen">
+<text x="870.0" y="774.5" text-anchor="middle" fill="#444444">codegen</text>
+</a>
+</g>
+</svg>
+</div>
+<h3>接口列表</h3>
+<p class="note">列表按依赖 DAG 的拓扑顺序自上而下排列：任一接口都排在它依赖的所有接口之后；这个顺序同时也是提交顺序，一个接口一个 commit。</p>
+<div class="scroll"><table class="progress-table">
+<colgroup><col style="width:40px"><col style="width:62px"><col style="width:158px"><col style="width:172px"><col style="width:182px"><col style="width:130px"><col></colgroup>
+<thead><tr><th>序号</th><th>状态</th><th>接口</th><th>上游对照</th><th>C++ 实现</th><th>依赖</th><th>说明</th></tr></thead>
+<tbody>
+<tr id="if-core-errors" class="prow-active"><td class="seq">1</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.errors</code><br><span class="iname">错误类型</span></td><td class="path"><code>sympy/core/coreerrors.py</code></td><td class="path"><code>include/symcpp/core/coreerrors.hpp</code></td><td class="deps">—</td><td class="summary">定义 BaseCoreError 与本切片各异常，供上层接口统一抛出。</td></tr>
+<tr id="if-core-basic" class="prow-active"><td class="seq">2</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.basic</code><br><span class="iname">基础表达式对象</span></td><td class="path"><code>sympy/core/basic.py</code></td><td class="path"><code>include/symcpp/core/basic.hpp</code></td><td class="deps">core.errors</td><td class="summary">Basic 抽象基类：参数访问、哈希、结构相等、冻结排序与 compare。</td></tr>
+<tr id="if-core-singleton" class="prow-active"><td class="seq">3</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.singleton</code><br><span class="iname">单例缓存</span></td><td class="path"><code>sympy/core/singleton.py</code></td><td class="path"><code>include/symcpp/core/singleton.hpp</code></td><td class="deps">core.basic</td><td class="summary">单例对象的注册与复用（零、一、负一等小常数）。</td></tr>
+<tr id="if-core-symbol" class="prow-active"><td class="seq">4</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.symbol</code><br><span class="iname">符号</span></td><td class="path"><code>sympy/core/symbol.py</code></td><td class="path"><code>include/symcpp/core/symbol.hpp</code></td><td class="deps">core.basic<br>core.singleton</td><td class="summary">Symbol 节点及名称访问。</td></tr>
+<tr id="if-core-numbers" class="prow-active"><td class="seq">5</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.numbers</code><br><span class="iname">数值</span></td><td class="path"><code>sympy/core/numbers.py</code></td><td class="path"><code>include/symcpp/core/numbers.hpp</code></td><td class="deps">core.basic<br>core.singleton</td><td class="summary">Integer 与 Rational：用 Boost.Multiprecision 的 cpp_int 存分子分母，公共头不暴露 Boost 类型。</td></tr>
+<tr id="if-core-expr" class="prow-active"><td class="seq">6</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.expr</code><br><span class="iname">表达式基类</span></td><td class="path"><code>sympy/core/expr.py</code></td><td class="path"><code>include/symcpp/core/expr.hpp</code></td><td class="deps">core.basic<br>core.symbol<br>core.numbers</td><td class="summary">Expr 公共接口、有序项与有序因子、default_sort_key 等排序规则。</td></tr>
+<tr id="if-core-add" class="prow-active"><td class="seq">7</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.add</code><br><span class="iname">加法</span></td><td class="path"><code>sympy/core/add.py</code></td><td class="path"><code>include/symcpp/core/add.hpp</code></td><td class="deps">core.expr<br>core.numbers</td><td class="summary">Add 的展平、合并同类项、取负及打印所需的项排序。</td></tr>
+<tr id="if-core-mul" class="prow-active"><td class="seq">8</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.mul</code><br><span class="iname">乘法</span></td><td class="path"><code>sympy/core/mul.py</code></td><td class="path"><code>include/symcpp/core/mul.hpp</code></td><td class="deps">core.add<br>core.expr</td><td class="summary">Mul 的展平、系数合并、分母拆分与有理系数的分配规则。</td></tr>
+<tr id="if-core-power" class="prow-active"><td class="seq">9</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>core.power</code><br><span class="iname">幂</span></td><td class="path"><code>sympy/core/power.py</code></td><td class="path"><code>include/symcpp/core/power.hpp</code></td><td class="deps">core.mul<br>core.numbers</td><td class="summary">Pow 的指数合并、整数指数分配与有理数完全幂求值。</td></tr>
+<tr id="if-printing-str" class="prow-active"><td class="seq">10</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>printing.str</code><br><span class="iname">字符串打印</span></td><td class="path"><code>sympy/printing/str.py</code></td><td class="path"><code>include/symcpp/printing/str.hpp</code></td><td class="deps">core.add<br>core.mul<br>core.power</td><td class="summary">StrPrinter：Add / Mul / Pow / Rational 的括号和符号规则，输出与 SymPy str() 逐字符一致。</td></tr>
+<tr id="if-printing-repr" class="prow-active"><td class="seq">11</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>printing.repr</code><br><span class="iname">srepr 打印</span></td><td class="path"><code>sympy/printing/repr.py</code></td><td class="path"><code>include/symcpp/printing/repr.hpp</code></td><td class="deps">printing.str</td><td class="summary">ReprPrinter：输出 Integer(...)、Rational(...)、Symbol(...) 等可读结构。</td></tr>
+<tr id="if-capi" class="prow-active"><td class="seq">12</td><td><span class="badge badge-active">进行中</span></td><td class="ident"><code>capi</code><br><span class="iname">C ABI 接口</span></td><td class="path"><code>src/capi/symcpp_c.cpp</code></td><td class="path"><code>include/symcpp/symcpp.h</code></td><td class="deps">printing.repr</td><td class="summary">纯 C 不透明句柄与 sym_expr_* 函数，支持从输入表达式得到 str 与 srepr 结果。</td></tr>
+<tr id="if-core-assumptions" class="prow-todo"><td class="seq">13</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>core.assumptions</code><br><span class="iname">假设系统</span></td><td class="path"><code>sympy/core/assumptions.py</code></td><td class="path"><code>include/symcpp/core/assumptions.hpp</code></td><td class="deps">core.basic<br>core.symbol</td><td class="summary">表达式属性查询与假设派生（positive、real、integer 等）。</td></tr>
+<tr id="if-core-evalf" class="prow-todo"><td class="seq">14</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>core.evalf</code><br><span class="iname">数值求值</span></td><td class="path"><code>sympy/core/evalf.py</code></td><td class="path"><code>include/symcpp/core/evalf.hpp</code></td><td class="deps">core.numbers<br>core.expr</td><td class="summary">按指定精度求值，并与 mpmath 的输出格式对齐。</td></tr>
+<tr id="if-logic-boolalg" class="prow-todo"><td class="seq">15</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>logic.boolalg</code><br><span class="iname">布尔代数</span></td><td class="path"><code>sympy/logic/boolalg.py</code></td><td class="path"><code>include/symcpp/logic/boolalg.hpp</code></td><td class="deps">core.basic<br>core.assumptions</td><td class="summary">布尔表达式、化简与 SAT 相关基础。</td></tr>
+<tr id="if-functions-elementary" class="prow-todo"><td class="seq">16</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>functions.elementary</code><br><span class="iname">初等函数</span></td><td class="path"><code>sympy/functions/elementary/</code></td><td class="path"><code>include/symcpp/functions/elementary/</code></td><td class="deps">core.evalf<br>core.assumptions<br>core.add<br>core.mul<br>core.power</td><td class="summary">exp / log、三角、双曲与复数函数。</td></tr>
+<tr id="if-functions-combinatorial" class="prow-todo"><td class="seq">17</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>functions.combinatorial</code><br><span class="iname">组合与特殊函数</span></td><td class="path"><code>sympy/functions/combinatorial/</code></td><td class="path"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps">core.numbers<br>core.evalf</td><td class="summary">阶乘、二项式、Gamma 等组合函数。</td></tr>
+<tr id="if-printing-latex" class="prow-todo"><td class="seq">18</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>printing.latex</code><br><span class="iname">LaTeX 打印</span></td><td class="path"><code>sympy/printing/latex.py</code></td><td class="path"><code>include/symcpp/printing/latex.hpp</code></td><td class="deps">printing.str</td><td class="summary">与 SymPy latex() 对齐的 LaTeX 输出。</td></tr>
+<tr id="if-parsing-sympify" class="prow-todo"><td class="seq">19</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>parsing.sympify</code><br><span class="iname">解析与 sympify</span></td><td class="path"><code>sympy/parsing/sympy_parser.py</code></td><td class="path"><code>include/symcpp/parsing/sympify.hpp</code></td><td class="deps">printing.str<br>core.numbers<br>core.add<br>core.mul<br>core.power</td><td class="summary">字符串表达式解析与 sympify 入口。</td></tr>
+<tr id="if-ntheory" class="prow-todo"><td class="seq">20</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>ntheory</code><br><span class="iname">数论</span></td><td class="path"><code>sympy/ntheory/</code></td><td class="path"><code>include/symcpp/ntheory/</code></td><td class="deps">core.numbers</td><td class="summary">素数、因数分解、模运算等基础数论。</td></tr>
+<tr id="if-polys-domains" class="prow-todo"><td class="seq">21</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>polys.domains</code><br><span class="iname">多项式域</span></td><td class="path"><code>sympy/polys/domains/</code></td><td class="path"><code>include/symcpp/polys/domains/</code></td><td class="deps">core.numbers</td><td class="summary">整数环、有理数域及数域运算。</td></tr>
+<tr id="if-polys-polytools" class="prow-todo"><td class="seq">22</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>polys.polytools</code><br><span class="iname">多项式工具</span></td><td class="path"><code>sympy/polys/polytools.py</code></td><td class="path"><code>include/symcpp/polys/polytools.hpp</code></td><td class="deps">polys.domains<br>core.expr</td><td class="summary">多项式环、GCD、因式分解、结式、Gröbner 基与求根。</td></tr>
+<tr id="if-expand" class="prow-todo"><td class="seq">23</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>expand</code><br><span class="iname">展开</span></td><td class="path"><code>sympy/core/expr.py</code></td><td class="path"><code>include/symcpp/core/expand.hpp</code></td><td class="deps">core.add<br>core.mul<br>core.power</td><td class="summary">expand 系列：分配律展开与三角展开等。</td></tr>
+<tr id="if-utilities" class="prow-todo"><td class="seq">24</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>utilities</code><br><span class="iname">辅助工具</span></td><td class="path"><code>sympy/utilities/</code></td><td class="path"><code>include/symcpp/utilities/</code></td><td class="deps">core.basic</td><td class="summary">迭代、缓存、计时等基础辅助。</td></tr>
+<tr id="if-sets" class="prow-todo"><td class="seq">25</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>sets</code><br><span class="iname">集合与区间</span></td><td class="path"><code>sympy/sets/</code></td><td class="path"><code>include/symcpp/sets/</code></td><td class="deps">core.basic<br>logic.boolalg</td><td class="summary">有限集、区间、并交差及集合关系。</td></tr>
+<tr id="if-simplify" class="prow-todo"><td class="seq">26</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>simplify</code><br><span class="iname">化简</span></td><td class="path"><code>sympy/simplify/</code></td><td class="path"><code>include/symcpp/simplify/</code></td><td class="deps">expand<br>functions.elementary<br>core.assumptions</td><td class="summary">simplify 主流程以及 trigsimp / powsimp / radsimp 等。</td></tr>
+<tr id="if-matrices" class="prow-todo"><td class="seq">27</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>matrices</code><br><span class="iname">矩阵</span></td><td class="path"><code>sympy/matrices/</code></td><td class="path"><code>include/symcpp/matrices/</code></td><td class="deps">core.add<br>core.mul<br>core.power</td><td class="summary">矩阵基础运算、行列式、逆与特征值。</td></tr>
+<tr id="if-solvers" class="prow-todo"><td class="seq">28</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>solvers</code><br><span class="iname">求解器</span></td><td class="path"><code>sympy/solvers/</code></td><td class="path"><code>include/symcpp/solvers/</code></td><td class="deps">polys.polytools<br>sets<br>simplify</td><td class="summary">方程、不等式与基础 ODE 求解。</td></tr>
+<tr id="if-series" class="prow-todo"><td class="seq">29</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>series</code><br><span class="iname">级数</span></td><td class="path"><code>sympy/series/</code></td><td class="path"><code>include/symcpp/series/</code></td><td class="deps">functions.elementary<br>core.evalf</td><td class="summary">series、Order 项与级数运算。</td></tr>
+<tr id="if-limits" class="prow-todo"><td class="seq">30</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>limits</code><br><span class="iname">极限</span></td><td class="path"><code>sympy/series/limits.py</code></td><td class="path"><code>include/symcpp/series/limits.hpp</code></td><td class="deps">series</td><td class="summary">limit 与左右极限。</td></tr>
+<tr id="if-integrals" class="prow-todo"><td class="seq">31</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>integrals</code><br><span class="iname">积分</span></td><td class="path"><code>sympy/integrals/</code></td><td class="path"><code>include/symcpp/integrals/</code></td><td class="deps">simplify<br>polys.polytools<br>series</td><td class="summary">符号积分、有理函数积分与常用启发式。</td></tr>
+<tr id="if-codegen" class="prow-todo"><td class="seq">32</td><td><span class="badge badge-todo">待开始</span></td><td class="ident"><code>codegen</code><br><span class="iname">代码打印</span></td><td class="path"><code>sympy/printing/codeprinter.py</code></td><td class="path"><code>include/symcpp/printing/codegen.hpp</code></td><td class="deps">printing.latex<br>printing.str</td><td class="summary">C / Python 等目标语言的代码生成。</td></tr>
+</tbody></table></div>
+<p class="note">说明：本页不记录任何日期，也不使用 Project 排期；接口是否完成只以这里的状态和主仓库的提交为准。</p>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+    <p class="credit">By Cream-CN，感谢SymPy的各位开发者的贡献</p>
+  </div>
+</div>
+</body>
+</html>
