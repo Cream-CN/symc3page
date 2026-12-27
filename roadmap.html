@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开发路线 - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="index.html">主页</a></li>
+    <li><a href="features.html">功能与模块</a></li>
+    <li><a href="download.html">下载</a></li>
+    <li><a href="docs.html">文档</a></li>
+    <li class="active"><a href="roadmap.html">开发路线</a></li>
+    <li><a href="development.html">开发与贡献</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+
+<h2>开发路线</h2>
+<p>大原则：先做能判定“对不对”的对照测试工具，再写表达式内核；先内核，再函数和多项式，最后才是求解和积分。倒过来做会返工。</p>
+
+<table>
+  <tr><th style="width:26%">阶段</th><th>要完成的事</th><th style="width:30%">完成的标志</th></tr>
+  <tr><td>0. 工程准备</td><td>冻结一份上游 SymPy 源码作基准；建好 CMake + C++14 目录结构、Boost 封装层、CI 编译矩阵；定下文件命名与注释对照规则。</td><td>三个平台空库能编过，规范文档落盘</td></tr>
+  <tr><td>1. 对照测试工具</td><td>写 Python 脚本批量跑 SymPy 生成预期输出；写 C++ 测试程序读入同样的表达式并逐字段比对；支持随机生成表达式并自动找最小反例。</td><td>能一键出各模块通过率报告</td></tr>
+  <tr><td>2. core 内核</td><td>按 basic → symbol/numbers → expr/operations → add/mul/power 的顺序逐文件移植；做相等性、哈希、假设标记和 subs。</td><td>core 对照用例全部通过</td></tr>
+  <tr><td>3. 打印与解析</td><td>实现 str、srepr、LaTeX 打印和 parse_expr 子集解析。</td><td>字符串逐字符一致，srepr 能解析回原结构</td></tr>
+  <tr><td>4. 函数库</td><td>初等函数、组合函数、部分特殊函数，以及 evalf 数值求值。</td><td>函数求值与 SymPy/mpmath 在设定精度内一致</td></tr>
+  <tr><td>5. 多项式 polys</td><td>多项式环与数域、GCD、因式分解、Gröbner 基、结式、求根。</td><td>polys 模块对照测试通过</td></tr>
+  <tr><td>6. 化简 simplify</td><td>模式匹配 Wild、expand 系列、simplify 主流程、trigsimp/powsimp/radsimp 等。</td><td>化简对照通过率达标（目标 95% 以上）</td></tr>
+  <tr><td>7. 矩阵与求解</td><td>矩阵基础运算与特征值、集合与区间、方程/不等式/ODE 基础解法。</td><td>matrices、sets、solvers v1 用例通过</td></tr>
+  <tr><td>8. 级数极限积分</td><td>limit、series、Order 项、符号积分（先做有理函数和常用启发式）。</td><td>对应模块 v1 用例通过</td></tr>
+  <tr><td>9. C 接口与 v1.0</td><td>封装 extern "C" 接口；性能基准测试、泄漏检查、补文档，发第一个正式版本。</td><td>纯 C 程序能链接调用，文档齐备</td></tr>
+  <tr><td>10. 后续维护</td><td>定期比对上游 SymPy 新版本的改动并移植；再按需求扩展 stats、physics 等模块。</td><td>形成固定的上游同步流程</td></tr>
+</table>
+<p class="note">说明：这里只列先后顺序，不随便写死完成日期。人力投入变化时日期会跟着变，具体排期以仓库内维护的进度表为准。</p>
+
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>项目状态</h3>
+  <p>当前阶段：早期开发，尚未发布正式版本。</p>
+  <ul>
+    <li>语言标准：C++14</li>
+    <li>构建工具：CMake</li>
+    <li>前置依赖：Boost（允许）</li>
+    <li>许可证：BSD（沿用上游）</li>
+  </ul>
+</div>
+
+<div class="sidebar-card">
+  <h3>代码仓库</h3>
+  <p>C++ 主代码仓库正在整理，地址确定后在本站公布。可关注：</p>
+  <p><a href="https://github.com/Cream-CN">github.com/Cream-CN</a></p>
+  <p>用于对照测试的上游 SymPy（SSH）：</p>
+  <code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+
+<div class="sidebar-card">
+  <h3>快速链接</h3>
+  <ul>
+    <li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li>
+    <li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li>
+    <li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li>
+    <li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li>
+    <li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li>
+  </ul>
+</div>
+
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。 本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+  </div>
+</div>
+</body>
+</html>

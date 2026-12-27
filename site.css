@@ -1,0 +1,326 @@
+/* SymC++ site stylesheet.
+   Layout and palette follow the classic SymPy website: #3B5526 green,
+   #81B953 accent, #EEE page background, white content blocks, left content
+   plus a right-hand sidebar. Plain CSS only; no external font or JS needed. */
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #eeeeee;
+  color: #222222;
+  font-family: Verdana, Arial, "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+#container {
+  width: 1000px;
+  margin: 0 auto;
+}
+
+#masthead {
+  padding: 20px 0 12px 4px;
+}
+
+#masthead h1 {
+  display: inline-block;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 0;
+}
+
+#masthead h1 a {
+  color: #3B5526;
+  text-decoration: none;
+}
+
+#masthead h1 a:hover {
+  text-decoration: underline;
+}
+
+#masthead .tagline {
+  display: inline-block;
+  margin-left: 14px;
+  color: #556644;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+#masthead p.desc {
+  margin: 4px 0 0 0;
+  color: #555555;
+  font-size: 12px;
+}
+
+#mainnav {
+  background: #3B5526;
+  border-bottom: 4px solid #81B953;
+}
+
+#mainnav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px;
+}
+
+#mainnav ul li {
+  display: inline-block;
+}
+
+#mainnav ul li a {
+  display: block;
+  padding: 8px 14px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#mainnav ul li a:hover {
+  background: #5B7745;
+  text-decoration: none;
+}
+
+#mainnav ul li.active {
+  background: #81B953;
+}
+
+#mainnav ul li.active a {
+  color: #ffffff;
+}
+
+#main {
+  margin-top: 16px;
+}
+
+#main:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+#content {
+  float: left;
+  width: 676px;
+  background: #ffffff;
+  border: 1px solid #c9c9c9;
+  padding: 2px 18px 16px 18px;
+  box-sizing: border-box;
+}
+
+#content.wide {
+  float: none;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+#sidebar {
+  float: right;
+  width: 288px;
+}
+
+h2 {
+  color: #3B5526;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 16px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #d6e2cc;
+}
+
+#content > h2:first-child,
+#content > div.intro + h2 {
+  margin-top: 12px;
+}
+
+h3 {
+  color: #3B5526;
+  font-size: 14px;
+  margin: 14px 0 5px 0;
+}
+
+p {
+  margin: 7px 0;
+}
+
+ul, ol {
+  margin: 6px 0 10px 24px;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+a:link, a:visited {
+  color: #2F5E1E;
+  text-decoration: underline;
+}
+
+a:hover, a:active {
+  color: #4FAF00;
+  text-decoration: underline;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  background: #f3f3ef;
+  padding: 0 3px;
+}
+
+pre {
+  background: #f6f6f2;
+  border: 1px solid #cccccc;
+  border-left: 3px solid #3B5526;
+  padding: 8px 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  margin: 8px 0 12px 0;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+.intro {
+  background: #eef3ea;
+  border: 1px solid #c5d4b8;
+  padding: 8px 12px;
+  margin: 14px 0 12px 0;
+}
+
+.intro h2 {
+  border: none;
+  margin: 2px 0 6px 0;
+  padding: 0;
+  font-size: 21px;
+}
+
+.note {
+  color: #555555;
+  font-size: 12px;
+}
+
+.small {
+  font-size: 11px;
+}
+
+.date {
+  color: #3B5526;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 14px 0;
+  font-size: 12px;
+}
+
+th {
+  background: #3B5526;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 5px 8px;
+  border: 1px solid #2c411d;
+}
+
+td {
+  padding: 5px 8px;
+  border: 1px solid #d5d5d5;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: #f3f7f0;
+}
+
+.sidebar-card {
+  background: #ffffff;
+  border: 1px solid #c9c9c9;
+  border-top: 3px solid #3B5526;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.sidebar-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  font-weight: bold;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 4px;
+}
+
+.sidebar-card ul {
+  list-style: disc;
+  margin: 4px 0 4px 18px;
+}
+
+.sidebar-card p {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.sidebar-card code {
+  font-size: 11px;
+  word-break: break-all;
+}
+
+#footer {
+  clear: both;
+  border-top: 2px solid #3B5526;
+  margin-top: 18px;
+  margin-bottom: 24px;
+  padding: 8px 4px;
+  color: #555555;
+  font-size: 12px;
+}
+
+#footer p {
+  margin: 3px 0;
+}
+
+@media screen and (max-width: 1040px) {
+  #container {
+    width: 96%;
+  }
+  #content {
+    width: 65%;
+  }
+  #sidebar {
+    width: 33%;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  #masthead h1 {
+    font-size: 28px;
+  }
+  #masthead .tagline {
+    display: block;
+    margin-left: 0;
+  }
+  #mainnav ul li {
+    display: block;
+    border-bottom: 1px solid #557542;
+  }
+  #content, #sidebar {
+    float: none;
+    width: 100%;
+  }
+  #sidebar {
+    margin-top: 14px;
+  }
+}

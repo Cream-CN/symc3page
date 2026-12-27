@@ -1,5 +1,98 @@
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-   <meta http-equiv="refresh" content="0;URL=en/development.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开发与贡献 - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css" type="text/css">
 </head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="index.html">主页</a></li>
+    <li><a href="features.html">功能与模块</a></li>
+    <li><a href="download.html">下载</a></li>
+    <li><a href="docs.html">文档</a></li>
+    <li><a href="roadmap.html">开发路线</a></li>
+    <li class="active"><a href="development.html">开发与贡献</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+
+<h2>开发与贡献</h2>
+<p>项目刚起步，缺人写代码、补对照用例、找行为不一致的地方。下面是目前定的几条规矩。</p>
+
+<h3>怎么提代码</h3>
+<ol>
+  <li>先在 GitHub 上 fork 对应的代码仓库，从主开发分支拉一个自己的分支。</li>
+  <li>一次改动集中在一个模块或一个问题上，不要把顺手格式化整个仓库的改动混进来。</li>
+  <li>写好测试再提 pull request。哪怕只改了某个边界条件，也请附上能触发它的表达式。</li>
+</ol>
+
+<h3>写代码时的约定</h3>
+<ul>
+  <li><strong>语言标准：</strong>只用 C++14，不偷偷用 <code>std::optional</code> 之类的 C++17 特性。</li>
+  <li><strong>跟上游对齐命名：</strong>上游叫 <code>Add</code>、<code>Mul</code>、<code>Pow</code>，C++ 里也叫这个名字；文件路径也跟着 <code>sympy/</code> 走。</li>
+  <li><strong>注释标明出处：</strong>每个源文件开头写清楚对应的 <code>sympy/xxx/yyy.py</code> 路径和参照的上游 commit。算法和上游不一样的地方，在注释里写明为什么改。</li>
+  <li><strong>表达式节点不可变：</strong>表达式创建之后不再修改内部内容，化简返回新对象（内部共享引用）。这和 SymPy 的做法一致，也能避开一堆别名修改带来的怪 bug。</li>
+  <li><strong>不许“看起来等价”就交差：</strong>把表达式打印成字符串和 <code>srepr</code>，跟固定版本的 SymPy 比，对不上就查清楚差在哪一步。</li>
+</ul>
+
+<h3>对照测试怎么跑</h3>
+<p>测试分两层：一层是从 SymPy 导出的固定用例（JSON 格式），拿 C++ 结果直接比对；另一层是随机生成的表达式树，同一份表达式同时喂给两边，一旦出现分歧就自动缩减成最小反例。随机测试发现的反例会挑出来放进固定用例里，防止以后复发。</p>
+
+<h3>这个网站怎么改</h3>
+<p>你现在看到的网页源码就在 <a href="https://github.com/Cream-CN/symc3page">Cream-CN/symc3page</a> 仓库的根目录里，是纯静态 HTML 加一个 <code>site.css</code>，不跑模板引擎，也不用装 Python 包。把仓库克隆下来双击 <code>index.html</code> 就能在浏览器里预览。</p>
+<pre><code>git clone git@github.com:Cream-CN/symc3page.git
+cd symc3page</code></pre>
+<p>推送改动前请确认本地浏览器里样式正常，不要引入外部字体 CDN 或统计脚本，保持页面干净。</p>
+
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>项目状态</h3>
+  <p>当前阶段：早期开发，尚未发布正式版本。</p>
+  <ul>
+    <li>语言标准：C++14</li>
+    <li>构建工具：CMake</li>
+    <li>前置依赖：Boost（允许）</li>
+    <li>许可证：BSD（沿用上游）</li>
+  </ul>
+</div>
+
+<div class="sidebar-card">
+  <h3>代码仓库</h3>
+  <p>C++ 主代码仓库正在整理，地址确定后在本站公布。可关注：</p>
+  <p><a href="https://github.com/Cream-CN">github.com/Cream-CN</a></p>
+  <p>用于对照测试的上游 SymPy（SSH）：</p>
+  <code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+
+<div class="sidebar-card">
+  <h3>快速链接</h3>
+  <ul>
+    <li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li>
+    <li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li>
+    <li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li>
+    <li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li>
+    <li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li>
+  </ul>
+</div>
+
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。 本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+  </div>
+</div>
+</body>
 </html>

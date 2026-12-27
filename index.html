@@ -1,5 +1,106 @@
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-   <meta http-equiv="refresh" content="0;URL=en/index.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SymC++ - SymPy 的 C++14 分叉</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css" type="text/css">
 </head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li class="active"><a href="index.html">主页</a></li>
+    <li><a href="features.html">功能与模块</a></li>
+    <li><a href="download.html">下载</a></li>
+    <li><a href="docs.html">文档</a></li>
+    <li><a href="roadmap.html">开发路线</a></li>
+    <li><a href="development.html">开发与贡献</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+
+<div class="intro">
+  <h2>关于 SymC++</h2>
+  <p>SymC++ 是把 SymPy 用 C++14 重新实现的分叉。SymPy 是 Python 写的符号数学库，接口清楚、功能齐全，但要把符号计算嵌进 C++ 程序里就得带着 Python 解释器，批量计算也受解释器速度限制。</p>
+  <p>我们的做法很直接：照着 SymPy 的源码一个模块一个模块地改写，保留原有的类名、函数名和化简规则，用同一批测试用例在两边跑，要求同样的输入得到同样的输出。</p>
+</div>
+
+<h2>为什么另做一个 C++ 版</h2>
+<ul>
+  <li><strong>输入相同，输出就要相同。</strong> 不是只算得“差不多”。表达式打印成字符串、<code>srepr</code> 结构、<code>simplify</code> 和 <code>expand</code> 的结果，都要与固定版本的 SymPy 对齐。</li>
+  <li><strong>不脱离上游结构。</strong> C++ 代码按 <code>sympy/</code> 的目录和文件名排布，比如 <code>sympy/core/add.py</code> 对应 <code>src/core/add.cpp</code>。以后上游修了 bug，顺着文件名就能找到该改哪里。</li>
+  <li><strong>只用 C++14。</strong> 不为用新特性而抬高编译门槛。GCC 7+、Clang 5+、MSVC 2017 及以上的编译器都应当能编译。</li>
+  <li><strong>依赖尽量少。</strong> 允许使用 Boost（整数和有理数用 Boost.Multiprecision），除此之外不堆第三方库。</li>
+</ul>
+
+<h2>接口大概长什么样</h2>
+<p>下面是计划中的写法（接口草案，主代码仓库整理中，尚未发布头文件）：</p>
+<pre><code>#include &lt;symcpp/symcpp.h&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    symcpp::Expr x = symcpp::symbol("x");
+    symcpp::Expr e = symcpp::expand((x + 1) * (x + 1));
+    std::cout &lt;&lt; e &lt;&lt; std::endl;   // 目标输出：x**2 + 2*x + 1
+    return 0;
+}</code></pre>
+<p>同时会提供一套纯 C 接口（<code>sym_expr_t</code> 不透明句柄加函数），方便嵌进 C 工程，或者给别的语言做绑定。</p>
+
+<h2>现在进展到哪了</h2>
+<p>说实话：还在起步阶段。工程骨架、模块划分和排期正在整理，各计算模块尚未完成移植，暂时也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，逐模块的清单和完成状态见<a href="features.html">功能与模块</a>。</p>
+
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>项目状态</h3>
+  <p>当前阶段：早期开发，尚未发布正式版本。</p>
+  <ul>
+    <li>语言标准：C++14</li>
+    <li>构建工具：CMake</li>
+    <li>前置依赖：Boost（允许）</li>
+    <li>许可证：BSD（沿用上游）</li>
+  </ul>
+</div>
+
+<div class="sidebar-card">
+  <h3>代码仓库</h3>
+  <p>C++ 主代码仓库正在整理，地址确定后在本站公布。可关注：</p>
+  <p><a href="https://github.com/Cream-CN">github.com/Cream-CN</a></p>
+  <p>用于对照测试的上游 SymPy（SSH）：</p>
+  <code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+
+<div class="sidebar-card">
+  <h3>快速链接</h3>
+  <ul>
+    <li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li>
+    <li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li>
+    <li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li>
+    <li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li>
+    <li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li>
+  </ul>
+</div>
+
+
+<div class="sidebar-card">
+  <h3>近况</h3>
+  <p><span class="date">2026-12-27</span><br>主页换为 SymC++ 内容，移除原 SymPy 模板和多语言构建脚本。</p>
+  <p><span class="date">2026-12</span><br>定下 C++14 路线与逐模块移植顺序，先做对照测试工具。</p>
+</div>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。 本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+  </div>
+</div>
+</body>
 </html>

@@ -1,5 +1,96 @@
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-   <meta http-equiv="refresh" content="0;URL=en/download.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载 - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css" type="text/css">
 </head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="index.html">主页</a></li>
+    <li><a href="features.html">功能与模块</a></li>
+    <li class="active"><a href="download.html">下载</a></li>
+    <li><a href="docs.html">文档</a></li>
+    <li><a href="roadmap.html">开发路线</a></li>
+    <li><a href="development.html">开发与贡献</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+
+<h2>下载</h2>
+<p>目前<strong>还没有正式发布版本</strong>，没有打好的压缩包，也没有编译好的库文件。等核心模块的对照测试能跑过一批之后，我们会在这里放第一个预览版（0.1 或预发布 tag）。</p>
+
+<h2>构建环境要求</h2>
+<ul>
+  <li>支持 C++14 的 C++ 编译器：GCC 7 以上、Clang 5 以上，或 Visual Studio 2017 及以上（MSVC）。</li>
+  <li>CMake 3.10 及以上。</li>
+  <li>Boost 开发库（用到 Boost.Multiprecision 等头文件库，不需要编译 Boost 全部组件）。</li>
+  <li>编译静态库/动态库的标准构建工具（Linux 下 make 或 ninja，Windows 下 MSBuild 或 Ninja）。</li>
+</ul>
+
+<h2>从源码构建（预定方式）</h2>
+<p>下面的命令是预定的标准 CMake 流程。主仓库对外公布之后，把第一行的仓库地址替换为正式地址即可；如果目录名不同，后续参数保持不变。</p>
+<pre><code>git clone &lt;主代码仓库 SSH 地址&gt;
+cd &lt;仓库目录名&gt;
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel</code></pre>
+<p>构建完成后会生成 C++ 库（<code>symcpp</code>）和一个纯 C 的动态库/静态库（<code>symcpp_c</code>），对外头文件位于 <code>include/symcpp/</code> 与 <code>include/symcpp_capi.h</code>。Windows 下会同时生成对应的 <code>.dll</code> 与 <code>.lib</code>。</p>
+
+<h2>获取用于对照的上游 SymPy</h2>
+<p>开发和测试需要在本机放一份 SymPy 用来生成对照结果（golden 数据）。建议用 SSH 克隆，并切到指定版本标签，避免测试基准随便变动：</p>
+<pre><code>git clone git@github.com:sympy/sympy.git
+cd sympy
+git checkout 1.14.0</code></pre>
+<p class="note">注：上面 1.14.0 只是示例写法，项目正式冻结的上游版本号与 commit hash 会写进源码仓库的版本说明文件里。</p>
+
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>项目状态</h3>
+  <p>当前阶段：早期开发，尚未发布正式版本。</p>
+  <ul>
+    <li>语言标准：C++14</li>
+    <li>构建工具：CMake</li>
+    <li>前置依赖：Boost（允许）</li>
+    <li>许可证：BSD（沿用上游）</li>
+  </ul>
+</div>
+
+<div class="sidebar-card">
+  <h3>代码仓库</h3>
+  <p>C++ 主代码仓库正在整理，地址确定后在本站公布。可关注：</p>
+  <p><a href="https://github.com/Cream-CN">github.com/Cream-CN</a></p>
+  <p>用于对照测试的上游 SymPy（SSH）：</p>
+  <code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+
+<div class="sidebar-card">
+  <h3>快速链接</h3>
+  <ul>
+    <li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li>
+    <li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li>
+    <li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li>
+    <li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li>
+    <li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li>
+  </ul>
+</div>
+
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。 本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+  </div>
+</div>
+</body>
 </html>
