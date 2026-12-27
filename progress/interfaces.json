@@ -235,7 +235,7 @@
       "id": "ntheory",
       "source": "sympy/ntheory/",
       "target": "include/symcpp/ntheory/",
-      "status": "active",
+      "status": "done",
       "depends": ["core.numbers"],
       "name": {"zh-CN": "数论", "en": "Number theory"},
       "summary": {

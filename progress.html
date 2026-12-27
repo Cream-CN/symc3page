@@ -33,12 +33,12 @@
 <h2>进度概览</h2>
 <p class="note">状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态。</p>
 <table class="progress-stats"><tr>
-<th>已完成</th><td class="p-done">19</td>
-<th>进行中</th><td class="p-active">1</td>
+<th>已完成</th><td class="p-done">20</td>
+<th>进行中</th><td class="p-active">0</td>
 <th>待开始</th><td class="p-todo">12</td>
 <th>接口总数</th><td>32</td>
 </tr></table>
-<p class="progress-count">共 32 个接口：已完成 19 个，进行中 1 个，待开始 12 个。</p>
+<p class="progress-count">共 32 个接口：已完成 20 个，进行中 0 个，待开始 12 个。</p>
 <h3>依赖图（自上而下）</h3>
 <p class="note">每个方框是一个接口，箭头从被依赖的接口指向依赖它的接口；方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始）。点击方框可跳到下面的接口行。手机窄屏下，依赖图和接口表可以左右滑动查看。</p>
 <div class="dag">
@@ -263,14 +263,13 @@ LaTeX 打印</title>
 <text x="480.0" y="700.5" text-anchor="middle" fill="#ffffff">parsing.sympify</text>
 </a>
 </g>
-<g class="node node-active">
-<title>ntheory — 进行中
+<g class="node node-done">
+<title>ntheory — 已完成
 数论</title>
-<rect x="512.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<rect x="512.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-ntheory">
 <text x="590.0" y="330.5" text-anchor="middle" fill="#ffffff">ntheory</text>
 </a>
-<circle cx="521.0" cy="326.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
 </g>
 <g class="node node-todo">
 <title>polys.domains — 待开始
@@ -395,7 +394,7 @@ LaTeX 打印</title>
 <tr id="if-functions-combinatorial" class="prow-done"><td class="seq" data-label="序号">17</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>functions.combinatorial</code><br><span class="iname">组合与特殊函数</span></td><td class="path" data-label="上游对照"><code>sympy/functions/combinatorial/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps" data-label="依赖">core.numbers<br>core.evalf</td><td class="summary" data-label="说明">factorial / subfactorial / factorial2 / rf / ff / binomial 与 ComplexInfinity(zoo)（Gamma、贝努利数等其余组合函数待后续切片）。</td></tr>
 <tr id="if-printing-latex" class="prow-done"><td class="seq" data-label="序号">18</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>printing.latex</code><br><span class="iname">LaTeX 打印</span></td><td class="path" data-label="上游对照"><code>sympy/printing/latex.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/printing/latex.hpp</code></td><td class="deps" data-label="依赖">printing.str</td><td class="summary" data-label="说明">与 SymPy latex() 对齐的 LaTeX 输出：当前已实现节点（数值、符号、Add/Mul/Pow、exp/log、阶乘组合、布尔逻辑）及 mode、mul_symbol、根号/分数、希腊字母与上下标等设置。</td></tr>
 <tr id="if-parsing-sympify" class="prow-done"><td class="seq" data-label="序号">19</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>parsing.sympify</code><br><span class="iname">解析与 sympify</span></td><td class="path" data-label="上游对照"><code>sympy/parsing/sympy_parser.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/parsing/sympify.hpp</code></td><td class="deps" data-label="依赖">printing.str<br>core.numbers<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">字符串表达式解析与 sympify 入口；标准/隐式/全部 token 变换、parse_expr 与 sympify 重载、C ABI 解析入口。</td></tr>
-<tr id="if-ntheory" class="prow-active"><td class="seq" data-label="序号">20</td><td data-label="状态"><span class="badge badge-active">进行中</span></td><td class="ident" data-label="接口"><code>ntheory</code><br><span class="iname">数论</span></td><td class="path" data-label="上游对照"><code>sympy/ntheory/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/ntheory/</code></td><td class="deps" data-label="依赖">core.numbers</td><td class="summary" data-label="说明">素数、因数分解、模运算等基础数论。</td></tr>
+<tr id="if-ntheory" class="prow-done"><td class="seq" data-label="序号">20</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>ntheory</code><br><span class="iname">数论</span></td><td class="path" data-label="上游对照"><code>sympy/ntheory/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/ntheory/</code></td><td class="deps" data-label="依赖">core.numbers</td><td class="summary" data-label="说明">素数、因数分解、模运算等基础数论。</td></tr>
 <tr id="if-polys-domains" class="prow-todo"><td class="seq" data-label="序号">21</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>polys.domains</code><br><span class="iname">多项式域</span></td><td class="path" data-label="上游对照"><code>sympy/polys/domains/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/polys/domains/</code></td><td class="deps" data-label="依赖">core.numbers</td><td class="summary" data-label="说明">整数环、有理数域及数域运算。</td></tr>
 <tr id="if-polys-polytools" class="prow-todo"><td class="seq" data-label="序号">22</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>polys.polytools</code><br><span class="iname">多项式工具</span></td><td class="path" data-label="上游对照"><code>sympy/polys/polytools.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/polys/polytools.hpp</code></td><td class="deps" data-label="依赖">polys.domains<br>core.expr</td><td class="summary" data-label="说明">多项式环、GCD、因式分解、结式、Gröbner 基与求根。</td></tr>
 <tr id="if-expand" class="prow-todo"><td class="seq" data-label="序号">23</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>expand</code><br><span class="iname">展开</span></td><td class="path" data-label="上游对照"><code>sympy/core/expr.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/core/expand.hpp</code></td><td class="deps" data-label="依赖">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">expand 系列：分配律展开与三角展开等。</td></tr>

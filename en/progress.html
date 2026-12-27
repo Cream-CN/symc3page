@@ -33,12 +33,12 @@
 <h2>Progress summary</h2>
 <p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only.</p>
 <table class="progress-stats"><tr>
-<th>Done</th><td class="p-done">19</td>
-<th>In progress</th><td class="p-active">1</td>
+<th>Done</th><td class="p-done">20</td>
+<th>In progress</th><td class="p-active">0</td>
 <th>Not started</th><td class="p-todo">12</td>
 <th>Total</th><td>32</td>
 </tr></table>
-<p class="progress-count">32 interfaces in total: 19 done, 1 in progress, 12 not started.</p>
+<p class="progress-count">32 interfaces in total: 20 done, 0 in progress, 12 not started.</p>
 <h3>Dependency graph (top to bottom)</h3>
 <p class="note">Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below. On narrow phone screens, swipe horizontally to see the full graph and table.</p>
 <div class="dag">
@@ -263,14 +263,13 @@ Parsing and sympify</title>
 <text x="480.0" y="700.5" text-anchor="middle" fill="#ffffff">parsing.sympify</text>
 </a>
 </g>
-<g class="node node-active">
-<title>ntheory — In progress
+<g class="node node-done">
+<title>ntheory — Done
 Number theory</title>
-<rect x="512.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<rect x="512.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-ntheory">
 <text x="590.0" y="330.5" text-anchor="middle" fill="#ffffff">ntheory</text>
 </a>
-<circle cx="521.0" cy="326.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
 </g>
 <g class="node node-todo">
 <title>polys.domains — Not started
@@ -395,7 +394,7 @@ Code printers</title>
 <tr id="if-functions-combinatorial" class="prow-done"><td class="seq" data-label="No.">17</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>functions.combinatorial</code><br><span class="iname">Combinatorial functions</span></td><td class="path" data-label="Upstream"><code>sympy/functions/combinatorial/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps" data-label="Depends on">core.numbers<br>core.evalf</td><td class="summary" data-label="Summary">factorial, subfactorial, factorial2, rf, ff, binomial and ComplexInfinity (zoo); Gamma, Bernoulli numbers and other combinatorial functions remain for later slices.</td></tr>
 <tr id="if-printing-latex" class="prow-done"><td class="seq" data-label="No.">18</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>printing.latex</code><br><span class="iname">LaTeX printer</span></td><td class="path" data-label="Upstream"><code>sympy/printing/latex.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/printing/latex.hpp</code></td><td class="deps" data-label="Depends on">printing.str</td><td class="summary" data-label="Summary">LaTeX output aligned with SymPy latex(): currently the implemented nodes (numbers, symbols, Add/Mul/Pow, exp/log, combinatorial factorials, Boolean logic) plus settings such as mode, mul_symbol, roots/fractions, Greek names and super/subscripts.</td></tr>
 <tr id="if-parsing-sympify" class="prow-done"><td class="seq" data-label="No.">19</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>parsing.sympify</code><br><span class="iname">Parsing and sympify</span></td><td class="path" data-label="Upstream"><code>sympy/parsing/sympy_parser.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/parsing/sympify.hpp</code></td><td class="deps" data-label="Depends on">printing.str<br>core.numbers<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="Summary">String expression parsing and the sympify entry point; standard/implicit/all token transformations, parse_expr and sympify overloads, and C ABI parsing entry points.</td></tr>
-<tr id="if-ntheory" class="prow-active"><td class="seq" data-label="No.">20</td><td data-label="Status"><span class="badge badge-active">In progress</span></td><td class="ident" data-label="Interface"><code>ntheory</code><br><span class="iname">Number theory</span></td><td class="path" data-label="Upstream"><code>sympy/ntheory/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/ntheory/</code></td><td class="deps" data-label="Depends on">core.numbers</td><td class="summary" data-label="Summary">Primes, factorisation, modular arithmetic and other number theory basics.</td></tr>
+<tr id="if-ntheory" class="prow-done"><td class="seq" data-label="No.">20</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>ntheory</code><br><span class="iname">Number theory</span></td><td class="path" data-label="Upstream"><code>sympy/ntheory/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/ntheory/</code></td><td class="deps" data-label="Depends on">core.numbers</td><td class="summary" data-label="Summary">Primes, factorisation, modular arithmetic and other number theory basics.</td></tr>
 <tr id="if-polys-domains" class="prow-todo"><td class="seq" data-label="No.">21</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>polys.domains</code><br><span class="iname">Polynomial domains</span></td><td class="path" data-label="Upstream"><code>sympy/polys/domains/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/polys/domains/</code></td><td class="deps" data-label="Depends on">core.numbers</td><td class="summary" data-label="Summary">Integer rings, the rational field and number-field arithmetic.</td></tr>
 <tr id="if-polys-polytools" class="prow-todo"><td class="seq" data-label="No.">22</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>polys.polytools</code><br><span class="iname">Polynomial tools</span></td><td class="path" data-label="Upstream"><code>sympy/polys/polytools.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/polys/polytools.hpp</code></td><td class="deps" data-label="Depends on">polys.domains<br>core.expr</td><td class="summary" data-label="Summary">Polynomial rings, GCD, factorisation, resultants, Gröbner bases and root finding.</td></tr>
 <tr id="if-expand" class="prow-todo"><td class="seq" data-label="No.">23</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>expand</code><br><span class="iname">Expansion</span></td><td class="path" data-label="Upstream"><code>sympy/core/expr.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/expand.hpp</code></td><td class="deps" data-label="Depends on">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="Summary">The expand family: distributive expansion, trigonometric expansion and more.</td></tr>
