@@ -163,7 +163,7 @@
       "id": "core.evalf",
       "source": "sympy/core/evalf.py",
       "target": "include/symcpp/core/evalf.hpp",
-      "status": "todo",
+      "status": "done",
       "depends": ["core.numbers", "core.expr"],
       "name": {"zh-CN": "数值求值", "en": "Numerical evaluation"},
       "summary": {

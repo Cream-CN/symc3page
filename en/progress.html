@@ -33,12 +33,12 @@
 <h2>Progress summary</h2>
 <p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only.</p>
 <table class="progress-stats"><tr>
-<th>Done</th><td class="p-done">13</td>
+<th>Done</th><td class="p-done">14</td>
 <th>In progress</th><td class="p-active">0</td>
-<th>Not started</th><td class="p-todo">19</td>
+<th>Not started</th><td class="p-todo">18</td>
 <th>Total</th><td>32</td>
 </tr></table>
-<p class="progress-count">32 interfaces in total: 13 done, 0 in progress, 19 not started.</p>
+<p class="progress-count">32 interfaces in total: 14 done, 0 in progress, 18 not started.</p>
 <h3>Dependency graph (top to bottom)</h3>
 <p class="note">Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below. On narrow phone screens, swipe horizontally to see the full graph and table.</p>
 <div class="dag">
@@ -215,12 +215,12 @@ Assumptions</title>
 <text x="370.0" y="330.5" text-anchor="middle" fill="#ffffff">core.assumptions</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>core.evalf — Not started
+<g class="node node-done">
+<title>core.evalf — Done
 Numerical evaluation</title>
-<rect x="292.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="292.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-evalf">
-<text x="370.0" y="404.5" text-anchor="middle" fill="#444444">core.evalf</text>
+<text x="370.0" y="404.5" text-anchor="middle" fill="#ffffff">core.evalf</text>
 </a>
 </g>
 <g class="node node-todo">
@@ -388,7 +388,7 @@ Code printers</title>
 <tr id="if-printing-repr" class="prow-done"><td class="seq" data-label="No.">11</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>printing.repr</code><br><span class="iname">srepr printer</span></td><td class="path" data-label="Upstream"><code>sympy/printing/repr.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/printing/repr.hpp</code></td><td class="deps" data-label="Depends on">printing.str</td><td class="summary" data-label="Summary">ReprPrinter: prints Integer(...), Rational(...), Symbol(...) and other readable structures.</td></tr>
 <tr id="if-capi" class="prow-done"><td class="seq" data-label="No.">12</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>capi</code><br><span class="iname">C ABI</span></td><td class="path" data-label="Upstream"><code>src/capi/symcpp_c.cpp</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/symcpp.h</code></td><td class="deps" data-label="Depends on">printing.repr</td><td class="summary" data-label="Summary">Pure-C opaque handles and sym_expr_* functions that turn input expressions into str and srepr output.</td></tr>
 <tr id="if-core-assumptions" class="prow-done"><td class="seq" data-label="No.">13</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>core.assumptions</code><br><span class="iname">Assumptions</span></td><td class="path" data-label="Upstream"><code>sympy/core/assumptions.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/assumptions.hpp</code></td><td class="deps" data-label="Depends on">core.basic<br>core.symbol</td><td class="summary" data-label="Summary">Expression property queries and assumption deduction (positive, real, integer and so on), with the 30-fact rule closure and a C ABI query entry point.</td></tr>
-<tr id="if-core-evalf" class="prow-todo"><td class="seq" data-label="No.">14</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>core.evalf</code><br><span class="iname">Numerical evaluation</span></td><td class="path" data-label="Upstream"><code>sympy/core/evalf.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/evalf.hpp</code></td><td class="deps" data-label="Depends on">core.numbers<br>core.expr</td><td class="summary" data-label="Summary">Evaluates to a chosen precision and matches the mpmath output format.</td></tr>
+<tr id="if-core-evalf" class="prow-done"><td class="seq" data-label="No.">14</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>core.evalf</code><br><span class="iname">Numerical evaluation</span></td><td class="path" data-label="Upstream"><code>sympy/core/evalf.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/evalf.hpp</code></td><td class="deps" data-label="Depends on">core.numbers<br>core.expr</td><td class="summary" data-label="Summary">Evaluates to a chosen precision and matches the mpmath output format.</td></tr>
 <tr id="if-logic-boolalg" class="prow-todo"><td class="seq" data-label="No.">15</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>logic.boolalg</code><br><span class="iname">Boolean algebra</span></td><td class="path" data-label="Upstream"><code>sympy/logic/boolalg.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/logic/boolalg.hpp</code></td><td class="deps" data-label="Depends on">core.basic<br>core.assumptions</td><td class="summary" data-label="Summary">Boolean expressions, simplification and SAT foundations.</td></tr>
 <tr id="if-functions-elementary" class="prow-todo"><td class="seq" data-label="No.">16</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>functions.elementary</code><br><span class="iname">Elementary functions</span></td><td class="path" data-label="Upstream"><code>sympy/functions/elementary/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/functions/elementary/</code></td><td class="deps" data-label="Depends on">core.evalf<br>core.assumptions<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="Summary">exp/log, trigonometric, hyperbolic and complex functions.</td></tr>
 <tr id="if-functions-combinatorial" class="prow-todo"><td class="seq" data-label="No.">17</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>functions.combinatorial</code><br><span class="iname">Combinatorial functions</span></td><td class="path" data-label="Upstream"><code>sympy/functions/combinatorial/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps" data-label="Depends on">core.numbers<br>core.evalf</td><td class="summary" data-label="Summary">Factorials, binomials, Gamma and other combinatorial functions.</td></tr>
