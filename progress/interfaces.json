@@ -175,12 +175,12 @@
       "id": "logic.boolalg",
       "source": "sympy/logic/boolalg.py",
       "target": "include/symcpp/logic/boolalg.hpp",
-      "status": "todo",
+      "status": "done",
       "depends": ["core.basic", "core.assumptions"],
       "name": {"zh-CN": "布尔代数", "en": "Boolean algebra"},
       "summary": {
-        "zh-CN": "布尔表达式、化简与 SAT 相关基础。",
-        "en": "Boolean expressions, simplification and SAT foundations."
+        "zh-CN": "布尔表达式、真值表、NNF/CNF/DNF/ANF 转换、SOP/POS 化简与等价性基础（命题逻辑切片）。",
+        "en": "Boolean expressions, truth tables, NNF/CNF/DNF/ANF conversion, SOP/POS simplification and equivalence foundations (propositional slice)."
       }
     },
     {
