@@ -247,7 +247,7 @@
       "id": "polys.domains",
       "source": "sympy/polys/domains/",
       "target": "include/symcpp/polys/domains/",
-      "status": "active",
+      "status": "done",
       "depends": ["core.numbers"],
       "name": {"zh-CN": "多项式域", "en": "Polynomial domains"},
       "summary": {
