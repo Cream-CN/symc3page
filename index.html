@@ -12,6 +12,7 @@
   <div id="masthead">
     <h1><a href="index.html">SymC++</a></h1>
     <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">语言：<strong>中文</strong> | <a href="en/index.html">English</a></div>
     <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
   </div>
   <div id="mainnav">
@@ -21,12 +22,12 @@
     <li><a href="download.html">下载</a></li>
     <li><a href="docs.html">文档</a></li>
     <li><a href="roadmap.html">开发路线</a></li>
+    <li><a href="plan.html">计划</a></li>
     <li><a href="development.html">开发与贡献</a></li>
     </ul>
   </div>
   <div id="main">
   <div id="content">
-
 <div class="intro">
   <h2>关于 SymC++</h2>
   <p>SymC++ 是把 SymPy 用 C++14 重新实现的分叉。SymPy 是 Python 写的符号数学库，接口清楚、功能齐全，但要把符号计算嵌进 C++ 程序里就得带着 Python 解释器，批量计算也受解释器速度限制。</p>
@@ -42,7 +43,7 @@
 </ul>
 
 <h2>接口大概长什么样</h2>
-<p>下面是计划中的写法（接口草案，主代码仓库整理中，尚未发布头文件）：</p>
+<p>下面是计划中的写法（接口草案；主代码仓库为 <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，目前仍在整理，尚未发布头文件）：</p>
 <pre><code>#include &lt;symcpp/symcpp.h&gt;
 #include &lt;iostream&gt;
 
@@ -55,51 +56,31 @@ int main() {
 <p>同时会提供一套纯 C 接口（<code>sym_expr_t</code> 不透明句柄加函数），方便嵌进 C 工程，或者给别的语言做绑定。</p>
 
 <h2>现在进展到哪了</h2>
-<p>说实话：还在起步阶段。工程骨架、模块划分和排期正在整理，各计算模块尚未完成移植，暂时也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，逐模块的清单和完成状态见<a href="features.html">功能与模块</a>。</p>
-
+<p>说实话：还在起步阶段。工程骨架、模块划分和排期正在整理，各计算模块尚未完成移植，暂时也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，逐模块的排期、工期与进程图见<a href="plan.html">计划</a>，逐模块的清单和完成状态见<a href="features.html">功能与模块</a>。</p>
   </div>
   <div id="sidebar">
 <div class="sidebar-card">
   <h3>项目状态</h3>
-  <p>当前阶段：早期开发，尚未发布正式版本。</p>
-  <ul>
-    <li>语言标准：C++14</li>
-    <li>构建工具：CMake</li>
-    <li>前置依赖：Boost（允许）</li>
-    <li>许可证：BSD（沿用上游）</li>
-  </ul>
+  <p>当前阶段：早期开发，尚未发布正式版本。</p><ul><li>语言标准：C++14</li><li>构建工具：CMake</li><li>前置依赖：Boost（允许）</li><li>许可证：BSD（沿用上游）</li></ul>
 </div>
-
 <div class="sidebar-card">
   <h3>代码仓库</h3>
-  <p>C++ 主代码仓库正在整理，地址确定后在本站公布。可关注：</p>
-  <p><a href="https://github.com/Cream-CN">github.com/Cream-CN</a></p>
-  <p>用于对照测试的上游 SymPy（SSH）：</p>
-  <code>git clone git@github.com:sympy/sympy.git</code>
+  <p>主代码仓库（C++ 实现）：</p><p><a href="https://github.com/Cream-CN/symcpp">github.com/Cream-CN/symcpp</a></p><p>SSH 克隆：</p><code>git clone git@github.com:Cream-CN/symcpp.git</code><p>对照测试用的上游 SymPy：</p><code>git clone git@github.com:sympy/sympy.git</code>
 </div>
-
 <div class="sidebar-card">
   <h3>快速链接</h3>
-  <ul>
-    <li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li>
-    <li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li>
-    <li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li>
-    <li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li>
-    <li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li>
-  </ul>
+  <ul><li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li><li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li><li><a href="https://github.com/Cream-CN/symcpp">SymC++ 主代码仓库</a></li><li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li><li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li><li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li></ul>
 </div>
-
-
 <div class="sidebar-card">
   <h3>近况</h3>
-  <p><span class="date">2026-12-27</span><br>主页换为 SymC++ 内容，移除原 SymPy 模板和多语言构建脚本。</p>
-  <p><span class="date">2026-12</span><br>定下 C++14 路线与逐模块移植顺序，先做对照测试工具。</p>
+  <p><span class="date">2026-12-27</span><br>新增计划页：把逐模块 Project 计划的任务列表与进程图放进网站；主代码仓库定为 Cream-CN/symcpp；站点补充英文页面。</p><p><span class="date">2026-12-27</span><br>主页换为 SymC++ 内容，移除原 SymPy 模板和多语言构建脚本。</p><p><span class="date">2026-12</span><br>定下 C++14 路线与逐模块移植顺序，先做对照测试工具。</p>
 </div>
   </div>
   </div>
   <div id="footer">
     <p>Copyright &copy; 2026 SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
-    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。 本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+    <p class="credit">By Cream-CN，感谢SymPy的各位开发者的贡献</p>
   </div>
 </div>
 </body>

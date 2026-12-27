@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="../index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">Language: <strong>English</strong> | <a href="../docs.html">中文</a></div>
+    <p class="desc">A C++ symbolic computation library, ported module by module from the SymPy source (unofficial fork)</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../features.html">Features</a></li>
+    <li><a href="../download.html">Download</a></li>
+    <li class="active"><a href="../docs.html">Docs</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+    <li><a href="../plan.html">Plan</a></li>
+    <li><a href="../development.html">Development</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+<h2>Documentation</h2>
+<p>Formal API documentation has not been started. While the code base is still small, writing a few things properly is worth more than rushing out a pile of generated pages:</p>
+<ul>
+  <li><strong>Build notes</strong>: how to build on each platform (Linux GCC, Windows MSVC, macOS Clang), which Boost version is required, and how to build only the C interface.</li>
+  <li><strong>Module map</strong>: which upstream <code>sympy/*.py</code> file, and which upstream commit, each C++ header corresponds to. Check this table before changing code.</li>
+  <li><strong>C++ API notes</strong>: value semantics of <code>Expr</code>, memory and reference counting, operator overloads, and how to call <code>simplify</code> / <code>subs</code> / <code>evalf</code>.</li>
+  <li><strong>C API notes</strong>: parameters, return values and error codes for each function, and who frees memory (the rule is simple: any new object returned by the interface is released with <code>sym_expr_free</code>).</li>
+  <li><strong>Differences from SymPy</strong>: wherever C++ forces a different spelling, or something is not implemented yet, it is listed without hand-waving.</li>
+</ul>
+
+<h2>Where to look during development</h2>
+<p>Until the docs are written, the code is the reference: public classes and functions are declared under <code>include/symcpp/</code>, and the comments name the SymPy counterpart and its behaviour.</p>
+
+<h2>A caution about upstream docs</h2>
+<p>For mathematical definitions and simplification behaviour you can read the <a href="https://docs.sympy.org/">official SymPy documentation</a>. Two things to keep in mind:</p>
+<ul>
+  <li>The examples are Python (<code>x**2</code>, <code>from sympy import *</code>) and cannot be pasted into C++.</li>
+  <li>The docs describe the latest development version, which differs from older releases at some edges. Our baseline is the frozen upstream commit, not the docs as they change every day.</li>
+</ul>
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>Project status</h3>
+  <p>Current stage: early development; no release yet.</p><ul><li>Language standard: C++14</li><li>Build system: CMake</li><li>Prerequisite: Boost (allowed)</li><li>License: BSD (same as upstream)</li></ul>
+</div>
+<div class="sidebar-card">
+  <h3>Repositories</h3>
+  <p>Main repository (C++ code):</p><p><a href="https://github.com/Cream-CN/symcpp">github.com/Cream-CN/symcpp</a></p><p>Clone over SSH:</p><code>git clone git@github.com:Cream-CN/symcpp.git</code><p>Upstream SymPy (for comparison tests):</p><code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+<div class="sidebar-card">
+  <h3>Quick links</h3>
+  <ul><li><a href="https://github.com/Cream-CN/symc3page">Source of this site</a></li><li><a href="https://github.com/Cream-CN/symc3page/issues">Issues (website repository)</a></li><li><a href="https://github.com/Cream-CN/symcpp">SymC++ repository</a></li><li><a href="https://github.com/sympy/sympy">Upstream SymPy</a></li><li><a href="https://docs.sympy.org/">SymPy documentation (reference)</a></li><li><a href="https://github.com/symengine/symengine">SymEngine (another C++ symbolic library)</a></li></ul>
+</div>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
+    <p>SymPy is a project of the SymPy Development Team; SymC++ is not affiliated with it. The source of this site is hosted on <a href="https://github.com/Cream-CN/symc3page">GitHub</a>; patches are welcome.</p>
+    <p class="credit">By Cream-CN. Thanks to all the SymPy developers for their contributions.</p>
+  </div>
+</div>
+</body>
+</html>

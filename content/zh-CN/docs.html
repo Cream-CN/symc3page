@@ -1,0 +1,19 @@
+<h2>文档</h2>
+<p>正式的 API 文档还没有开始写。代码量还小的时候，先把手头这几份材料写清楚，比急着生成一大堆网页有用：</p>
+<ul>
+  <li><strong>编译说明</strong>：各平台（Linux GCC、Windows MSVC、macOS Clang）怎么编过，Boost 版本要求，怎么只编 C 接口部分。</li>
+  <li><strong>模块对照表</strong>：每个 C++ 头文件对应上游哪个 <code>sympy/*.py</code>，对应上游的哪个 commit。改代码之前先查这张表。</li>
+  <li><strong>C++ 接口说明</strong>：表达式类型 <code>Expr</code> 的值语义、内存与引用计数、基本运算符重载、<code>simplify</code> / <code>subs</code> / <code>evalf</code> 的调用方式。</li>
+  <li><strong>C 接口说明</strong>：每个函数的参数、返回值和错误码，以及哪边负责释放内存（规则很简单：接口返回的新对象，一律用 <code>sym_expr_free</code> 释放）。</li>
+  <li><strong>与 SymPy 的差异表</strong>：哪些地方因为 C++ 语言限制不得不改写法，或者暂时没实现，一条条列出来，不含糊过去。</li>
+</ul>
+
+<h2>开发期间看哪里</h2>
+<p>在正式文档写好之前，接口以代码为准：公开类与函数的声明放在 <code>include/symcpp/</code> 下，注释里会写明对应的 SymPy 类名和行为约定。</p>
+
+<h2>参考上游文档时要注意的事</h2>
+<p>查数学定义和化简行为时，可以直接看 <a href="https://docs.sympy.org/">SymPy 官方文档</a>。但要注意两点：</p>
+<ul>
+  <li>官方文档里的代码是 Python 写法（比如 <code>x**2</code>、<code>from sympy import *</code>），不能直接复制进 C++ 编译。</li>
+  <li>文档描述的是 SymPy 最新开发版的行为，个别边界情况和旧版本不完全一样。我们测试用的基准是冻结的上游 commit，而不是每天变化的在线文档。</li>
+</ul>

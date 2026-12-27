@@ -1,23 +1,38 @@
 # SymC++ 项目主页（symc3page）
 
-本仓库是 **SymC++**（SymPy 的 C++14 非官方分叉）的项目主页源码，是从 `sympy/sympy.github.com` fork 后改造而来。
+本仓库是 **SymC++**（SymPy 的 C++14 非官方分叉）的项目主页源码，是从 `sympy/sympy.github.com` fork 后改造而来。主代码仓库为 [Cream-CN/symcpp](https://github.com/Cream-CN/symcpp)。
 
-原主页中的 SymPy 介绍、多语言模板（Jinja2 + gettext）、SymPy 捐赠页、Google 站点验证文件以及指向 `www.sympy.org` 的 `CNAME` 均已移除。现在仓库根目录直接存放纯静态 HTML 和一份 `site.css`，不需要 Python 或模板引擎即可预览。
+原主页中的 SymPy 介绍、SymPy 捐赠页、Google 站点验证文件以及指向 `www.sympy.org` 的 `CNAME` 均已移除。现在的页面是**生成出来的静态 HTML**：中文页面在仓库根目录，英文页面在 `en/` 目录，公共样式是根目录的 `site.css`。生成的 HTML 也一并提交，因此克隆后直接双击 `index.html` 就能预览，不需要装任何东西。
 
-## 页面文件
+## 目录结构
 
-- `index.html`：主页（项目说明、目标与接口草案）
-- `features.html`：功能与逐模块移植状态
-- `download.html`：构建环境、预定构建命令与上游 SymPy 获取方式
-- `docs.html`：文档规划与阅读上游文档的注意事项
-- `roadmap.html`：开发阶段与顺序
-- `development.html`：贡献约定、对照测试方法与本站维护说明
+- `index.html`、`features.html`、`download.html`、`docs.html`、`roadmap.html`、`plan.html`、`development.html`：中文页面（仓库根目录，构建产物）
+- `en/`：英文页面（构建产物）
+- `404.html`：双语 404 页（构建产物）
+- `content/zh-CN/`、`content/en/`：各页正文片段（要改页面文字就改这里）
+- `i18n/zh-CN.json`、`i18n/en.json`：导航、标题、侧栏、页脚等公共文字，以及计划页的英文任务名对照
+- `plan/symcpp-module-plan.xml`：逐模块工程计划的 Microsoft Project XML（MSPDI），`plan.html` 的任务列表与甘特图由它生成
+- `tools/build.py`：静态站点生成脚本（只用 Python 3 标准库）
 - `site.css`：沿用原 SymPy 配色（深绿 `#3B5526`、浅绿 `#81B953`、灰底白卡片）的纯 CSS 样式
-- `404.html`：站点 404 页
 
-## 本地预览
+## 本地预览与重新生成
 
 直接用浏览器打开根目录的 `index.html` 即可，所有资源都使用相对路径，部署在 GitHub Pages 的子路径下（如 `https://cream-cn.github.io/symc3page/`）也不会丢样式。
+
+改动 `content/`、`i18n/`、`plan/` 或 `site.css` 后重新生成：
+
+```
+python3 tools/build.py
+```
+
+## 增加语言
+
+1. 复制 `i18n/zh-CN.json` 为目标语言并翻译；
+2. 复制 `content/zh-CN/` 到 `content/<语言代码>/` 并翻译各页片段；
+3. 在 `tools/build.py` 的 `LANGS` 表里加一行 `{"code": "<语言代码>", "out": "<语言代码>", "root": "../"}`；
+4. 运行 `python3 tools/build.py`。
+
+计划页里的任务名翻译放在该语言 JSON 的 `plan_names`（没有翻译的条目会退回显示中文原名，构建脚本会在英文输出仍有中文时给出提示）。
 
 ## 部署
 

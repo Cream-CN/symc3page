@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="../index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">Language: <strong>English</strong> | <a href="../roadmap.html">中文</a></div>
+    <p class="desc">A C++ symbolic computation library, ported module by module from the SymPy source (unofficial fork)</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../features.html">Features</a></li>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="../docs.html">Docs</a></li>
+    <li class="active"><a href="../roadmap.html">Roadmap</a></li>
+    <li><a href="../plan.html">Plan</a></li>
+    <li><a href="../development.html">Development</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+<h2>Roadmap</h2>
+<p>The rule: build the tool that decides right or wrong first, then the expression kernel; kernel first, then functions and polynomials, and solvers and integrals last. Doing it the other way round means rework.</p>
+
+<table>
+  <tr><th style="width:26%">Phase</th><th>What gets done</th><th style="width:30%">Done when</th></tr>
+  <tr><td>0. Setup</td><td>Freeze a copy of upstream SymPy as the baseline; set up the CMake + C++14 layout, the Boost wrapper layer and the CI build matrix; fix the filename and comment conventions.</td><td>An empty library builds on three platforms; the conventions are written down</td></tr>
+  <tr><td>1. Comparison tools</td><td>A Python script runs SymPy in batches to produce expected output; a C++ test program reads the same expressions and compares field by field; random expressions are generated and shrunk to a minimal counterexample.</td><td>One command prints a pass-rate report per module</td></tr>
+  <tr><td>2. core kernel</td><td>Port file by file in the order basic → symbol/numbers → expr/operations → add/mul/power; equality, hashing, assumption flags and subs.</td><td>All core comparison cases pass</td></tr>
+  <tr><td>3. Printing and parsing</td><td>str, srepr, LaTeX printing and a subset parser for parse_expr.</td><td>Strings match character for character; srepr parses back to the same structure</td></tr>
+  <tr><td>4. Functions</td><td>Elementary and combinatorial functions, some special functions, and evalf.</td><td>Function values agree with SymPy/mpmath within the chosen precision</td></tr>
+  <tr><td>5. Polynomials (polys)</td><td>Polynomial rings and domains, GCD, factorisation, Gröbner bases, resultants, root finding.</td><td>polys comparison tests pass</td></tr>
+  <tr><td>6. Simplification (simplify)</td><td>Wild pattern matching, the expand family, the simplify main loop, trigsimp/powsimp/radsimp and so on.</td><td>Simplification pass rate meets the target (95% or better)</td></tr>
+  <tr><td>7. Matrices and solvers</td><td>Basic matrix algebra and eigenvalues; sets and intervals; equations, inequalities and basic ODE solving.</td><td>matrices, sets and solvers v1 cases pass</td></tr>
+  <tr><td>8. Series, limits, integrals</td><td>limit, series, Order terms, symbolic integration (rational functions and common heuristics first).</td><td>Corresponding v1 cases pass</td></tr>
+  <tr><td>9. C interface and v1.0</td><td>Wrap an extern "C" interface; benchmarks, leak checks and documentation; cut the first release.</td><td>A pure C program links and runs; docs are in place</td></tr>
+  <tr><td>10. Later maintenance</td><td>Compare against new upstream SymPy releases regularly and port the changes; add stats, physics and other modules as needed.</td><td>A fixed upstream sync process exists</td></tr>
+</table>
+<p class="note">This page only lists the order; it does not pin down completion dates. Dates move when staffing changes. For the per-module schedule, durations and dependencies, see the <a href="plan.html">Plan</a> page (generated from the Microsoft Project plan file).</p>
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>Project status</h3>
+  <p>Current stage: early development; no release yet.</p><ul><li>Language standard: C++14</li><li>Build system: CMake</li><li>Prerequisite: Boost (allowed)</li><li>License: BSD (same as upstream)</li></ul>
+</div>
+<div class="sidebar-card">
+  <h3>Repositories</h3>
+  <p>Main repository (C++ code):</p><p><a href="https://github.com/Cream-CN/symcpp">github.com/Cream-CN/symcpp</a></p><p>Clone over SSH:</p><code>git clone git@github.com:Cream-CN/symcpp.git</code><p>Upstream SymPy (for comparison tests):</p><code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+<div class="sidebar-card">
+  <h3>Quick links</h3>
+  <ul><li><a href="https://github.com/Cream-CN/symc3page">Source of this site</a></li><li><a href="https://github.com/Cream-CN/symc3page/issues">Issues (website repository)</a></li><li><a href="https://github.com/Cream-CN/symcpp">SymC++ repository</a></li><li><a href="https://github.com/sympy/sympy">Upstream SymPy</a></li><li><a href="https://docs.sympy.org/">SymPy documentation (reference)</a></li><li><a href="https://github.com/symengine/symengine">SymEngine (another C++ symbolic library)</a></li></ul>
+</div>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
+    <p>SymPy is a project of the SymPy Development Team; SymC++ is not affiliated with it. The source of this site is hosted on <a href="https://github.com/Cream-CN/symc3page">GitHub</a>; patches are welcome.</p>
+    <p class="credit">By Cream-CN. Thanks to all the SymPy developers for their contributions.</p>
+  </div>
+</div>
+</body>
+</html>

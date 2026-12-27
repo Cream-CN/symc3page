@@ -274,7 +274,7 @@ tr:nth-child(even) td {
 }
 
 .sidebar-card code {
-  font-size: 11px;
+  font-size: 10px;
   word-break: break-all;
 }
 
@@ -322,5 +322,213 @@ tr:nth-child(even) td {
   }
   #sidebar {
     margin-top: 14px;
+  }
+}
+
+/* ---- language switch ---- */
+
+#masthead {
+  position: relative;
+}
+
+#langbar {
+  position: absolute;
+  right: 4px;
+  top: 30px;
+  color: #555555;
+  font-size: 12px;
+}
+
+#langbar strong {
+  color: #3B5526;
+}
+
+#langbar a {
+  color: #2F5E1E;
+}
+
+/* ---- footer credit line ---- */
+
+#footer p.credit {
+  margin-top: 7px;
+  color: #3B5526;
+  font-size: 12px;
+}
+
+/* ---- plan page: stats, milestone table, task list ---- */
+
+table.plan-stats th {
+  width: 150px;
+}
+
+table.plan-stats td {
+  white-space: nowrap;
+}
+
+table.plan-ms th {
+  width: auto;
+}
+
+.plan-table td,
+.plan-ms td,
+.plan-stats td {
+  word-wrap: break-word;
+}
+
+.plan-table {
+  table-layout: fixed;
+}
+
+.plan-table th {
+  font-size: 12px;
+}
+
+.plan-table td,
+.plan-table th {
+  padding: 4px 6px;
+}
+
+.plan-table tr.grp td {
+  padding: 6px 6px;
+}
+
+.plan-table td.wbs,
+.plan-table td.dur,
+.plan-table td.date,
+.plan-table td.pred,
+.plan-table td.owner {
+  white-space: nowrap;
+}
+
+.plan-table td.wbs {
+  color: #555555;
+}
+
+.plan-table td.dur {
+  text-align: right;
+}
+
+.plan-table td.owner {
+  font-size: 11px;
+}
+
+.plan-table td.name {
+  font-family: Consolas, "Courier New", "Microsoft YaHei", monospace;
+  font-size: 12px;
+}
+
+.plan-table tr.grp td {
+  background: #3B5526;
+  color: #ffffff;
+  font-weight: bold;
+  border-color: #2c411d;
+  padding: 6px 8px;
+}
+
+.plan-table tr.grpnote td {
+  background: #eef3ea;
+  color: #444444;
+  font-size: 11px;
+  border-color: #d6e2cc;
+}
+
+.plan-table tr.mile td {
+  background: #f6f9f2;
+}
+
+.plan-table tr.mile td.name {
+  color: #2F5E1E;
+  font-weight: bold;
+}
+
+.plan-table tr.mile td.dur {
+  color: #777777;
+}
+
+.scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* ---- plan page: Gantt chart (inline SVG) ---- */
+
+.gantt {
+  margin: 8px 0 14px 0;
+  overflow-x: auto;
+}
+
+.gantt svg {
+  display: block;
+  font-family: Verdana, Arial, "Microsoft YaHei", sans-serif;
+}
+
+.gantt text {
+  fill: #333333;
+}
+
+.gantt .yr {
+  font-size: 10px;
+  font-weight: bold;
+  fill: #3B5526;
+}
+
+.gantt .mo {
+  font-size: 9px;
+  fill: #444444;
+}
+
+.gantt .rowlabel {
+  font-size: 9px;
+  fill: #333333;
+}
+
+.gantt .phase .rowlabel {
+  font-size: 10px;
+  font-weight: bold;
+  fill: #1d2b14;
+}
+
+.gantt .grid {
+  stroke: #e6e6e6;
+  stroke-width: 1;
+}
+
+.gantt .gridq {
+  stroke: #c9c9c9;
+  stroke-width: 1;
+}
+
+.gantt .gridy {
+  stroke: #8a8a8a;
+  stroke-width: 1;
+}
+
+.gantt .bar {
+  fill: #3B5526;
+}
+
+.gantt .ms {
+  fill: #81B953;
+  stroke: #3B5526;
+  stroke-width: 1;
+}
+
+.gantt .sum {
+  stroke: #222222;
+  stroke-width: 3;
+}
+
+.gantt .tri {
+  fill: #222222;
+}
+
+.gantt g.row:hover rect.bar {
+  fill: #81B953;
+}
+
+@media screen and (max-width: 780px) {
+  #langbar {
+    position: static;
+    margin: 4px 0 0 0;
   }
 }

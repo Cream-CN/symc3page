@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features and modules - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="../index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">Language: <strong>English</strong> | <a href="../features.html">中文</a></div>
+    <p class="desc">A C++ symbolic computation library, ported module by module from the SymPy source (unofficial fork)</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li class="active"><a href="../features.html">Features</a></li>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="../docs.html">Docs</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+    <li><a href="../plan.html">Plan</a></li>
+    <li><a href="../development.html">Development</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+<h2>Features and modules</h2>
+<p>SymC++ takes its feature scope straight from the upstream SymPy package layout. Below is what v1 plans to cover and its current state, followed by a more detailed file-level list.</p>
+<p><strong>Status:</strong> “Not started” means no C++ code yet; “In progress” means code exists but the comparison tests are not all green; “Done” is used only after every comparison case for that module passes. As of this update, no computation module has started.</p>
+
+<h3>v1 scope and status</h3>
+<table>
+  <tr><th style="width:20%">Module group</th><th style="width:27%">Upstream directory</th><th style="width:43%">What it covers</th><th style="width:10%">Status</th></tr>
+  <tr><td>core</td><td>sympy/core</td><td>Expression tree, immutable nodes, Add/Mul/Pow normalisation, Symbol, Integer/Rational/Float, basic assumptions</td><td>Not started</td></tr>
+  <tr><td>assumptions / logic</td><td>sympy/assumptions, sympy/logic</td><td>Assumption queries and basic reasoning; boolean expressions and logic operations</td><td>Not started</td></tr>
+  <tr><td>printing</td><td>sympy/printing</td><td>str / srepr / repr / LaTeX / pretty output</td><td>Not started</td></tr>
+  <tr><td>parsing</td><td>sympy/parsing</td><td>String expression parsing (subset of parse_expr)</td><td>Not started</td></tr>
+  <tr><td>functions</td><td>sympy/functions</td><td>Elementary, combinatorial and common special functions with their eval rules</td><td>Not started</td></tr>
+  <tr><td>polys</td><td>sympy/polys</td><td>Polynomial representation and domains, GCD, factorisation, Gröbner bases, roots</td><td>Not started</td></tr>
+  <tr><td>simplify</td><td>sympy/simplify</td><td>expand, simplify, trigsimp, powsimp, radsimp, CSE, etc.</td><td>Not started</td></tr>
+  <tr><td>matrices</td><td>sympy/matrices</td><td>Dense/sparse matrices, determinant, inverse, rref, LU, eigenvalues</td><td>Not started</td></tr>
+  <tr><td>sets / solvers</td><td>sympy/sets, sympy/solvers</td><td>Intervals and sets; equations, inequalities, systems and ODEs</td><td>Not started</td></tr>
+  <tr><td>calculus and series</td><td>sympy/series, sympy/integrals, sympy/concrete, sympy/calculus</td><td>limit, series expansion, symbolic integration, sums and products</td><td>Not started</td></tr>
+  <tr><td>C interface</td><td>none (external API layer)</td><td>extern "C" opaque handle, error codes, string output and free functions</td><td>Not started</td></tr>
+</table>
+
+<h3>Modules left out of v1</h3>
+<p><code>sympy/physics</code>, <code>sympy/stats</code>, <code>sympy/plotting</code>, <code>sympy/geometry</code>, <code>sympy/tensor</code>, <code>sympy/vector</code> and the like come after v1. Not because they are unimportant, but because the symbolic kernel they depend on is not standing firm yet, and spreading out early would slow the main line. Plotting itself relies on the Python ecosystem (Matplotlib and friends); the C++ version does not plan to copy that interface.</p>
+
+<h3>File-level list (first core modules)</h3>
+<p>This is the first batch of modules, listed by their real upstream filenames. On the C++ side files live under <code>include/symcpp/&lt;package&gt;/</code> and <code>src/&lt;package&gt;/</code>, with the same names (.py becomes .h/.cpp). Per-module durations, predecessors and the Gantt chart are on the <a href="plan.html">Plan</a> page.</p>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>core (expressions and numeric kernel)</h4><table><tr><th style='width:34%'>Upstream file (sympy/core/)</th><th>What gets ported</th></tr>
+<tr><td><code>basic.py</code></td><td>Basic/Expr interfaces, args, subs, equality and hashing rules</td></tr>
+<tr><td><code>cache.py / singleton.py</code></td><td>Cache switch, singletons and shared nodes</td></tr>
+<tr><td><code>sympify.py</code></td><td>Conversion entry point from basic types to Expr</td></tr>
+<tr><td><code>symbol.py</code></td><td>Symbol, Dummy and naming rules</td></tr>
+<tr><td><code>numbers.py</code></td><td>Integer / Rational / Float (Boost.Multiprecision)</td></tr>
+<tr><td><code>operations.py</code></td><td>Base interfaces for arithmetic nodes</td></tr>
+<tr><td><code>add.py</code></td><td>Add flattening, collecting like terms, ordering</td></tr>
+<tr><td><code>mul.py</code></td><td>Mul coefficient extraction, power merging, canonical order</td></tr>
+<tr><td><code>power.py</code></td><td>Pow special cases and exponent expansion rules</td></tr>
+<tr><td><code>expr.py</code></td><td>Common Expr methods (expand/factor/diff entry points)</td></tr>
+<tr><td><code>exprtools.py</code></td><td>as_numer_denom, coefficient extraction and helpers</td></tr>
+<tr><td><code>function.py</code></td><td>Function, AppliedUndef, differentiation and rewrite rules</td></tr>
+<tr><td><code>relational.py / logic.py</code></td><td>Equality/inequality construction and basic logic</td></tr>
+<tr><td><code>assumptions.py</code></td><td>Legacy assumption flags and is_* queries</td></tr>
+<tr><td><code>traversal.py / rules.py</code></td><td>Expression traversal, bottom-up rewriting and match rules</td></tr>
+<tr><td><code>intfunc.py / mod.py</code></td><td>Integer functions and modulo</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>printing</h4><table><tr><th style='width:34%'>Upstream file (sympy/)</th><th>What gets ported</th></tr>
+<tr><td><code>printer.py</code></td><td>Printer base class and dispatch</td></tr>
+<tr><td><code>str.py</code></td><td>sstr: string output (top priority, character-for-character)</td></tr>
+<tr><td><code>repr.py</code></td><td>srepr: structural output that parses back</td></tr>
+<tr><td><code>precedence.py</code></td><td>Operator precedence and parenthesisation</td></tr>
+<tr><td><code>latex.py</code></td><td>LaTeX output</td></tr>
+<tr><td><code>pretty/*</code></td><td>pretty text-art output (can come later)</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>functions</h4><table><tr><th style='width:34%'>Upstream file (sympy/)</th><th>What gets ported</th></tr>
+<tr><td><code>elementary/trigonometric.py</code></td><td>Trigonometric and inverse trigonometric functions</td></tr>
+<tr><td><code>elementary/hyperbolic.py</code></td><td>Hyperbolic and inverse hyperbolic functions</td></tr>
+<tr><td><code>elementary/exponential.py</code></td><td>exp and log</td></tr>
+<tr><td><code>elementary/complexes.py</code></td><td>conjugate / re / im / Abs / arg</td></tr>
+<tr><td><code>elementary/integers.py</code></td><td>floor / ceiling / Round</td></tr>
+<tr><td><code>elementary/miscellaneous.py</code></td><td>Identity / Min / Max / sqrt / root etc.</td></tr>
+<tr><td><code>elementary/piecewise.py</code></td><td>Piecewise</td></tr>
+<tr><td><code>combinatorial/factorials.py</code></td><td>factorial, binomial, gamma-related functions</td></tr>
+<tr><td><code>combinatorial/numbers.py</code></td><td>Common number-theoretic and combinatorial constants</td></tr>
+<tr><td><code>special/gamma_functions.py</code></td><td>Gamma and incomplete Gamma</td></tr>
+<tr><td><code>special/zeta_functions.py</code></td><td>zeta and other common special functions</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>polys and simplify</h4><table><tr><th style='width:34%'>Upstream file (sympy/)</th><th>What gets ported</th></tr>
+<tr><td><code>polys/polyclasses.py</code></td><td>DMP / DMF polynomial representation</td></tr>
+<tr><td><code>polys/domains/*</code></td><td>ZZ, QQ, GF(p) and other domains and rings (in batches by domain type)</td></tr>
+<tr><td><code>polys/densebasic.py / densearith.py</code></td><td>Dense representation and arithmetic basics</td></tr>
+<tr><td><code>polys/euclidtools.py</code></td><td>Polynomial division and GCD</td></tr>
+<tr><td><code>polys/factortools.py</code></td><td>Berlekamp / Hensel / Zassenhaus factorisation</td></tr>
+<tr><td><code>polys/sqfreetools.py / modulargcd.py</code></td><td>Square-free decomposition and modular GCD</td></tr>
+<tr><td><code>polys/groebnertools.py</code></td><td>Gröbner bases (Buchberger)</td></tr>
+<tr><td><code>polys/polytools.py</code></td><td>Public Poly interface</td></tr>
+<tr><td><code>polys/partfrac.py</code></td><td>Partial fractions apart</td></tr>
+<tr><td><code>simplify/simplify.py</code></td><td>simplify main loop and candidate scoring</td></tr>
+<tr><td><code>simplify/trigsimp.py / fu.py</code></td><td>Trigonometric simplification</td></tr>
+<tr><td><code>simplify/powsimp.py / radsimp.py</code></td><td>Power and radical simplification</td></tr>
+<tr><td><code>simplify/combsimp.py / gammasimp.py</code></td><td>Combinatorial and Gamma simplification</td></tr>
+<tr><td><code>simplify/cse_main.py</code></td><td>Common subexpression elimination cse</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>matrices, solvers and calculus</h4><table><tr><th style='width:34%'>Upstream file (sympy/)</th><th>What gets ported</th></tr>
+<tr><td><code>matrices/matrixbase.py / dense.py</code></td><td>Basic matrix operations</td></tr>
+<tr><td><code>matrices/determinant.py / inverse.py</code></td><td>Determinant and inverse</td></tr>
+<tr><td><code>matrices/reductions.py</code></td><td>rref and LU decomposition</td></tr>
+<tr><td><code>matrices/eigen.py</code></td><td>Eigenvalues, eigenvectors, characteristic polynomial</td></tr>
+<tr><td><code>sets/sets.py / fancysets.py</code></td><td>Basic sets, intervals, FiniteSet etc.</td></tr>
+<tr><td><code>solvers/solveset.py / solvers.py</code></td><td>solveset and solve entry points</td></tr>
+<tr><td><code>solvers/polysys.py / inequalities.py</code></td><td>Systems of equations and univariate inequalities</td></tr>
+<tr><td><code>solvers/ode/ode.py / single.py</code></td><td>ODE classification and basic first/second order methods</td></tr>
+<tr><td><code>series/order.py / series.py / limits.py</code></td><td>Order terms, series and limit</td></tr>
+<tr><td><code>series/gruntz.py</code></td><td>Gruntz limit algorithm</td></tr>
+<tr><td><code>integrals/integrals.py / rationaltools.py</code></td><td>Integration entry point and rational function integration</td></tr>
+<tr><td><code>integrals/heurisch.py</code></td><td>Heurisch heuristic integration (later stage)</td></tr>
+</table>
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>Project status</h3>
+  <p>Current stage: early development; no release yet.</p><ul><li>Language standard: C++14</li><li>Build system: CMake</li><li>Prerequisite: Boost (allowed)</li><li>License: BSD (same as upstream)</li></ul>
+</div>
+<div class="sidebar-card">
+  <h3>Repositories</h3>
+  <p>Main repository (C++ code):</p><p><a href="https://github.com/Cream-CN/symcpp">github.com/Cream-CN/symcpp</a></p><p>Clone over SSH:</p><code>git clone git@github.com:Cream-CN/symcpp.git</code><p>Upstream SymPy (for comparison tests):</p><code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+<div class="sidebar-card">
+  <h3>Quick links</h3>
+  <ul><li><a href="https://github.com/Cream-CN/symc3page">Source of this site</a></li><li><a href="https://github.com/Cream-CN/symc3page/issues">Issues (website repository)</a></li><li><a href="https://github.com/Cream-CN/symcpp">SymC++ repository</a></li><li><a href="https://github.com/sympy/sympy">Upstream SymPy</a></li><li><a href="https://docs.sympy.org/">SymPy documentation (reference)</a></li><li><a href="https://github.com/symengine/symengine">SymEngine (another C++ symbolic library)</a></li></ul>
+</div>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
+    <p>SymPy is a project of the SymPy Development Team; SymC++ is not affiliated with it. The source of this site is hosted on <a href="https://github.com/Cream-CN/symc3page">GitHub</a>; patches are welcome.</p>
+    <p class="credit">By Cream-CN. Thanks to all the SymPy developers for their contributions.</p>
+  </div>
+</div>
+</body>
+</html>

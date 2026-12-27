@@ -1,0 +1,28 @@
+<h2>开发与贡献</h2>
+<p>项目刚起步，缺人写代码、补对照用例、找行为不一致的地方。下面是目前定的几条规矩。</p>
+
+<h3>怎么提代码</h3>
+<ol>
+  <li>先在 GitHub 上 fork <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，从主开发分支拉一个自己的分支。</li>
+  <li>一次改动集中在一个模块或一个问题上，不要把顺手格式化整个仓库的改动混进来。</li>
+  <li>写好测试再提 pull request。哪怕只改了某个边界条件，也请附上能触发它的表达式。</li>
+</ol>
+
+<h3>写代码时的约定</h3>
+<ul>
+  <li><strong>语言标准：</strong>只用 C++14，不偷偷用 <code>std::optional</code> 之类的 C++17 特性。</li>
+  <li><strong>跟上游对齐命名：</strong>上游叫 <code>Add</code>、<code>Mul</code>、<code>Pow</code>，C++ 里也叫这个名字；文件路径也跟着 <code>sympy/</code> 走。</li>
+  <li><strong>注释标明出处：</strong>每个源文件开头写清楚对应的 <code>sympy/xxx/yyy.py</code> 路径和参照的上游 commit。算法和上游不一样的地方，在注释里写明为什么改。</li>
+  <li><strong>表达式节点不可变：</strong>表达式创建之后不再修改内部内容，化简返回新对象（内部共享引用）。这和 SymPy 的做法一致，也能避开一堆别名修改带来的怪 bug。</li>
+  <li><strong>不许“看起来等价”就交差：</strong>把表达式打印成字符串和 <code>srepr</code>，跟固定版本的 SymPy 比，对不上就查清楚差在哪一步。</li>
+</ul>
+
+<h3>对照测试怎么跑</h3>
+<p>测试分两层：一层是从 SymPy 导出的固定用例（JSON 格式），拿 C++ 结果直接比对；另一层是随机生成的表达式树，同一份表达式同时喂给两边，一旦出现分歧就自动缩减成最小反例。随机测试发现的反例会挑出来放进固定用例里，防止以后复发。</p>
+
+<h3>这个网站怎么改</h3>
+<p>你现在看到的网页源码就在 <a href="https://github.com/Cream-CN/symc3page">Cream-CN/symc3page</a> 仓库里。页面是生成出来的静态 HTML：中文页面在仓库根目录，英文页面在 <code>en/</code> 目录；正文片段放在 <code>content/zh-CN/</code> 和 <code>content/en/</code>，导航、侧栏、页脚等公共文字放在 <code>i18n/</code>，<a href="plan.html">计划</a>页由 <code>plan/symcpp-module-plan.xml</code> 生成。改完源文件后运行 <code>tools/build.py</code>（只用 Python 3 标准库，不装第三方包）重新生成页面。生成好的 HTML 也提交进仓库，所以克隆下来直接双击 <code>index.html</code> 就能预览。</p>
+<pre><code>git clone git@github.com:Cream-CN/symc3page.git
+cd symc3page
+python3 tools/build.py</code></pre>
+<p>要加一种新语言，复制一份 <code>i18n/zh-CN.json</code> 和 <code>content/zh-CN/</code> 逐个翻译，再在 <code>tools/build.py</code> 的语言表里登记即可。推送改动前请确认本地浏览器里样式正常，不要引入外部字体 CDN 或统计脚本，保持页面干净。</p>

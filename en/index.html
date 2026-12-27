@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SymC++ - a C++14 fork of SymPy</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="../index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">Language: <strong>English</strong> | <a href="../index.html">中文</a></div>
+    <p class="desc">A C++ symbolic computation library, ported module by module from the SymPy source (unofficial fork)</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li class="active"><a href="../index.html">Home</a></li>
+    <li><a href="../features.html">Features</a></li>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="../docs.html">Docs</a></li>
+    <li><a href="../roadmap.html">Roadmap</a></li>
+    <li><a href="../plan.html">Plan</a></li>
+    <li><a href="../development.html">Development</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content">
+<div class="intro">
+  <h2>About SymC++</h2>
+  <p>SymC++ is a fork that re-implements SymPy in C++14. SymPy is a symbolic mathematics library written in Python: its interface is clear and its features are complete, but embedding symbolic computation in a C++ program means carrying a Python interpreter along, and batch work is limited by interpreter speed.</p>
+  <p>Our approach is plain: take the SymPy source and rewrite it module by module, keeping the original class names, function names and simplification rules, then run the same test cases on both sides and require the same output for the same input.</p>
+</div>
+
+<h2>Why another C++ version</h2>
+<ul>
+  <li><strong>Same input, same output.</strong> Not “close enough”. The printed string form, the <code>srepr</code> structure, and the results of <code>simplify</code> and <code>expand</code> all have to line up with a fixed SymPy version.</li>
+  <li><strong>Stay close to upstream.</strong> C++ files follow the directories and filenames of <code>sympy/</code>; for example <code>sympy/core/add.py</code> maps to <code>src/core/add.cpp</code>. When upstream fixes a bug, the filename tells you where to change.</li>
+  <li><strong>C++14 only.</strong> We do not raise the compiler bar just to use newer features. GCC 7+, Clang 5+ and MSVC 2017 or later should all build it.</li>
+  <li><strong>As few dependencies as possible.</strong> Boost is allowed (integers and rationals use Boost.Multiprecision); beyond that we do not pile up third-party libraries.</li>
+</ul>
+
+<h2>What the interface will look like</h2>
+<p>This is the planned usage (draft interface; the code lives in <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a> and no headers have been published yet):</p>
+<pre><code>#include &lt;symcpp/symcpp.h&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    symcpp::Expr x = symcpp::symbol("x");
+    symcpp::Expr e = symcpp::expand((x + 1) * (x + 1));
+    std::cout &lt;&lt; e &lt;&lt; std::endl;   // target output: x**2 + 2*x + 1
+    return 0;
+}</code></pre>
+<p>A pure C interface will also be provided (an opaque <code>sym_expr_t</code> handle plus functions), so the library can be embedded in C projects or wrapped for other languages.</p>
+
+<h2>Where things stand</h2>
+<p>Honestly: early days. The project skeleton, module breakdown and schedule are still being put together; no computational module has been ported yet, and there is nothing to download. The order of work is on the <a href="roadmap.html">Roadmap</a> page, the per-module schedule and chart are on the <a href="plan.html">Plan</a> page, and the module list with its status is under <a href="features.html">Features</a>.</p>
+  </div>
+  <div id="sidebar">
+<div class="sidebar-card">
+  <h3>Project status</h3>
+  <p>Current stage: early development; no release yet.</p><ul><li>Language standard: C++14</li><li>Build system: CMake</li><li>Prerequisite: Boost (allowed)</li><li>License: BSD (same as upstream)</li></ul>
+</div>
+<div class="sidebar-card">
+  <h3>Repositories</h3>
+  <p>Main repository (C++ code):</p><p><a href="https://github.com/Cream-CN/symcpp">github.com/Cream-CN/symcpp</a></p><p>Clone over SSH:</p><code>git clone git@github.com:Cream-CN/symcpp.git</code><p>Upstream SymPy (for comparison tests):</p><code>git clone git@github.com:sympy/sympy.git</code>
+</div>
+<div class="sidebar-card">
+  <h3>Quick links</h3>
+  <ul><li><a href="https://github.com/Cream-CN/symc3page">Source of this site</a></li><li><a href="https://github.com/Cream-CN/symc3page/issues">Issues (website repository)</a></li><li><a href="https://github.com/Cream-CN/symcpp">SymC++ repository</a></li><li><a href="https://github.com/sympy/sympy">Upstream SymPy</a></li><li><a href="https://docs.sympy.org/">SymPy documentation (reference)</a></li><li><a href="https://github.com/symengine/symengine">SymEngine (another C++ symbolic library)</a></li></ul>
+</div>
+<div class="sidebar-card">
+  <h3>Recent news</h3>
+  <p><span class="date">2026-12-27</span><br>Plan page added: the per-module Project task list and Gantt chart are now on the site. The main repository is set to Cream-CN/symcpp, and English pages were added.</p><p><span class="date">2026-12-27</span><br>Homepage replaced with SymC++ content; original SymPy templates and multilingual build scripts removed.</p><p><span class="date">2026-12</span><br>C++14 route and module-by-module porting order fixed; the comparison test tool comes first.</p>
+</div>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; 2026 SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
+    <p>SymPy is a project of the SymPy Development Team; SymC++ is not affiliated with it. The source of this site is hosted on <a href="https://github.com/Cream-CN/symc3page">GitHub</a>; patches are welcome.</p>
+    <p class="credit">By Cream-CN. Thanks to all the SymPy developers for their contributions.</p>
+  </div>
+</div>
+</body>
+</html>

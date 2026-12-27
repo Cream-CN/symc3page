@@ -1,0 +1,25 @@
+<h2>Download</h2>
+<p>There is <strong>no release yet</strong>: no archives and no compiled libraries. Once a batch of core modules passes the comparison tests we will put the first preview (0.1 or a pre-release tag) here.</p>
+
+<h2>Build requirements</h2>
+<ul>
+  <li>A C++14 compiler: GCC 7 or later, Clang 5 or later, or Visual Studio 2017 or later (MSVC).</li>
+  <li>CMake 3.10 or later.</li>
+  <li>Boost development headers (Boost.Multiprecision and other header-only parts; building all of Boost is not required).</li>
+  <li>Standard build tools for static/shared libraries (make or ninja on Linux, MSBuild or Ninja on Windows).</li>
+</ul>
+
+<h2>Building from source (planned)</h2>
+<p>The commands below are the planned standard CMake flow. The main repository is <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a> and is still being organised; if your local directory name differs, the remaining arguments stay the same.</p>
+<pre><code>git clone git@github.com:Cream-CN/symcpp.git
+cd symcpp
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel</code></pre>
+<p>The build produces the C++ library (<code>symcpp</code>) and a pure C shared/static library (<code>symcpp_c</code>). Public headers live under <code>include/symcpp/</code> and <code>include/symcpp_capi.h</code>. On Windows you also get the matching <code>.dll</code> and <code>.lib</code>.</p>
+
+<h2>Getting upstream SymPy for comparison</h2>
+<p>Development and tests need a local copy of SymPy to generate golden output. Clone it over SSH and check out a fixed tag so the baseline does not move:</p>
+<pre><code>git clone git@github.com:sympy/sympy.git
+cd sympy
+git checkout 1.14.0</code></pre>
+<p class="note">Note: 1.14.0 is only an example. The frozen upstream revision and commit hash are recorded in the source repository.</p>

@@ -12,6 +12,7 @@
   <div id="masthead">
     <h1><a href="index.html">SymC++</a></h1>
     <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">语言：<strong>中文</strong> | <a href="en/development.html">English</a></div>
     <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
   </div>
   <div id="mainnav">
@@ -21,18 +22,18 @@
     <li><a href="download.html">下载</a></li>
     <li><a href="docs.html">文档</a></li>
     <li><a href="roadmap.html">开发路线</a></li>
+    <li><a href="plan.html">计划</a></li>
     <li class="active"><a href="development.html">开发与贡献</a></li>
     </ul>
   </div>
   <div id="main">
   <div id="content">
-
 <h2>开发与贡献</h2>
 <p>项目刚起步，缺人写代码、补对照用例、找行为不一致的地方。下面是目前定的几条规矩。</p>
 
 <h3>怎么提代码</h3>
 <ol>
-  <li>先在 GitHub 上 fork 对应的代码仓库，从主开发分支拉一个自己的分支。</li>
+  <li>先在 GitHub 上 fork <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，从主开发分支拉一个自己的分支。</li>
   <li>一次改动集中在一个模块或一个问题上，不要把顺手格式化整个仓库的改动混进来。</li>
   <li>写好测试再提 pull request。哪怕只改了某个边界条件，也请附上能触发它的表达式。</li>
 </ol>
@@ -50,48 +51,31 @@
 <p>测试分两层：一层是从 SymPy 导出的固定用例（JSON 格式），拿 C++ 结果直接比对；另一层是随机生成的表达式树，同一份表达式同时喂给两边，一旦出现分歧就自动缩减成最小反例。随机测试发现的反例会挑出来放进固定用例里，防止以后复发。</p>
 
 <h3>这个网站怎么改</h3>
-<p>你现在看到的网页源码就在 <a href="https://github.com/Cream-CN/symc3page">Cream-CN/symc3page</a> 仓库的根目录里，是纯静态 HTML 加一个 <code>site.css</code>，不跑模板引擎，也不用装 Python 包。把仓库克隆下来双击 <code>index.html</code> 就能在浏览器里预览。</p>
+<p>你现在看到的网页源码就在 <a href="https://github.com/Cream-CN/symc3page">Cream-CN/symc3page</a> 仓库里。页面是生成出来的静态 HTML：中文页面在仓库根目录，英文页面在 <code>en/</code> 目录；正文片段放在 <code>content/zh-CN/</code> 和 <code>content/en/</code>，导航、侧栏、页脚等公共文字放在 <code>i18n/</code>，<a href="plan.html">计划</a>页由 <code>plan/symcpp-module-plan.xml</code> 生成。改完源文件后运行 <code>tools/build.py</code>（只用 Python 3 标准库，不装第三方包）重新生成页面。生成好的 HTML 也提交进仓库，所以克隆下来直接双击 <code>index.html</code> 就能预览。</p>
 <pre><code>git clone git@github.com:Cream-CN/symc3page.git
-cd symc3page</code></pre>
-<p>推送改动前请确认本地浏览器里样式正常，不要引入外部字体 CDN 或统计脚本，保持页面干净。</p>
-
+cd symc3page
+python3 tools/build.py</code></pre>
+<p>要加一种新语言，复制一份 <code>i18n/zh-CN.json</code> 和 <code>content/zh-CN/</code> 逐个翻译，再在 <code>tools/build.py</code> 的语言表里登记即可。推送改动前请确认本地浏览器里样式正常，不要引入外部字体 CDN 或统计脚本，保持页面干净。</p>
   </div>
   <div id="sidebar">
 <div class="sidebar-card">
   <h3>项目状态</h3>
-  <p>当前阶段：早期开发，尚未发布正式版本。</p>
-  <ul>
-    <li>语言标准：C++14</li>
-    <li>构建工具：CMake</li>
-    <li>前置依赖：Boost（允许）</li>
-    <li>许可证：BSD（沿用上游）</li>
-  </ul>
+  <p>当前阶段：早期开发，尚未发布正式版本。</p><ul><li>语言标准：C++14</li><li>构建工具：CMake</li><li>前置依赖：Boost（允许）</li><li>许可证：BSD（沿用上游）</li></ul>
 </div>
-
 <div class="sidebar-card">
   <h3>代码仓库</h3>
-  <p>C++ 主代码仓库正在整理，地址确定后在本站公布。可关注：</p>
-  <p><a href="https://github.com/Cream-CN">github.com/Cream-CN</a></p>
-  <p>用于对照测试的上游 SymPy（SSH）：</p>
-  <code>git clone git@github.com:sympy/sympy.git</code>
+  <p>主代码仓库（C++ 实现）：</p><p><a href="https://github.com/Cream-CN/symcpp">github.com/Cream-CN/symcpp</a></p><p>SSH 克隆：</p><code>git clone git@github.com:Cream-CN/symcpp.git</code><p>对照测试用的上游 SymPy：</p><code>git clone git@github.com:sympy/sympy.git</code>
 </div>
-
 <div class="sidebar-card">
   <h3>快速链接</h3>
-  <ul>
-    <li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li>
-    <li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li>
-    <li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li>
-    <li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li>
-    <li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li>
-  </ul>
+  <ul><li><a href="https://github.com/Cream-CN/symc3page">本主页源码</a></li><li><a href="https://github.com/Cream-CN/symc3page/issues">问题反馈（网页仓库）</a></li><li><a href="https://github.com/Cream-CN/symcpp">SymC++ 主代码仓库</a></li><li><a href="https://github.com/sympy/sympy">上游 SymPy 仓库</a></li><li><a href="https://docs.sympy.org/">SymPy 官方文档（供对照）</a></li><li><a href="https://github.com/symengine/symengine">SymEngine（另一个 C++ 符号库）</a></li></ul>
 </div>
-
   </div>
   </div>
   <div id="footer">
     <p>Copyright &copy; 2026 SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
-    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。 本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+    <p class="credit">By Cream-CN，感谢SymPy的各位开发者的贡献</p>
   </div>
 </div>
 </body>

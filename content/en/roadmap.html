@@ -1,0 +1,18 @@
+<h2>Roadmap</h2>
+<p>The rule: build the tool that decides right or wrong first, then the expression kernel; kernel first, then functions and polynomials, and solvers and integrals last. Doing it the other way round means rework.</p>
+
+<table>
+  <tr><th style="width:26%">Phase</th><th>What gets done</th><th style="width:30%">Done when</th></tr>
+  <tr><td>0. Setup</td><td>Freeze a copy of upstream SymPy as the baseline; set up the CMake + C++14 layout, the Boost wrapper layer and the CI build matrix; fix the filename and comment conventions.</td><td>An empty library builds on three platforms; the conventions are written down</td></tr>
+  <tr><td>1. Comparison tools</td><td>A Python script runs SymPy in batches to produce expected output; a C++ test program reads the same expressions and compares field by field; random expressions are generated and shrunk to a minimal counterexample.</td><td>One command prints a pass-rate report per module</td></tr>
+  <tr><td>2. core kernel</td><td>Port file by file in the order basic → symbol/numbers → expr/operations → add/mul/power; equality, hashing, assumption flags and subs.</td><td>All core comparison cases pass</td></tr>
+  <tr><td>3. Printing and parsing</td><td>str, srepr, LaTeX printing and a subset parser for parse_expr.</td><td>Strings match character for character; srepr parses back to the same structure</td></tr>
+  <tr><td>4. Functions</td><td>Elementary and combinatorial functions, some special functions, and evalf.</td><td>Function values agree with SymPy/mpmath within the chosen precision</td></tr>
+  <tr><td>5. Polynomials (polys)</td><td>Polynomial rings and domains, GCD, factorisation, Gröbner bases, resultants, root finding.</td><td>polys comparison tests pass</td></tr>
+  <tr><td>6. Simplification (simplify)</td><td>Wild pattern matching, the expand family, the simplify main loop, trigsimp/powsimp/radsimp and so on.</td><td>Simplification pass rate meets the target (95% or better)</td></tr>
+  <tr><td>7. Matrices and solvers</td><td>Basic matrix algebra and eigenvalues; sets and intervals; equations, inequalities and basic ODE solving.</td><td>matrices, sets and solvers v1 cases pass</td></tr>
+  <tr><td>8. Series, limits, integrals</td><td>limit, series, Order terms, symbolic integration (rational functions and common heuristics first).</td><td>Corresponding v1 cases pass</td></tr>
+  <tr><td>9. C interface and v1.0</td><td>Wrap an extern "C" interface; benchmarks, leak checks and documentation; cut the first release.</td><td>A pure C program links and runs; docs are in place</td></tr>
+  <tr><td>10. Later maintenance</td><td>Compare against new upstream SymPy releases regularly and port the changes; add stats, physics and other modules as needed.</td><td>A fixed upstream sync process exists</td></tr>
+</table>
+<p class="note">This page only lists the order; it does not pin down completion dates. Dates move when staffing changes. For the per-module schedule, durations and dependencies, see the <a href="plan.html">Plan</a> page (generated from the Microsoft Project plan file).</p>

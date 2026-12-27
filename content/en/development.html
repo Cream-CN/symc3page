@@ -1,0 +1,28 @@
+<h2>Development and contributing</h2>
+<p>The project is young; we need people to write code, add comparison cases and find places where behaviour differs. These are the rules so far.</p>
+
+<h3>Sending code</h3>
+<ol>
+  <li>Fork <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a> on GitHub and branch from the main development branch.</li>
+  <li>Keep one change to one module or one problem; do not mix in a wholesale reformat of the repository.</li>
+  <li>Write tests before the pull request. Even a fix for a single edge case should come with the expression that triggers it.</li>
+</ol>
+
+<h3>Coding conventions</h3>
+<ul>
+  <li><strong>Language standard:</strong> C++14 only; do not sneak in C++17 features such as <code>std::optional</code>.</li>
+  <li><strong>Match upstream names:</strong> if upstream calls it <code>Add</code>, <code>Mul</code> or <code>Pow</code>, so does C++; file paths follow <code>sympy/</code> as well.</li>
+  <li><strong>State provenance in comments:</strong> the top of every source file names the <code>sympy/xxx/yyy.py</code> path it corresponds to and the upstream commit it was written against. Where the algorithm differs from upstream, the comment says why.</li>
+  <li><strong>Expression nodes are immutable:</strong> once created, an expression's contents are never modified; simplifiers return new objects with shared references inside. This matches SymPy and avoids a class of aliasing bugs.</li>
+  <li><strong>“Looks equivalent” is not enough:</strong> print the expression and its <code>srepr</code>, compare against the frozen SymPy, and if it differs, find the step where it diverged.</li>
+</ul>
+
+<h3>Running comparison tests</h3>
+<p>There are two layers: fixed cases exported from SymPy (JSON), compared directly with C++ output; and randomly generated expression trees fed to both sides at once, where any disagreement is shrunk to a minimal counterexample. Counterexamples found at random are promoted to the fixed suite so they cannot come back.</p>
+
+<h3>Changing this website</h3>
+<p>The pages you are reading live in the <a href="https://github.com/Cream-CN/symc3page">Cream-CN/symc3page</a> repository. They are generated static HTML: the Chinese pages sit at the repository root and the English pages under <code>en/</code>; page bodies are fragments in <code>content/zh-CN/</code> and <code>content/en/</code>, while shared strings (navigation, sidebar, footer) are in <code>i18n/</code>. The <a href="plan.html">Plan</a> page is generated from <code>plan/symcpp-module-plan.xml</code>. After editing the sources, run <code>tools/build.py</code> (Python 3 standard library only, no third-party packages) to regenerate the pages. The generated HTML is committed too, so cloning the repository and opening <code>index.html</code> works straight away.</p>
+<pre><code>git clone git@github.com:Cream-CN/symc3page.git
+cd symc3page
+python3 tools/build.py</code></pre>
+<p>To add a language, copy <code>i18n/zh-CN.json</code> and <code>content/zh-CN/</code>, translate them, and register the language in the table in <code>tools/build.py</code>. Before pushing, check the pages in a local browser. Do not add web font CDNs or trackers; keep the pages plain.</p>

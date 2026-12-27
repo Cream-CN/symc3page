@@ -1,0 +1,25 @@
+<h2>下载</h2>
+<p>目前<strong>还没有正式发布版本</strong>，没有打好的压缩包，也没有编译好的库文件。等核心模块的对照测试能跑过一批之后，我们会在这里放第一个预览版（0.1 或预发布 tag）。</p>
+
+<h2>构建环境要求</h2>
+<ul>
+  <li>支持 C++14 的 C++ 编译器：GCC 7 以上、Clang 5 以上，或 Visual Studio 2017 及以上（MSVC）。</li>
+  <li>CMake 3.10 及以上。</li>
+  <li>Boost 开发库（用到 Boost.Multiprecision 等头文件库，不需要编译 Boost 全部组件）。</li>
+  <li>编译静态库/动态库的标准构建工具（Linux 下 make 或 ninja，Windows 下 MSBuild 或 Ninja）。</li>
+</ul>
+
+<h2>从源码构建（预定方式）</h2>
+<p>下面的命令是预定的标准 CMake 流程。主代码仓库为 <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，仓库目前仍在整理；如果本地目录名不同，后续参数保持不变。</p>
+<pre><code>git clone git@github.com:Cream-CN/symcpp.git
+cd symcpp
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel</code></pre>
+<p>构建完成后会生成 C++ 库（<code>symcpp</code>）和一个纯 C 的动态库/静态库（<code>symcpp_c</code>），对外头文件位于 <code>include/symcpp/</code> 与 <code>include/symcpp_capi.h</code>。Windows 下会同时生成对应的 <code>.dll</code> 与 <code>.lib</code>。</p>
+
+<h2>获取用于对照的上游 SymPy</h2>
+<p>开发和测试需要在本机放一份 SymPy 用来生成对照结果（golden 数据）。建议用 SSH 克隆，并切到指定版本标签，避免测试基准随便变动：</p>
+<pre><code>git clone git@github.com:sympy/sympy.git
+cd sympy
+git checkout 1.14.0</code></pre>
+<p class="note">注：上面 1.14.0 只是示例写法，项目正式冻结的上游版本号与 commit hash 会写进源码仓库的版本说明文件里。</p>

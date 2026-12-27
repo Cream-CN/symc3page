@@ -1,0 +1,94 @@
+<h2>功能与模块</h2>
+<p>SymC++ 的功能范围直接按上游 SymPy 的模块目录划分。下面先列 v1 计划覆盖的范围和当前状态，再列出更细的模块文件清单。</p>
+<p><strong>状态说明：</strong>“未开始”表示尚未写 C++ 代码；“移植中”表示代码在写但对照测试还没全过；“已完成”只在该模块的对照用例全部通过后才标记。截至本站更新，各计算模块均为未开始。</p>
+
+<h3>v1 覆盖范围与状态</h3>
+<table>
+  <tr><th style="width:20%">模块组</th><th style="width:27%">对应上游目录</th><th style="width:43%">目标内容</th><th style="width:10%">状态</th></tr>
+  <tr><td>core</td><td>sympy/core</td><td>表达式树、不可变节点、Add/Mul/Pow 规范化、Symbol、Integer/Rational/Float、基本假设</td><td>未开始</td></tr>
+  <tr><td>assumptions / logic</td><td>sympy/assumptions, sympy/logic</td><td>假设查询与基础推理、布尔表达式与逻辑运算</td><td>未开始</td></tr>
+  <tr><td>printing</td><td>sympy/printing</td><td>str / srepr / repr / LaTeX / pretty 字符串输出</td><td>未开始</td></tr>
+  <tr><td>parsing</td><td>sympy/parsing</td><td>字符串表达式解析（parse_expr 子集）</td><td>未开始</td></tr>
+  <tr><td>functions</td><td>sympy/functions</td><td>初等函数、组合函数、常用特殊函数及其求值规则</td><td>未开始</td></tr>
+  <tr><td>polys</td><td>sympy/polys</td><td>多项式表示与域、GCD、因式分解、Gröbner 基、求根</td><td>未开始</td></tr>
+  <tr><td>simplify</td><td>sympy/simplify</td><td>expand、simplify、trigsimp、powsimp、radsimp、CSE 等</td><td>未开始</td></tr>
+  <tr><td>matrices</td><td>sympy/matrices</td><td>稠密/稀疏矩阵、行列式、逆、rref、LU、特征值</td><td>未开始</td></tr>
+  <tr><td>sets / solvers</td><td>sympy/sets, sympy/solvers</td><td>区间与集合、方程/不等式/方程组/常微分方程求解</td><td>未开始</td></tr>
+  <tr><td>微积分与级数</td><td>sympy/series, sympy/integrals, sympy/concrete, sympy/calculus</td><td>极限 limit、级数展开 series、符号积分、求和求积</td><td>未开始</td></tr>
+  <tr><td>C 接口</td><td>无（对外接口层）</td><td>extern "C" 不透明句柄、错误码、字符串输出与释放函数</td><td>未开始</td></tr>
+</table>
+
+<h3>v1 暂不覆盖的模块</h3>
+<p><code>sympy/physics</code>、<code>sympy/stats</code>、<code>sympy/plotting</code>、<code>sympy/geometry</code>、<code>sympy/tensor</code>、<code>sympy/vector</code> 等放到 v1 之后的版本再做。原因不是这些不重要，而是它们依赖的符号内核还没站稳，先铺开会拖慢主线。绘图功能本身依赖 Python 生态（如 Matplotlib），C++ 版不计划照搬绘图接口。</p>
+
+<h3>逐文件对照清单（部分核心模块）</h3>
+<p>下面按上游真实文件列出第一批移植清单。C++ 侧统一放在 <code>include/symcpp/&lt;包&gt;/</code> 和 <code>src/&lt;包&gt;/</code> 下，文件名与上游保持一致（.py 换成 .h/.cpp）。完整的逐模块工期、前置依赖和进程图见<a href="plan.html">计划</a>页。</p>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>core（表达式与数值内核）</h4><table><tr><th style='width:34%'>上游文件（sympy/core/）</th><th>移植内容说明</th></tr>
+<tr><td><code>basic.py</code></td><td>Basic/Expr 基础接口、args、subs、相等与哈希约定</td></tr>
+<tr><td><code>cache.py / singleton.py</code></td><td>缓存开关、单例与共享节点策略</td></tr>
+<tr><td><code>sympify.py</code></td><td>基本类型到 Expr 的转换入口</td></tr>
+<tr><td><code>symbol.py</code></td><td>Symbol、Dummy 及名称规则</td></tr>
+<tr><td><code>numbers.py</code></td><td>Integer / Rational / Float（Boost.Multiprecision）</td></tr>
+<tr><td><code>operations.py</code></td><td>运算基类接口</td></tr>
+<tr><td><code>add.py</code></td><td>Add 扁平化、合并同类项、排序</td></tr>
+<tr><td><code>mul.py</code></td><td>Mul 系数提取、幂合并、顺序规范化</td></tr>
+<tr><td><code>power.py</code></td><td>Pow 特例求值、指数展开规则</td></tr>
+<tr><td><code>expr.py</code></td><td>Expr 通用方法（expand/factor/diff 等入口）</td></tr>
+<tr><td><code>exprtools.py</code></td><td>as_numer_denom、系数提取等工具</td></tr>
+<tr><td><code>function.py</code></td><td>Function、AppliedUndef、求导与重写规则</td></tr>
+<tr><td><code>relational.py / logic.py</code></td><td>等式不等式构造与基础逻辑</td></tr>
+<tr><td><code>assumptions.py</code></td><td>旧式假设标记与 is_* 查询</td></tr>
+<tr><td><code>traversal.py / rules.py</code></td><td>表达式遍历、自底向上重写与匹配规则</td></tr>
+<tr><td><code>intfunc.py / mod.py</code></td><td>整数运算函数、取模</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>printing（打印）</h4><table><tr><th style='width:34%'>上游文件（sympy/）</th><th>移植内容说明</th></tr>
+<tr><td><code>printer.py</code></td><td>打印器基类与遍历分发</td></tr>
+<tr><td><code>str.py</code></td><td>sstr：字符串输出（第一优先级，逐字符对齐）</td></tr>
+<tr><td><code>repr.py</code></td><td>srepr：可反解的结构表示</td></tr>
+<tr><td><code>precedence.py</code></td><td>运算符优先级与括号规则</td></tr>
+<tr><td><code>latex.py</code></td><td>LaTeX 输出</td></tr>
+<tr><td><code>pretty/*</code></td><td>pretty 字符画输出（可稍后补）</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>functions（函数）</h4><table><tr><th style='width:34%'>上游文件（sympy/）</th><th>移植内容说明</th></tr>
+<tr><td><code>elementary/trigonometric.py</code></td><td>三角函数与反三角函数</td></tr>
+<tr><td><code>elementary/hyperbolic.py</code></td><td>双曲与反双曲函数</td></tr>
+<tr><td><code>elementary/exponential.py</code></td><td>exp 与 log</td></tr>
+<tr><td><code>elementary/complexes.py</code></td><td>conjugate / re / im / Abs / arg</td></tr>
+<tr><td><code>elementary/integers.py</code></td><td>floor / ceiling / Round</td></tr>
+<tr><td><code>elementary/miscellaneous.py</code></td><td>Identity / Min / Max / sqrt / root 等</td></tr>
+<tr><td><code>elementary/piecewise.py</code></td><td>Piecewise</td></tr>
+<tr><td><code>combinatorial/factorials.py</code></td><td>factorial、binomial、gamma 相关</td></tr>
+<tr><td><code>combinatorial/numbers.py</code></td><td>常见数论与组合常数</td></tr>
+<tr><td><code>special/gamma_functions.py</code></td><td>Gamma 及不完全 Gamma</td></tr>
+<tr><td><code>special/zeta_functions.py</code></td><td>zeta 等常用特殊函数</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>polys 与 simplify（多项式与化简）</h4><table><tr><th style='width:34%'>上游文件（sympy/）</th><th>移植内容说明</th></tr>
+<tr><td><code>polys/polyclasses.py</code></td><td>DMP / DMF 多项式表示</td></tr>
+<tr><td><code>polys/domains/*</code></td><td>ZZ、QQ、GF(p) 等数域与环（按域类型分批）</td></tr>
+<tr><td><code>polys/densebasic.py / densearith.py</code></td><td>稠密表示的运算基础</td></tr>
+<tr><td><code>polys/euclidtools.py</code></td><td>多项式除法与 GCD</td></tr>
+<tr><td><code>polys/factortools.py</code></td><td>Berlekamp / Hensel / Zassenhaus 分解</td></tr>
+<tr><td><code>polys/sqfreetools.py / modulargcd.py</code></td><td>无平方分解与模 GCD</td></tr>
+<tr><td><code>polys/groebnertools.py</code></td><td>Gröbner 基（Buchberger）</td></tr>
+<tr><td><code>polys/polytools.py</code></td><td>Poly 对外接口</td></tr>
+<tr><td><code>polys/partfrac.py</code></td><td>部分分式 apart</td></tr>
+<tr><td><code>simplify/simplify.py</code></td><td>simplify 主流程与候选评分</td></tr>
+<tr><td><code>simplify/trigsimp.py / fu.py</code></td><td>三角化简</td></tr>
+<tr><td><code>simplify/powsimp.py / radsimp.py</code></td><td>幂与根式化简</td></tr>
+<tr><td><code>simplify/combsimp.py / gammasimp.py</code></td><td>组合与 Gamma 化简</td></tr>
+<tr><td><code>simplify/cse_main.py</code></td><td>公共子表达式消除 cse</td></tr>
+</table>
+<h4 style='color:#3B5526;margin:12px 0 4px 0;'>matrices、solvers 与微积分</h4><table><tr><th style='width:34%'>上游文件（sympy/）</th><th>移植内容说明</th></tr>
+<tr><td><code>matrices/matrixbase.py / dense.py</code></td><td>矩阵基础操作</td></tr>
+<tr><td><code>matrices/determinant.py / inverse.py</code></td><td>行列式与求逆</td></tr>
+<tr><td><code>matrices/reductions.py</code></td><td>rref、LU 分解</td></tr>
+<tr><td><code>matrices/eigen.py</code></td><td>特征值、特征向量、特征多项式</td></tr>
+<tr><td><code>sets/sets.py / fancysets.py</code></td><td>基础集合、区间、FiniteSet 等</td></tr>
+<tr><td><code>solvers/solveset.py / solvers.py</code></td><td>solveset 与 solve 入口</td></tr>
+<tr><td><code>solvers/polysys.py / inequalities.py</code></td><td>方程组与一元不等式</td></tr>
+<tr><td><code>solvers/ode/ode.py / single.py</code></td><td>ODE 分类与基础一阶二阶解法</td></tr>
+<tr><td><code>series/order.py / series.py / limits.py</code></td><td>Order 项、series 与 limit</td></tr>
+<tr><td><code>series/gruntz.py</code></td><td>Gruntz 极限算法</td></tr>
+<tr><td><code>integrals/integrals.py / rationaltools.py</code></td><td>积分入口与有理函数积分</td></tr>
+<tr><td><code>integrals/heurisch.py</code></td><td>Heuristics 启发式积分（后期）</td></tr>
+</table>
