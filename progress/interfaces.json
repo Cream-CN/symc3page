@@ -211,12 +211,12 @@
       "id": "printing.latex",
       "source": "sympy/printing/latex.py",
       "target": "include/symcpp/printing/latex.hpp",
-      "status": "todo",
+      "status": "done",
       "depends": ["printing.str"],
       "name": {"zh-CN": "LaTeX 打印", "en": "LaTeX printer"},
       "summary": {
-        "zh-CN": "与 SymPy latex() 对齐的 LaTeX 输出。",
-        "en": "LaTeX output aligned with SymPy latex()."
+        "zh-CN": "与 SymPy latex() 对齐的 LaTeX 输出：当前已实现节点（数值、符号、Add/Mul/Pow、exp/log、阶乘组合、布尔逻辑）及 mode、mul_symbol、根号/分数、希腊字母与上下标等设置。",
+        "en": "LaTeX output aligned with SymPy latex(): currently the implemented nodes (numbers, symbols, Add/Mul/Pow, exp/log, combinatorial factorials, Boolean logic) plus settings such as mode, mul_symbol, roots/fractions, Greek names and super/subscripts."
       }
     },
     {

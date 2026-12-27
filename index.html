@@ -61,17 +61,17 @@ int main() {
     <h2 id="home-progress-title">接口进度</h2>
     <a class="hp-all-link" href="progress.html">完整 DAG 与接口列表</a>
   </div>
-  <div class="hp-bar" role="img" aria-label="共 32 个接口：已完成 17 个，进行中 0 个，待开始 15 个。">
-    <span class="hp-seg hp-done" style="width:53.12%"></span><span class="hp-seg hp-active" style="width:0.00%"></span><span class="hp-seg hp-todo" style="width:46.88%"></span>
+  <div class="hp-bar" role="img" aria-label="共 32 个接口：已完成 18 个，进行中 0 个，待开始 14 个。">
+    <span class="hp-seg hp-done" style="width:56.25%"></span><span class="hp-seg hp-active" style="width:0.00%"></span><span class="hp-seg hp-todo" style="width:43.75%"></span>
   </div>
-  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>已完成 <b>17</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>进行中 <b>0</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>待开始 <b>15</b></span></div>
-  <p class="hp-count">共 32 个接口：已完成 17 个，进行中 0 个，待开始 15 个。</p>
+  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>已完成 <b>18</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>进行中 <b>0</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>待开始 <b>14</b></span></div>
+  <p class="hp-count">共 32 个接口：已完成 18 个，进行中 0 个，待开始 14 个。</p>
   <div class="hp-next">
     <h3>下一批可开始</h3>
-    <ol class="hp-next-list"><li><a href="progress.html#if-printing-latex"><code>printing.latex</code></a> <span class="hp-item-name">LaTeX 打印</span></li><li><a href="progress.html#if-parsing-sympify"><code>parsing.sympify</code></a> <span class="hp-item-name">解析与 sympify</span></li><li><a href="progress.html#if-ntheory"><code>ntheory</code></a> <span class="hp-item-name">数论</span></li><li><a href="progress.html#if-polys-domains"><code>polys.domains</code></a> <span class="hp-item-name">多项式域</span></li></ol>
+    <ol class="hp-next-list"><li><a href="progress.html#if-parsing-sympify"><code>parsing.sympify</code></a> <span class="hp-item-name">解析与 sympify</span></li><li><a href="progress.html#if-ntheory"><code>ntheory</code></a> <span class="hp-item-name">数论</span></li><li><a href="progress.html#if-polys-domains"><code>polys.domains</code></a> <span class="hp-item-name">多项式域</span></li><li><a href="progress.html#if-expand"><code>expand</code></a> <span class="hp-item-name">展开</span></li></ol>
   </div>
 </section>
-<p>说实话：还在起步阶段。工程骨架已经搭好，32 个接口里已经完成并提交 17 个（core 基础、str/srepr 打印、C ABI、假设系统、evalf、布尔代数、初等函数 exp/log 与组合函数 factorials），对照测试 248/248、假设 7440/7440、evalf 383/383、布尔代数 760/760、初等函数 193/193、组合函数 403/403 全部通过，布尔代数 API 断言 126/126、初等函数 API 断言 78/78、初等函数假设 5404/5404、初等函数 evalf 92/92、组合函数假设 11284/11284、组合函数 evalf 218/218、组合函数 API 断言 71/71、C 接口冒烟测试也已通过；尚未发布正式版本，也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，各接口按依赖 DAG 排列的状态见<a href="progress.html">接口进度</a>，逐模块的清单见<a href="features.html">功能与模块</a>。</p>
+<p>说实话：还在起步阶段。工程骨架已经搭好，32 个接口里已经完成并提交 18 个（core 基础、str/srepr/LaTeX 打印、C ABI、假设系统、evalf、布尔代数、初等函数 exp/log 与组合函数 factorials），对照测试 248/248、假设 7440/7440、evalf 383/383、布尔代数 760/760、初等函数 193/193、组合函数 403/403 全部通过，布尔代数 API 断言 126/126、初等函数 API 断言 78/78、初等函数假设 5404/5404、初等函数 evalf 92/92、组合函数假设 11284/11284、组合函数 evalf 218/218、组合函数 API 断言 71/71、LaTeX 黄金 628/628、LaTeX 设置矩阵 3243/3243、LaTeX API 断言 99/99、C 接口冒烟测试也已通过；尚未发布正式版本，也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，各接口按依赖 DAG 排列的状态见<a href="progress.html">接口进度</a>，逐模块的清单见<a href="features.html">功能与模块</a>。</p>
   </div>
   <div id="sidebar">
 <div class="sidebar-card">
