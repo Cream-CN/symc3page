@@ -199,12 +199,12 @@
       "id": "functions.combinatorial",
       "source": "sympy/functions/combinatorial/",
       "target": "include/symcpp/functions/combinatorial/",
-      "status": "todo",
+      "status": "done",
       "depends": ["core.numbers", "core.evalf"],
       "name": {"zh-CN": "组合与特殊函数", "en": "Combinatorial functions"},
       "summary": {
-        "zh-CN": "阶乘、二项式、Gamma 等组合函数。",
-        "en": "Factorials, binomials, Gamma and other combinatorial functions."
+        "zh-CN": "factorial / subfactorial / factorial2 / rf / ff / binomial 与 ComplexInfinity(zoo)（Gamma、贝努利数等其余组合函数待后续切片）。",
+        "en": "factorial, subfactorial, factorial2, rf, ff, binomial and ComplexInfinity (zoo); Gamma, Bernoulli numbers and other combinatorial functions remain for later slices."
       }
     },
     {

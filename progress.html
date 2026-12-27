@@ -33,12 +33,12 @@
 <h2>进度概览</h2>
 <p class="note">状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态。</p>
 <table class="progress-stats"><tr>
-<th>已完成</th><td class="p-done">16</td>
+<th>已完成</th><td class="p-done">17</td>
 <th>进行中</th><td class="p-active">0</td>
-<th>待开始</th><td class="p-todo">16</td>
+<th>待开始</th><td class="p-todo">15</td>
 <th>接口总数</th><td>32</td>
 </tr></table>
-<p class="progress-count">共 32 个接口：已完成 16 个，进行中 0 个，待开始 16 个。</p>
+<p class="progress-count">共 32 个接口：已完成 17 个，进行中 0 个，待开始 15 个。</p>
 <h3>依赖图（自上而下）</h3>
 <p class="note">每个方框是一个接口，箭头从被依赖的接口指向依赖它的接口；方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始）。点击方框可跳到下面的接口行。手机窄屏下，依赖图和接口表可以左右滑动查看。</p>
 <div class="dag">
@@ -239,12 +239,12 @@ C ABI 接口</title>
 <text x="370.0" y="626.5" text-anchor="middle" fill="#ffffff">functions.elementary</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>functions.combinatorial — 待开始
+<g class="node node-done">
+<title>functions.combinatorial — 已完成
 组合与特殊函数</title>
-<rect x="402.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="402.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-functions-combinatorial">
-<text x="480.0" y="478.5" text-anchor="middle" fill="#444444">functions.combinatorial</text>
+<text x="480.0" y="478.5" text-anchor="middle" fill="#ffffff">functions.combinatorial</text>
 </a>
 </g>
 <g class="node node-todo">
@@ -391,7 +391,7 @@ LaTeX 打印</title>
 <tr id="if-core-evalf" class="prow-done"><td class="seq" data-label="序号">14</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>core.evalf</code><br><span class="iname">数值求值</span></td><td class="path" data-label="上游对照"><code>sympy/core/evalf.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/core/evalf.hpp</code></td><td class="deps" data-label="依赖">core.numbers<br>core.expr</td><td class="summary" data-label="说明">按指定精度求值，并与 mpmath 的输出格式对齐。</td></tr>
 <tr id="if-logic-boolalg" class="prow-done"><td class="seq" data-label="序号">15</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>logic.boolalg</code><br><span class="iname">布尔代数</span></td><td class="path" data-label="上游对照"><code>sympy/logic/boolalg.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/logic/boolalg.hpp</code></td><td class="deps" data-label="依赖">core.basic<br>core.assumptions</td><td class="summary" data-label="说明">布尔表达式、真值表、NNF/CNF/DNF/ANF 转换、SOP/POS 化简与等价性基础（命题逻辑切片）。</td></tr>
 <tr id="if-functions-elementary" class="prow-done"><td class="seq" data-label="序号">16</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>functions.elementary</code><br><span class="iname">初等函数</span></td><td class="path" data-label="上游对照"><code>sympy/functions/elementary/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/functions/elementary/</code></td><td class="deps" data-label="依赖">core.evalf<br>core.assumptions<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">exp / log 与 E、pi 常数（三角、双曲、复数与分段函数待后续切片）。</td></tr>
-<tr id="if-functions-combinatorial" class="prow-todo"><td class="seq" data-label="序号">17</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>functions.combinatorial</code><br><span class="iname">组合与特殊函数</span></td><td class="path" data-label="上游对照"><code>sympy/functions/combinatorial/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps" data-label="依赖">core.numbers<br>core.evalf</td><td class="summary" data-label="说明">阶乘、二项式、Gamma 等组合函数。</td></tr>
+<tr id="if-functions-combinatorial" class="prow-done"><td class="seq" data-label="序号">17</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>functions.combinatorial</code><br><span class="iname">组合与特殊函数</span></td><td class="path" data-label="上游对照"><code>sympy/functions/combinatorial/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps" data-label="依赖">core.numbers<br>core.evalf</td><td class="summary" data-label="说明">factorial / subfactorial / factorial2 / rf / ff / binomial 与 ComplexInfinity(zoo)（Gamma、贝努利数等其余组合函数待后续切片）。</td></tr>
 <tr id="if-printing-latex" class="prow-todo"><td class="seq" data-label="序号">18</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>printing.latex</code><br><span class="iname">LaTeX 打印</span></td><td class="path" data-label="上游对照"><code>sympy/printing/latex.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/printing/latex.hpp</code></td><td class="deps" data-label="依赖">printing.str</td><td class="summary" data-label="说明">与 SymPy latex() 对齐的 LaTeX 输出。</td></tr>
 <tr id="if-parsing-sympify" class="prow-todo"><td class="seq" data-label="序号">19</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>parsing.sympify</code><br><span class="iname">解析与 sympify</span></td><td class="path" data-label="上游对照"><code>sympy/parsing/sympy_parser.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/parsing/sympify.hpp</code></td><td class="deps" data-label="依赖">printing.str<br>core.numbers<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">字符串表达式解析与 sympify 入口。</td></tr>
 <tr id="if-ntheory" class="prow-todo"><td class="seq" data-label="序号">20</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>ntheory</code><br><span class="iname">数论</span></td><td class="path" data-label="上游对照"><code>sympy/ntheory/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/ntheory/</code></td><td class="deps" data-label="依赖">core.numbers</td><td class="summary" data-label="说明">素数、因数分解、模运算等基础数论。</td></tr>

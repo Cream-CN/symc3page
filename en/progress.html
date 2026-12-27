@@ -33,12 +33,12 @@
 <h2>Progress summary</h2>
 <p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only.</p>
 <table class="progress-stats"><tr>
-<th>Done</th><td class="p-done">16</td>
+<th>Done</th><td class="p-done">17</td>
 <th>In progress</th><td class="p-active">0</td>
-<th>Not started</th><td class="p-todo">16</td>
+<th>Not started</th><td class="p-todo">15</td>
 <th>Total</th><td>32</td>
 </tr></table>
-<p class="progress-count">32 interfaces in total: 16 done, 0 in progress, 16 not started.</p>
+<p class="progress-count">32 interfaces in total: 17 done, 0 in progress, 15 not started.</p>
 <h3>Dependency graph (top to bottom)</h3>
 <p class="note">Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below. On narrow phone screens, swipe horizontally to see the full graph and table.</p>
 <div class="dag">
@@ -239,12 +239,12 @@ Elementary functions</title>
 <text x="370.0" y="626.5" text-anchor="middle" fill="#ffffff">functions.elementary</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>functions.combinatorial — Not started
+<g class="node node-done">
+<title>functions.combinatorial — Done
 Combinatorial functions</title>
-<rect x="402.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="402.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-functions-combinatorial">
-<text x="480.0" y="478.5" text-anchor="middle" fill="#444444">functions.combinatorial</text>
+<text x="480.0" y="478.5" text-anchor="middle" fill="#ffffff">functions.combinatorial</text>
 </a>
 </g>
 <g class="node node-todo">
@@ -391,7 +391,7 @@ Code printers</title>
 <tr id="if-core-evalf" class="prow-done"><td class="seq" data-label="No.">14</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>core.evalf</code><br><span class="iname">Numerical evaluation</span></td><td class="path" data-label="Upstream"><code>sympy/core/evalf.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/evalf.hpp</code></td><td class="deps" data-label="Depends on">core.numbers<br>core.expr</td><td class="summary" data-label="Summary">Evaluates to a chosen precision and matches the mpmath output format.</td></tr>
 <tr id="if-logic-boolalg" class="prow-done"><td class="seq" data-label="No.">15</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>logic.boolalg</code><br><span class="iname">Boolean algebra</span></td><td class="path" data-label="Upstream"><code>sympy/logic/boolalg.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/logic/boolalg.hpp</code></td><td class="deps" data-label="Depends on">core.basic<br>core.assumptions</td><td class="summary" data-label="Summary">Boolean expressions, truth tables, NNF/CNF/DNF/ANF conversion, SOP/POS simplification and equivalence foundations (propositional slice).</td></tr>
 <tr id="if-functions-elementary" class="prow-done"><td class="seq" data-label="No.">16</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>functions.elementary</code><br><span class="iname">Elementary functions</span></td><td class="path" data-label="Upstream"><code>sympy/functions/elementary/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/functions/elementary/</code></td><td class="deps" data-label="Depends on">core.evalf<br>core.assumptions<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="Summary">exp/log plus E and pi constants (trigonometric, hyperbolic, complex and piecewise functions remain for later slices).</td></tr>
-<tr id="if-functions-combinatorial" class="prow-todo"><td class="seq" data-label="No.">17</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>functions.combinatorial</code><br><span class="iname">Combinatorial functions</span></td><td class="path" data-label="Upstream"><code>sympy/functions/combinatorial/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps" data-label="Depends on">core.numbers<br>core.evalf</td><td class="summary" data-label="Summary">Factorials, binomials, Gamma and other combinatorial functions.</td></tr>
+<tr id="if-functions-combinatorial" class="prow-done"><td class="seq" data-label="No.">17</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>functions.combinatorial</code><br><span class="iname">Combinatorial functions</span></td><td class="path" data-label="Upstream"><code>sympy/functions/combinatorial/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/functions/combinatorial/</code></td><td class="deps" data-label="Depends on">core.numbers<br>core.evalf</td><td class="summary" data-label="Summary">factorial, subfactorial, factorial2, rf, ff, binomial and ComplexInfinity (zoo); Gamma, Bernoulli numbers and other combinatorial functions remain for later slices.</td></tr>
 <tr id="if-printing-latex" class="prow-todo"><td class="seq" data-label="No.">18</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>printing.latex</code><br><span class="iname">LaTeX printer</span></td><td class="path" data-label="Upstream"><code>sympy/printing/latex.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/printing/latex.hpp</code></td><td class="deps" data-label="Depends on">printing.str</td><td class="summary" data-label="Summary">LaTeX output aligned with SymPy latex().</td></tr>
 <tr id="if-parsing-sympify" class="prow-todo"><td class="seq" data-label="No.">19</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>parsing.sympify</code><br><span class="iname">Parsing and sympify</span></td><td class="path" data-label="Upstream"><code>sympy/parsing/sympy_parser.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/parsing/sympify.hpp</code></td><td class="deps" data-label="Depends on">printing.str<br>core.numbers<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="Summary">String expression parsing and the sympify entry point.</td></tr>
 <tr id="if-ntheory" class="prow-todo"><td class="seq" data-label="No.">20</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>ntheory</code><br><span class="iname">Number theory</span></td><td class="path" data-label="Upstream"><code>sympy/ntheory/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/ntheory/</code></td><td class="deps" data-label="Depends on">core.numbers</td><td class="summary" data-label="Summary">Primes, factorisation, modular arithmetic and other number theory basics.</td></tr>
