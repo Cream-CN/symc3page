@@ -223,7 +223,7 @@
       "id": "parsing.sympify",
       "source": "sympy/parsing/sympy_parser.py",
       "target": "include/symcpp/parsing/sympify.hpp",
-      "status": "todo",
+      "status": "active",
       "depends": ["printing.str", "core.numbers", "core.add", "core.mul", "core.power"],
       "name": {"zh-CN": "解析与 sympify", "en": "Parsing and sympify"},
       "summary": {
