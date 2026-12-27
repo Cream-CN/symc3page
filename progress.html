@@ -33,12 +33,12 @@
 <h2>进度概览</h2>
 <p class="note">状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态。</p>
 <table class="progress-stats"><tr>
-<th>已完成</th><td class="p-done">12</td>
+<th>已完成</th><td class="p-done">13</td>
 <th>进行中</th><td class="p-active">0</td>
-<th>待开始</th><td class="p-todo">20</td>
+<th>待开始</th><td class="p-todo">19</td>
 <th>接口总数</th><td>32</td>
 </tr></table>
-<p class="progress-count">共 32 个接口：已完成 12 个，进行中 0 个，待开始 20 个。</p>
+<p class="progress-count">共 32 个接口：已完成 13 个，进行中 0 个，待开始 19 个。</p>
 <h3>依赖图（自上而下）</h3>
 <p class="note">每个方框是一个接口，箭头从被依赖的接口指向依赖它的接口；方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始）。点击方框可跳到下面的接口行。手机窄屏下，依赖图和接口表可以左右滑动查看。</p>
 <div class="dag">
@@ -207,12 +207,12 @@ C ABI 接口</title>
 <text x="90.0" y="774.5" text-anchor="middle" fill="#ffffff">capi</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>core.assumptions — 待开始
+<g class="node node-done">
+<title>core.assumptions — 已完成
 假设系统</title>
-<rect x="292.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="292.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-assumptions">
-<text x="370.0" y="330.5" text-anchor="middle" fill="#444444">core.assumptions</text>
+<text x="370.0" y="330.5" text-anchor="middle" fill="#ffffff">core.assumptions</text>
 </a>
 </g>
 <g class="node node-todo">
@@ -387,7 +387,7 @@ LaTeX 打印</title>
 <tr id="if-printing-str" class="prow-done"><td class="seq" data-label="序号">10</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>printing.str</code><br><span class="iname">字符串打印</span></td><td class="path" data-label="上游对照"><code>sympy/printing/str.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/printing/str.hpp</code></td><td class="deps" data-label="依赖">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">StrPrinter：Add / Mul / Pow / Rational 的括号和符号规则，输出与 SymPy str() 逐字符一致。</td></tr>
 <tr id="if-printing-repr" class="prow-done"><td class="seq" data-label="序号">11</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>printing.repr</code><br><span class="iname">srepr 打印</span></td><td class="path" data-label="上游对照"><code>sympy/printing/repr.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/printing/repr.hpp</code></td><td class="deps" data-label="依赖">printing.str</td><td class="summary" data-label="说明">ReprPrinter：输出 Integer(...)、Rational(...)、Symbol(...) 等可读结构。</td></tr>
 <tr id="if-capi" class="prow-done"><td class="seq" data-label="序号">12</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>capi</code><br><span class="iname">C ABI 接口</span></td><td class="path" data-label="上游对照"><code>src/capi/symcpp_c.cpp</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/symcpp.h</code></td><td class="deps" data-label="依赖">printing.repr</td><td class="summary" data-label="说明">纯 C 不透明句柄与 sym_expr_* 函数，支持从输入表达式得到 str 与 srepr 结果。</td></tr>
-<tr id="if-core-assumptions" class="prow-todo"><td class="seq" data-label="序号">13</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>core.assumptions</code><br><span class="iname">假设系统</span></td><td class="path" data-label="上游对照"><code>sympy/core/assumptions.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/core/assumptions.hpp</code></td><td class="deps" data-label="依赖">core.basic<br>core.symbol</td><td class="summary" data-label="说明">表达式属性查询与假设派生（positive、real、integer 等）。</td></tr>
+<tr id="if-core-assumptions" class="prow-done"><td class="seq" data-label="序号">13</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>core.assumptions</code><br><span class="iname">假设系统</span></td><td class="path" data-label="上游对照"><code>sympy/core/assumptions.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/core/assumptions.hpp</code></td><td class="deps" data-label="依赖">core.basic<br>core.symbol</td><td class="summary" data-label="说明">表达式属性查询与假设派生（positive、real、integer 等），含 30 个 fact 的规则闭包与 C ABI 查询入口。</td></tr>
 <tr id="if-core-evalf" class="prow-todo"><td class="seq" data-label="序号">14</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>core.evalf</code><br><span class="iname">数值求值</span></td><td class="path" data-label="上游对照"><code>sympy/core/evalf.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/core/evalf.hpp</code></td><td class="deps" data-label="依赖">core.numbers<br>core.expr</td><td class="summary" data-label="说明">按指定精度求值，并与 mpmath 的输出格式对齐。</td></tr>
 <tr id="if-logic-boolalg" class="prow-todo"><td class="seq" data-label="序号">15</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>logic.boolalg</code><br><span class="iname">布尔代数</span></td><td class="path" data-label="上游对照"><code>sympy/logic/boolalg.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/logic/boolalg.hpp</code></td><td class="deps" data-label="依赖">core.basic<br>core.assumptions</td><td class="summary" data-label="说明">布尔表达式、化简与 SAT 相关基础。</td></tr>
 <tr id="if-functions-elementary" class="prow-todo"><td class="seq" data-label="序号">16</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>functions.elementary</code><br><span class="iname">初等函数</span></td><td class="path" data-label="上游对照"><code>sympy/functions/elementary/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/functions/elementary/</code></td><td class="deps" data-label="依赖">core.evalf<br>core.assumptions<br>core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">exp / log、三角、双曲与复数函数。</td></tr>

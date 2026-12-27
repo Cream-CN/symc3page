@@ -151,12 +151,12 @@
       "id": "core.assumptions",
       "source": "sympy/core/assumptions.py",
       "target": "include/symcpp/core/assumptions.hpp",
-      "status": "todo",
+      "status": "done",
       "depends": ["core.basic", "core.symbol"],
       "name": {"zh-CN": "假设系统", "en": "Assumptions"},
       "summary": {
-        "zh-CN": "表达式属性查询与假设派生（positive、real、integer 等）。",
-        "en": "Expression property queries and assumption deduction (positive, real, integer and so on)."
+        "zh-CN": "表达式属性查询与假设派生（positive、real、integer 等），含 30 个 fact 的规则闭包与 C ABI 查询入口。",
+        "en": "Expression property queries and assumption deduction (positive, real, integer and so on), with the 30-fact rule closure and a C ABI query entry point."
       }
     },
     {
