@@ -8,6 +8,14 @@ html, body {
   padding: 0;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background: #eeeeee;
   color: #222222;
@@ -17,8 +25,10 @@ body {
 }
 
 #container {
-  width: 1000px;
+  width: 100%;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0 12px;
 }
 
 #masthead {
@@ -107,6 +117,7 @@ body {
 #content {
   float: left;
   width: 676px;
+  min-width: 0;
   background: #ffffff;
   border: 1px solid #c9c9c9;
   padding: 2px 18px 16px 18px;
@@ -122,6 +133,7 @@ body {
 #sidebar {
   float: right;
   width: 288px;
+  min-width: 0;
 }
 
 h2 {
@@ -168,11 +180,16 @@ a:hover, a:active {
   text-decoration: underline;
 }
 
+p, li, td, th, .sidebar-card p {
+  overflow-wrap: break-word;
+}
+
 code {
   font-family: Consolas, "Courier New", monospace;
   font-size: 12px;
   background: #f3f3ef;
   padding: 0 3px;
+  overflow-wrap: anywhere;
 }
 
 pre {
@@ -184,12 +201,15 @@ pre {
   font-size: 12px;
   line-height: 1.5;
   overflow-x: auto;
+  max-width: 100%;
   margin: 8px 0 12px 0;
 }
 
 pre code {
   background: none;
   padding: 0;
+  overflow-wrap: normal;
+  white-space: pre;
 }
 
 .intro {
@@ -474,6 +494,7 @@ td.p-todo { color: #777777; }
 .scroll {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ---- interface DAG (inline SVG) ---- */
@@ -481,6 +502,8 @@ td.p-todo { color: #777777; }
 .dag {
   margin: 8px 0 14px 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 
 .dag svg {
@@ -512,5 +535,383 @@ td.p-todo { color: #777777; }
   #langbar {
     position: static;
     margin: 4px 0 0 0;
+  }
+}
+
+/* ---- homepage progress overview ---- */
+
+.home-progress {
+  background: #f8fbf4;
+  border: 1px solid #c5d4b8;
+  border-left: 4px solid #3B5526;
+  padding: 10px 12px;
+  margin: 10px 0 14px 0;
+}
+
+.hp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.hp-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+}
+
+.hp-all-link {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.hp-bar {
+  display: flex;
+  width: 100%;
+  height: 16px;
+  margin: 9px 0 7px 0;
+  border: 1px solid #87957a;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.hp-seg {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+
+.hp-done { background: #3B5526; }
+.hp-active { background: #81B953; }
+.hp-todo { background: #d9ddd3; }
+
+.hp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-size: 12px;
+  color: #444444;
+}
+
+.hp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.hp-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #6f7d61;
+}
+
+.hp-count {
+  margin: 6px 0 8px 0;
+  font-size: 12px;
+  color: #333333;
+}
+
+.hp-next {
+  border-top: 1px dashed #c5d4b8;
+  padding-top: 7px;
+}
+
+.hp-next h3 {
+  margin: 0 0 5px 0;
+  font-size: 13px;
+}
+
+.hp-next-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.hp-next-list li {
+  margin: 3px 0;
+}
+
+.hp-item-name {
+  color: #555555;
+  font-size: 12px;
+}
+
+.hp-empty {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #555555;
+}
+
+/* ---- responsive hardening for phones and unusual viewports ---- */
+
+#mainnav ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#mainnav ul li {
+  flex: 0 0 auto;
+}
+
+@media screen and (max-width: 1040px) {
+  #container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 12px;
+  }
+  #content {
+    width: 65%;
+  }
+  #sidebar {
+    width: 33%;
+  }
+  #mainnav ul li a {
+    padding: 8px 11px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  #masthead {
+    padding-top: 14px;
+  }
+  #langbar {
+    position: static;
+    margin: 0 0 6px 0;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  #container {
+    padding: 0 10px;
+  }
+  #content,
+  #sidebar {
+    float: none;
+    width: 100%;
+  }
+  #content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  #mainnav ul {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  #mainnav ul li {
+    display: block;
+    width: auto;
+    flex: 0 0 auto;
+    border-bottom: 1px solid #557542;
+    border-right: 1px solid #557542;
+  }
+  #mainnav ul li a {
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  body {
+    font-size: 13px;
+  }
+  #masthead h1 {
+    font-size: 26px;
+  }
+  #masthead .tagline {
+    font-size: 13px;
+  }
+  #content {
+    padding: 2px 12px 14px 12px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  h3 {
+    font-size: 14px;
+  }
+  pre {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  code {
+    font-size: 11px;
+  }
+
+  .home-progress {
+    padding: 9px 10px;
+  }
+  .hp-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .hp-all-link {
+    white-space: normal;
+  }
+  .hp-legend {
+    gap: 5px 12px;
+  }
+
+  table.progress-stats {
+    display: block;
+    width: 100%;
+  }
+  table.progress-stats tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #d5d5d5;
+    border: 1px solid #d5d5d5;
+  }
+  table.progress-stats th,
+  table.progress-stats td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    border: 0;
+    padding: 6px 8px;
+    background: #ffffff;
+  }
+  table.progress-stats th {
+    background: #f3f7f0;
+  }
+  table.progress-stats td {
+    text-align: right;
+    font-weight: bold;
+  }
+
+  table:not(.progress-table):not(.progress-stats) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table:not(.progress-table):not(.progress-stats) thead,
+  table:not(.progress-table):not(.progress-stats) tbody {
+    display: table;
+    width: 100%;
+    min-width: 520px;
+  }
+
+  .progress-table {
+    min-width: 0;
+    table-layout: auto;
+  }
+  .progress-table colgroup,
+  .progress-table thead {
+    display: none;
+  }
+  .progress-table,
+  .progress-table tbody,
+  .progress-table tr,
+  .progress-table td {
+    display: block;
+    width: 100%;
+  }
+  .progress-table tr {
+    margin: 0 0 10px 0;
+    border: 1px solid #c9d4bf;
+    background: #ffffff;
+  }
+  .progress-table tr.prow-done {
+    background: #f6f9f2;
+  }
+  .progress-table tr.prow-active {
+    background: #f1f8ea;
+  }
+  .progress-table td {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 8px;
+    border: 0;
+    border-bottom: 1px solid #e1e8da;
+    padding: 7px 9px;
+    text-align: left;
+    background: transparent;
+  }
+  .progress-table td:last-child {
+    border-bottom: 0;
+  }
+  .progress-table td::before {
+    content: attr(data-label);
+    color: #556644;
+    font-weight: bold;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .progress-table td.seq {
+    text-align: left;
+  }
+  .progress-table td.ident br {
+    display: none;
+  }
+  .progress-table td.ident code,
+  .progress-table td.ident .iname {
+    display: block;
+    grid-column: 2;
+  }
+  .progress-table td.ident .iname {
+    margin-top: 2px;
+  }
+  .progress-table .badge {
+    justify-self: start;
+  }
+  .progress-table td.path code {
+    font-size: 10px;
+  }
+  .dag svg {
+    min-width: 760px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  #container {
+    padding: 0 8px;
+  }
+  #content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  #masthead h1 {
+    font-size: 23px;
+  }
+  #masthead .tagline {
+    font-size: 12px;
+  }
+  #mainnav ul li a {
+    padding: 8px 10px;
+  }
+  .hp-legend {
+    gap: 5px 10px;
+  }
+  .hp-next-list {
+    padding-left: 18px;
+  }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  #masthead {
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+  #masthead h1 {
+    font-size: 24px;
+  }
+  #masthead .tagline {
+    font-size: 12px;
+  }
+  #mainnav ul li a {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  #footer {
+    margin-top: 12px;
   }
 }

@@ -23,6 +23,14 @@
   "lang_label": "Language: ",
   "lang_current": "English",
   "lang_other": "中文",
+  "home": {
+    "title": "Interface progress",
+    "all_link": "Full DAG and interface list",
+    "count": "{total} interfaces in total: {done} done, {active} in progress, {todo} not started.",
+    "next_h3": "Ready for the next batch",
+    "active_h3": "In progress",
+    "none": "There are no interfaces left to start."
+  },
   "sidebar": {
     "status_title": "Project status",
     "status_html": "<p>Current stage: early development; no release yet.</p><ul><li>Language standard: C++14</li><li>Build system: CMake</li><li>Prerequisite: Boost (allowed)</li><li>License: BSD (same as upstream)</li></ul>",
@@ -50,7 +58,7 @@
       "todo": "Not started"
     },
     "graph_h3": "Dependency graph (top to bottom)",
-    "graph_note": "Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below.",
+    "graph_note": "Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below. On narrow phone screens, swipe horizontally to see the full graph and table.",
     "graph_title": "SymC++ interface dependency graph",
     "list_h3": "Interface list",
     "list_note": "The list is ordered top to bottom by a topological sort of the dependency DAG: every interface comes after all of its dependencies. This is also the commit order: one interface, one commit.",

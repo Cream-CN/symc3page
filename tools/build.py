@@ -259,20 +259,98 @@ def build_progress_body(items, tr, root, code):
     for it in items:
         st = it["status"]
         deps = "<br>".join(escape(d) for d in it["depends"]) if it["depends"] else txt["none"]
+        labels = [escape(c["seq"]), escape(c["status"]), escape(c["interface"]),
+                  escape(c["source"]), escape(c["target"]), escape(c["deps"]),
+                  escape(c["summary"])]
         parts.append(
-            '<tr id="%s" class="prow-%s"><td class="seq">%d</td>'
-            '<td><span class="badge badge-%s">%s</span></td>'
-            '<td class="ident"><code>%s</code><br><span class="iname">%s</span></td>'
-            '<td class="path"><code>%s</code></td><td class="path"><code>%s</code></td>'
-            '<td class="deps">%s</td><td class="summary">%s</td></tr>' % (
-                it["anchor"], st, it["seq"],
-                st, escape(txt["status"][st]),
-                escape(it["id"]), escape(pick_loc(it["name"], code)),
-                escape(it["source"]), escape(it["target"]),
-                deps, escape(pick_loc(it["summary"], code))))
+            '<tr id="%s" class="prow-%s"><td class="seq" data-label="%s">%d</td>'
+            '<td data-label="%s"><span class="badge badge-%s">%s</span></td>'
+            '<td class="ident" data-label="%s"><code>%s</code><br><span class="iname">%s</span></td>'
+            '<td class="path" data-label="%s"><code>%s</code></td>'
+            '<td class="path" data-label="%s"><code>%s</code></td>'
+            '<td class="deps" data-label="%s">%s</td>'
+            '<td class="summary" data-label="%s">%s</td></tr>' % (
+                it["anchor"], st, labels[0], it["seq"],
+                labels[1], st, escape(txt["status"][st]),
+                labels[2], escape(it["id"]), escape(pick_loc(it["name"], code)),
+                labels[3], escape(it["source"]),
+                labels[4], escape(it["target"]),
+                labels[5], deps,
+                labels[6], escape(pick_loc(it["summary"], code))))
     parts.append("</tbody></table></div>")
     parts.append('<p class="note">%s</p>' % txt["no_dates"])
     return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# 主页进度概览
+# ---------------------------------------------------------------------------
+
+def build_home_progress(items, tr, code):
+    home = tr["home"]
+    counts = {s: 0 for s in STATUS_ORDER}
+    for it in items:
+        counts[it["status"]] += 1
+    total = len(items)
+    done_ids = {it["id"] for it in items if it["status"] == "done"}
+
+    active_items = [it for it in items if it["status"] == "active"]
+    ready_items = [
+        it for it in items
+        if it["status"] == "todo" and all(dep in done_ids for dep in it["depends"])
+    ]
+    if active_items:
+        next_items = active_items[:4]
+        next_title = home["active_h3"]
+    else:
+        next_items = ready_items[:4]
+        next_title = home["next_h3"]
+
+    def pct(n):
+        return "%.2f%%" % (n * 100.0 / total) if total else "0%"
+
+    legend = []
+    for status, cls in (("done", "hp-done"), ("active", "hp-active"), ("todo", "hp-todo")):
+        legend.append(
+            '<span class="hp-legend-item"><i class="hp-dot %s"></i>%s <b>%d</b></span>' % (
+                cls, escape(tr["progress"]["status"][status]), counts[status]))
+
+    if next_items:
+        rows = []
+        for it in next_items:
+            rows.append(
+                '<li><a href="progress.html#%s"><code>%s</code></a> '
+                '<span class="hp-item-name">%s</span></li>' % (
+                    it["anchor"], escape(it["id"]), escape(pick_loc(it["name"], code))))
+        next_html = '<ol class="hp-next-list">%s</ol>' % "".join(rows)
+    else:
+        next_html = '<p class="hp-empty">%s</p>' % escape(home["none"])
+
+    return """<section class="home-progress" aria-labelledby="home-progress-title">
+  <div class="hp-head">
+    <h2 id="home-progress-title">{title}</h2>
+    <a class="hp-all-link" href="progress.html">{all_link}</a>
+  </div>
+  <div class="hp-bar" role="img" aria-label="{aria}">
+    <span class="hp-seg hp-done" style="width:{done_pct}"></span><span class="hp-seg hp-active" style="width:{active_pct}"></span><span class="hp-seg hp-todo" style="width:{todo_pct}"></span>
+  </div>
+  <div class="hp-legend">{legend}</div>
+  <p class="hp-count">{count}</p>
+  <div class="hp-next">
+    <h3>{next_title}</h3>
+    {next_html}
+  </div>
+</section>""".format(
+        title=escape(home["title"]),
+        all_link=escape(home["all_link"]),
+        aria=escape(home["count"].format(total=total, **counts)),
+        done_pct=pct(counts["done"]),
+        active_pct=pct(counts["active"]),
+        todo_pct=pct(counts["todo"]),
+        legend="".join(legend),
+        count=escape(home["count"].format(total=total, **counts)),
+        next_title=escape(next_title),
+        next_html=next_html)
 
 
 # ---------------------------------------------------------------------------
@@ -441,6 +519,10 @@ def main():
                 html = page_html(lang, tr, page, body, wide=True)
             else:
                 body = read_fragment(code, page)
+                if page == "index":
+                    body = body.replace(
+                        "<!--HOME_PROGRESS-->",
+                        build_home_progress(interfaces, tr, code))
                 html = page_html(lang, tr, page, body)
             write_file(os.path.join(outdir, page + ".html"), html)
             print("wrote", os.path.relpath(os.path.join(outdir, page + ".html"), ROOT))
