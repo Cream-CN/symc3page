@@ -223,12 +223,12 @@
       "id": "parsing.sympify",
       "source": "sympy/parsing/sympy_parser.py",
       "target": "include/symcpp/parsing/sympify.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["printing.str", "core.numbers", "core.add", "core.mul", "core.power"],
       "name": {"zh-CN": "解析与 sympify", "en": "Parsing and sympify"},
       "summary": {
-        "zh-CN": "字符串表达式解析与 sympify 入口。",
-        "en": "String expression parsing and the sympify entry point."
+        "zh-CN": "字符串表达式解析与 sympify 入口；标准/隐式/全部 token 变换、parse_expr 与 sympify 重载、C ABI 解析入口。",
+        "en": "String expression parsing and the sympify entry point; standard/implicit/all token transformations, parse_expr and sympify overloads, and C ABI parsing entry points."
       }
     },
     {
