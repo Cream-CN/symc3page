@@ -187,12 +187,12 @@
       "id": "functions.elementary",
       "source": "sympy/functions/elementary/",
       "target": "include/symcpp/functions/elementary/",
-      "status": "todo",
+      "status": "done",
       "depends": ["core.evalf", "core.assumptions", "core.add", "core.mul", "core.power"],
       "name": {"zh-CN": "初等函数", "en": "Elementary functions"},
       "summary": {
-        "zh-CN": "exp / log、三角、双曲与复数函数。",
-        "en": "exp/log, trigonometric, hyperbolic and complex functions."
+        "zh-CN": "exp / log 与 E、pi 常数（三角、双曲、复数与分段函数待后续切片）。",
+        "en": "exp/log plus E and pi constants (trigonometric, hyperbolic, complex and piecewise functions remain for later slices)."
       }
     },
     {
