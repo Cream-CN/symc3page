@@ -7,7 +7,7 @@
       "id": "core.errors",
       "source": "sympy/core/coreerrors.py",
       "target": "include/symcpp/core/coreerrors.hpp",
-      "status": "active",
+      "status": "done",
       "depends": [],
       "name": {"zh-CN": "错误类型", "en": "Error types"},
       "summary": {
@@ -19,7 +19,7 @@
       "id": "core.basic",
       "source": "sympy/core/basic.py",
       "target": "include/symcpp/core/basic.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.errors"],
       "name": {"zh-CN": "基础表达式对象", "en": "Basic expression object"},
       "summary": {
@@ -31,7 +31,7 @@
       "id": "core.singleton",
       "source": "sympy/core/singleton.py",
       "target": "include/symcpp/core/singleton.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.basic"],
       "name": {"zh-CN": "单例缓存", "en": "Singleton cache"},
       "summary": {
@@ -43,7 +43,7 @@
       "id": "core.symbol",
       "source": "sympy/core/symbol.py",
       "target": "include/symcpp/core/symbol.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.basic", "core.singleton"],
       "name": {"zh-CN": "符号", "en": "Symbol"},
       "summary": {
@@ -55,19 +55,19 @@
       "id": "core.numbers",
       "source": "sympy/core/numbers.py",
       "target": "include/symcpp/core/numbers.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.basic", "core.singleton"],
       "name": {"zh-CN": "数值", "en": "Numbers"},
       "summary": {
-        "zh-CN": "Integer 与 Rational：用 Boost.Multiprecision 的 cpp_int 存分子分母，公共头不暴露 Boost 类型。",
-        "en": "Integer and Rational backed by Boost.Multiprecision cpp_int; public headers do not expose Boost types."
+        "zh-CN": "Integer、Rational 与 ImaginaryUnit（I）：用 Boost.Multiprecision 的 cpp_int 存分子分母，公共头不暴露 Boost 类型。",
+        "en": "Integer, Rational and ImaginaryUnit (I) backed by Boost.Multiprecision cpp_int; public headers do not expose Boost types."
       }
     },
     {
       "id": "core.expr",
       "source": "sympy/core/expr.py",
       "target": "include/symcpp/core/expr.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.basic", "core.symbol", "core.numbers"],
       "name": {"zh-CN": "表达式基类", "en": "Expr base"},
       "summary": {
@@ -79,7 +79,7 @@
       "id": "core.add",
       "source": "sympy/core/add.py",
       "target": "include/symcpp/core/add.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.expr", "core.numbers"],
       "name": {"zh-CN": "加法", "en": "Add"},
       "summary": {
@@ -91,7 +91,7 @@
       "id": "core.mul",
       "source": "sympy/core/mul.py",
       "target": "include/symcpp/core/mul.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.add", "core.expr"],
       "name": {"zh-CN": "乘法", "en": "Mul"},
       "summary": {
@@ -103,19 +103,19 @@
       "id": "core.power",
       "source": "sympy/core/power.py",
       "target": "include/symcpp/core/power.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.mul", "core.numbers"],
       "name": {"zh-CN": "幂", "en": "Pow"},
       "summary": {
-        "zh-CN": "Pow 的指数合并、整数指数分配与有理数完全幂求值。",
-        "en": "Pow exponent merging, integer exponent distribution and exact rational perfect-power evaluation."
+        "zh-CN": "Pow 的 _eval_power 与 Mul 的 _eval_expand_power_base：负底数分数幂、复数 I、负指数有理化与完全幂求值。",
+        "en": "Pow._eval_power and Mul._eval_power/_eval_expand_power_base: negative fractional powers, I extraction, rationalisation and perfect-power evaluation."
       }
     },
     {
       "id": "printing.str",
       "source": "sympy/printing/str.py",
       "target": "include/symcpp/printing/str.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["core.add", "core.mul", "core.power"],
       "name": {"zh-CN": "字符串打印", "en": "String printer"},
       "summary": {
@@ -127,7 +127,7 @@
       "id": "printing.repr",
       "source": "sympy/printing/repr.py",
       "target": "include/symcpp/printing/repr.hpp",
-      "status": "active",
+      "status": "done",
       "depends": ["printing.str"],
       "name": {"zh-CN": "srepr 打印", "en": "srepr printer"},
       "summary": {
@@ -139,7 +139,7 @@
       "id": "capi",
       "source": "src/capi/symcpp_c.cpp",
       "target": "include/symcpp/symcpp.h",
-      "status": "active",
+      "status": "done",
       "depends": ["printing.repr"],
       "name": {"zh-CN": "C ABI 接口", "en": "C ABI"},
       "summary": {
