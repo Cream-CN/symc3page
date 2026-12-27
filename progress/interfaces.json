@@ -259,7 +259,7 @@
       "id": "polys.polytools",
       "source": "sympy/polys/polytools.py",
       "target": "include/symcpp/polys/polytools.hpp",
-      "status": "todo",
+      "status": "active",
       "depends": ["polys.domains", "core.expr"],
       "name": {"zh-CN": "多项式工具", "en": "Polynomial tools"},
       "summary": {
