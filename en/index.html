@@ -61,14 +61,14 @@ int main() {
     <h2 id="home-progress-title">Interface progress</h2>
     <a class="hp-all-link" href="progress.html">Full DAG and interface list</a>
   </div>
-  <div class="hp-bar" role="img" aria-label="32 interfaces in total (96 submodules): 23 done, 0 in progress, 9 not started.">
-    <span class="hp-seg hp-done" style="width:71.88%"></span><span class="hp-seg hp-active" style="width:0.00%"></span><span class="hp-seg hp-todo" style="width:28.12%"></span>
+  <div class="hp-bar" role="img" aria-label="32 interfaces in total (96 submodules): 24 done, 0 in progress, 8 not started.">
+    <span class="hp-seg hp-done" style="width:75.00%"></span><span class="hp-seg hp-active" style="width:0.00%"></span><span class="hp-seg hp-todo" style="width:25.00%"></span>
   </div>
-  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>Done <b>23</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>In progress <b>0</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>Not started <b>9</b></span></div>
-  <p class="hp-count">32 interfaces in total (96 submodules): 23 done, 0 in progress, 9 not started.</p>
+  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>Done <b>24</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>In progress <b>0</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>Not started <b>8</b></span></div>
+  <p class="hp-count">32 interfaces in total (96 submodules): 24 done, 0 in progress, 8 not started.</p>
   <div class="hp-next">
     <h3>Ready for the next batch</h3>
-    <ol class="hp-next-list"><li><a href="progress.html#if-utilities"><code>utilities</code></a> <span class="hp-item-name">Utilities</span></li><li><a href="progress.html#if-sets"><code>sets</code></a> <span class="hp-item-name">Sets and intervals</span></li><li><a href="progress.html#if-simplify"><code>simplify</code></a> <span class="hp-item-name">Simplification</span></li><li><a href="progress.html#if-matrices"><code>matrices</code></a> <span class="hp-item-name">Matrices</span></li></ol>
+    <ol class="hp-next-list"><li><a href="progress.html#if-sets"><code>sets</code></a> <span class="hp-item-name">Sets and intervals</span></li><li><a href="progress.html#if-simplify"><code>simplify</code></a> <span class="hp-item-name">Simplification</span></li><li><a href="progress.html#if-matrices"><code>matrices</code></a> <span class="hp-item-name">Matrices</span></li><li><a href="progress.html#if-series"><code>series</code></a> <span class="hp-item-name">Series</span></li></ol>
   </div>
 </section>
 <p>Honestly: early days. The project skeleton is in place, and 18 of the 32 interfaces are committed (core basics, str/srepr/LaTeX printing, the C ABI, assumptions, evalf, Boolean algebra, elementary exp/log functions and combinatorial factorials): all 248 golden comparison cases, 7440 assumption queries, 383 evalf cases, 760 Boolean algebra cases, 193 elementary cases and 403 combinatorial cases pass, along with 126 Boolean algebra API assertions, 78 elementary API assertions, 5404 elementary assumption queries, 92 elementary evalf cases, 11284 combinatorial assumption queries, 218 combinatorial evalf cases, 71 combinatorial API assertions, 628 LaTeX golden cases, 3243 LaTeX settings-matrix cases, 99 LaTeX API assertions and the C ABI smoke test; there is no release yet and nothing to download. The order of work is on the <a href="roadmap.html">Roadmap</a> page, the status of every interface in dependency-DAG order is on the <a href="progress.html">Interface Progress</a> page, and the module list is under <a href="features.html">Features</a>.</p>

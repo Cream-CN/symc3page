@@ -963,7 +963,7 @@
       "id": "utilities",
       "source": "sympy/utilities/",
       "target": "include/symcpp/utilities/",
-      "status": "todo",
+      "status": "done",
       "depends": [
         "core.basic"
       ],
@@ -972,8 +972,8 @@
         "en": "Utilities"
       },
       "summary": {
-        "zh-CN": "迭代、缓存、计时等基础辅助。",
-        "en": "Iteration, caching, timing and other basic helpers."
+        "zh-CN": "utilities 首切片：iterables 序列辅助、递归缓存与 timed 计时/单位标度（reshape、capture、numbered_symbols、timethis 待后续切片）。",
+        "en": "First utilities slice: iterables sequence helpers, recurrence memoization and timed scaling (reshape, capture, numbered_symbols and timethis remain for later slices)."
       },
       "submodules": [
         {
