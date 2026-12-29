@@ -28,344 +28,1146 @@
   </div>
   <div id="main">
   <div id="content" class="wide">
-<p>This page records the porting progress of every SymC++ interface. Interfaces are ordered top to bottom by the dependency DAG: roots with no dependencies come first, and an interface always comes after everything it depends on; ties keep the order in the data file. Each interface corresponds to one commit in the main repository; its status becomes done only after that commit and the comparison tests pass.</p><p>The comparison baseline is upstream SymPy frozen at commit <code>0e98924aa6e5</code>. The C++ implementation is C++14 only and may use Boost as a prerequisite; the same inputs must produce the same output on both sides.</p>
-<p class="rule">Maintenance rule: whenever the SymC++ code changes (starting or finishing an interface), update <code>status</code> (<code>todo</code> / <code>active</code> / <code>done</code>) in <code>progress/interfaces.json</code> and run <code>python3 tools/build.py</code>. Do not edit the generated HTML or reorder the list by hand: the order is a topological sort of the dependencies.</p>
+<p>This page records the porting progress of every SymC++ interface. Interfaces are ordered top to bottom by the dependency DAG: roots with no dependencies come first, and an interface always comes after everything it depends on; ties keep the order in the data file. Each interface corresponds to one commit in the main repository; its status becomes done only after that commit and the comparison tests pass.</p><p>The dependency graph is shown at submodule granularity: an outer box is an interface, the small boxes inside it are that interface's submodules and the arrows connect submodules. Submodule status is inherited from its interface and is not maintained separately in the progress data.</p><p>The comparison baseline is upstream SymPy frozen at commit <code>0e98924aa6e5</code>. The C++ implementation is C++14 only and may use Boost as a prerequisite; the same inputs must produce the same output on both sides.</p>
+<p class="rule">Maintenance rule: whenever the SymC++ code changes (starting or finishing an interface), update <code>status</code> (<code>todo</code> / <code>active</code> / <code>done</code>) in <code>progress/interfaces.json</code> and run <code>python3 tools/build.py</code>. Do not edit the generated HTML or reorder the list by hand: the interface order is a topological sort of the dependencies. Submodules live in each interface's <code>submodules</code> field; inside an interface they chain by default, and the first submodule connects to the exit submodule of every interface dependency; an explicit <code>depends</code> list may name submodules directly.</p>
 <h2>Progress summary</h2>
-<p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only.</p>
+<p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only, and submodule nodes inherit their interface status.</p>
 <table class="progress-stats"><tr>
-<th>Done</th><td class="p-done">22</td>
-<th>In progress</th><td class="p-active">1</td>
+<th>Done</th><td class="p-done">23</td>
+<th>In progress</th><td class="p-active">0</td>
 <th>Not started</th><td class="p-todo">9</td>
 <th>Total</th><td>32</td>
 </tr></table>
-<p class="progress-count">32 interfaces in total: 22 done, 1 in progress, 9 not started.</p>
-<h3>Dependency graph (top to bottom)</h3>
-<p class="note">Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below. On narrow phone screens, swipe horizontally to see the full graph and table.</p>
+<p class="progress-count">32 interfaces in total (96 submodules): 23 done, 0 in progress, 9 not started.</p>
+<h3>Submodule-level dependency graph (top to bottom)</h3>
+<p class="note">An outer box is one interface and the small boxes inside it are its submodules; each arrow points from a dependency submodule to the submodule that depends on it. Box colour shows status (dark green done, light green in progress, pale not started), inherited by submodules from their interface. Click any box to jump to its interface row below. On narrow phone screens, swipe horizontally to see the full graph and table.</p>
 <div class="dag">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="798" viewBox="0 0 960 798" role="img" aria-label="SymC++ interface dependency graph">
-<title>SymC++ interface dependency graph</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1675" viewBox="0 0 960 1675" role="img" aria-label="SymC++ interface and submodule dependency graph">
+<title>SymC++ interface and submodule dependency graph</title>
 <defs><marker id="dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7a8a6a"/></marker></defs>
-<path class="edge" d="M 480.0 44.0 C 480.0 66.0, 480.0 66.0, 480.0 88.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 140.0, 370.0 140.0, 370.0 162.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 177.0, 370.0 177.0, 370.0 236.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 192.0 C 370.0 214.0, 370.0 214.0, 370.0 236.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 177.0, 590.0 177.0, 590.0 236.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 192.0 C 370.0 214.0, 590.0 214.0, 590.0 236.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 214.0, 150.0 214.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 266.0 C 370.0 288.0, 150.0 288.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 150.0 288.0, 150.0 310.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 150.0 362.0, 150.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 325.0, 150.0 325.0, 150.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 414.0 C 150.0 436.0, 260.0 436.0, 260.0 458.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 340.0 C 150.0 399.0, 260.0 399.0, 260.0 458.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 260.0 488.0 C 260.0 510.0, 480.0 510.0, 480.0 532.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 399.0, 480.0 399.0, 480.0 532.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 150.0 510.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 150.0 547.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 150.0 584.0, 150.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 90.0 658.0, 90.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 90.0 710.0 C 90.0 732.0, 90.0 732.0, 90.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 214.0, 370.0 214.0, 370.0 310.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 266.0 C 370.0 288.0, 370.0 288.0, 370.0 310.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 325.0, 370.0 325.0, 370.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 370.0 362.0, 370.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 251.0, 590.0 251.0, 590.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 340.0 C 370.0 362.0, 590.0 362.0, 590.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 414.0 C 370.0 510.0, 370.0 510.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 340.0 C 370.0 473.0, 370.0 473.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 370.0 510.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 370.0 547.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 370.0 584.0, 370.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 362.0, 480.0 362.0, 480.0 458.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 414.0 C 370.0 436.0, 480.0 436.0, 480.0 458.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 285.0 658.0, 285.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 636.0 C 150.0 658.0, 480.0 658.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 473.0, 480.0 473.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 414.0 C 150.0 547.0, 480.0 547.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 260.0 488.0 C 260.0 584.0, 480.0 584.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 562.0 C 480.0 621.0, 480.0 621.0, 480.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 590.0 288.0, 590.0 310.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 266.0 C 590.0 288.0, 810.0 288.0, 810.0 310.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 810.0 340.0 C 810.0 362.0, 810.0 362.0, 810.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 340.0 C 150.0 362.0, 810.0 362.0, 810.0 384.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 590.0 510.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 590.0 547.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 590.0 584.0, 590.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 140.0, 590.0 140.0, 590.0 162.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 118.0 C 480.0 288.0, 700.0 288.0, 700.0 458.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 414.0 C 590.0 436.0, 700.0 436.0, 700.0 458.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 590.0 636.0 C 590.0 658.0, 675.0 658.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 636.0 C 370.0 658.0, 675.0 658.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 340.0 C 370.0 510.0, 675.0 510.0, 675.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 414.0 C 150.0 510.0, 810.0 510.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 260.0 488.0 C 260.0 547.0, 810.0 547.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 480.0 562.0 C 480.0 584.0, 810.0 584.0, 810.0 606.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 810.0 414.0 C 810.0 584.0, 285.0 584.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 700.0 488.0 C 700.0 621.0, 285.0 621.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 675.0 710.0 C 675.0 732.0, 285.0 732.0, 285.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 636.0 C 370.0 658.0, 870.0 658.0, 870.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 370.0 414.0 C 370.0 547.0, 870.0 547.0, 870.0 680.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 870.0 710.0 C 870.0 732.0, 480.0 732.0, 480.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 675.0 710.0 C 675.0 732.0, 675.0 732.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 810.0 414.0 C 810.0 584.0, 675.0 584.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 870.0 710.0 C 870.0 732.0, 675.0 732.0, 675.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 285.0 710.0 C 285.0 732.0, 870.0 732.0, 870.0 754.0" marker-end="url(#dag-arrow)"/>
-<path class="edge" d="M 150.0 636.0 C 150.0 695.0, 870.0 695.0, 870.0 754.0" marker-end="url(#dag-arrow)"/>
+<g class="cluster cluster-done">
+<rect x="393.0" y="18.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="393.0" y="130.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="282.0" y="242.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="282.0" y="381.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="504.0" y="381.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="60.0" y="520.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="60.0" y="659.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="171.0" y="825.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="393.0" y="964.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="171.0" y="1103.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="14.0" y="1242.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="60.0" y="1435.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="282.0" y="520.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="282.0" y="659.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="504.0" y="659.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="393.0" y="1103.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="393.0" y="825.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="203.5" y="1242.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="393.0" y="1242.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="504.0" y="520.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="726.0" y="520.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="726.0" y="659.0" width="174" height="114" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-done">
+<rect x="582.5" y="1242.0" width="174" height="141" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="504.0" y="242.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="615.0" y="825.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="282.0" y="1435.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="615.0" y="1103.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="282.0" y="1574.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="772.0" y="1242.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="504.0" y="1435.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="504.0" y="1574.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<g class="cluster cluster-todo">
+<rect x="726.0" y="1435.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
+</g>
+<path class="edge" d="M 475.0 59.0 C 483.0 59.0, 475.0 59.0, 483.0 59.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 70.0 C 522.0 114.0, 438.0 114.0, 438.0 158.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 475.0 171.0 C 483.0 171.0, 475.0 171.0, 483.0 171.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 226.0, 327.0 226.0, 327.0 270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 364.0 283.0 C 372.0 283.0, 364.0 283.0, 372.0 283.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 295.5, 327.0 295.5, 327.0 409.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 294.0 C 411.0 351.5, 327.0 351.5, 327.0 409.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 364.0 422.0 C 372.0 422.0, 364.0 422.0, 372.0 422.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 295.5, 549.0 295.5, 549.0 409.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 294.0 C 411.0 351.5, 549.0 351.5, 549.0 409.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 586.0 422.0 C 594.0 422.0, 586.0 422.0, 594.0 422.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 633.0 433.0 C 633.0 447.0, 549.0 422.0, 549.0 436.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 365.0, 105.0 365.0, 105.0 548.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 433.0 C 411.0 490.5, 105.0 490.5, 105.0 548.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 504.0, 105.0 504.0, 105.0 548.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 142.0 561.0 C 150.0 561.0, 142.0 561.0, 150.0 561.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 189.0 572.0 C 189.0 586.0, 105.0 561.0, 105.0 575.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 599.0 C 105.0 643.0, 105.0 643.0, 105.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 573.5, 105.0 573.5, 105.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 142.0 700.0 C 150.0 700.0, 142.0 700.0, 150.0 700.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 189.0 711.0 C 189.0 725.0, 105.0 700.0, 105.0 714.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 738.0 C 105.0 795.5, 216.0 795.5, 216.0 853.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 599.0 C 105.0 726.0, 216.0 726.0, 216.0 853.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 253.0 866.0 C 261.0 866.0, 253.0 866.0, 261.0 866.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 300.0 877.0 C 300.0 891.0, 216.0 866.0, 216.0 880.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 904.0 C 216.0 948.0, 438.0 948.0, 438.0 992.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 726.0, 438.0 726.0, 438.0 992.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 475.0 1005.0 C 483.0 1005.0, 475.0 1005.0, 483.0 1005.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 1016.0 C 522.0 1030.0, 438.0 1005.0, 438.0 1019.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 738.0 C 105.0 934.5, 216.0 934.5, 216.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 904.0 C 216.0 1017.5, 216.0 1017.5, 216.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1043.0 C 438.0 1087.0, 216.0 1087.0, 216.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 253.0 1144.0 C 261.0 1144.0, 253.0 1144.0, 261.0 1144.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 300.0 1155.0 C 300.0 1169.0, 216.0 1144.0, 216.0 1158.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 1182.0 C 216.0 1226.0, 59.0 1226.0, 59.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 96.0 1283.0 C 104.0 1283.0, 96.0 1283.0, 104.0 1283.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 143.0 1294.0 C 143.0 1378.5, 105.0 1378.5, 105.0 1463.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 142.0 1476.0 C 150.0 1476.0, 142.0 1476.0, 150.0 1476.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 189.0 1487.0 C 189.0 1501.0, 105.0 1476.0, 105.0 1490.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 365.0, 327.0 365.0, 327.0 548.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 433.0 C 411.0 490.5, 327.0 490.5, 327.0 548.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 364.0 561.0 C 372.0 561.0, 364.0 561.0, 372.0 561.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 572.0 C 411.0 586.0, 327.0 561.0, 327.0 575.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 573.5, 327.0 573.5, 327.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 599.0 C 105.0 643.0, 327.0 643.0, 327.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 364.0 700.0 C 372.0 700.0, 364.0 700.0, 372.0 700.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 711.0 C 411.0 725.0, 327.0 700.0, 327.0 714.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 434.5, 549.0 434.5, 549.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 327.0 599.0 C 327.0 643.0, 549.0 643.0, 549.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 586.0 700.0 C 594.0 700.0, 586.0 700.0, 594.0 700.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 633.0 711.0 C 633.0 725.0, 549.0 700.0, 549.0 714.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 327.0 738.0 C 327.0 934.5, 438.0 934.5, 438.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 327.0 599.0 C 327.0 865.0, 438.0 865.0, 438.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 738.0 C 105.0 934.5, 438.0 934.5, 438.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 904.0 C 216.0 1017.5, 438.0 1017.5, 438.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1043.0 C 438.0 1087.0, 438.0 1087.0, 438.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 475.0 1144.0 C 483.0 1144.0, 475.0 1144.0, 483.0 1144.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 1155.0 C 522.0 1169.0, 438.0 1144.0, 438.0 1158.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 656.5, 438.0 656.5, 438.0 853.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 327.0 738.0 C 327.0 795.5, 438.0 795.5, 438.0 853.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 475.0 866.0 C 483.0 866.0, 475.0 866.0, 483.0 866.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 877.0 C 522.0 891.0, 438.0 866.0, 438.0 880.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 1182.0 C 216.0 1226.0, 248.5 1226.0, 248.5 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 285.5 1283.0 C 293.5 1283.0, 285.5 1283.0, 293.5 1283.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 332.5 1294.0 C 332.5 1308.0, 248.5 1283.0, 248.5 1297.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 1182.0 C 216.0 1226.0, 438.0 1226.0, 438.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 865.0, 438.0 865.0, 438.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 738.0 C 105.0 1004.0, 438.0 1004.0, 438.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 904.0 C 216.0 1087.0, 438.0 1087.0, 438.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1043.0 C 438.0 1156.5, 438.0 1156.5, 438.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 475.0 1283.0 C 483.0 1283.0, 475.0 1283.0, 483.0 1283.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 1294.0 C 522.0 1308.0, 438.0 1283.0, 438.0 1297.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 504.0, 549.0 504.0, 549.0 548.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 586.0 561.0 C 594.0 561.0, 586.0 561.0, 594.0 561.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 633.0 572.0 C 633.0 586.0, 549.0 561.0, 549.0 575.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 460.0 C 549.0 504.0, 771.0 504.0, 771.0 548.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 808.0 561.0 C 816.0 561.0, 808.0 561.0, 816.0 561.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 855.0 572.0 C 855.0 586.0, 771.0 561.0, 771.0 575.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 771.0 599.0 C 771.0 643.0, 771.0 643.0, 771.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 599.0 C 105.0 643.0, 771.0 643.0, 771.0 687.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 808.0 700.0 C 816.0 700.0, 808.0 700.0, 816.0 700.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 855.0 711.0 C 855.0 725.0, 771.0 700.0, 771.0 714.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 808.0 727.0 C 816.0 727.0, 808.0 727.0, 816.0 727.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 855.0 738.0 C 855.0 752.0, 771.0 727.0, 771.0 741.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 738.0 C 105.0 1004.0, 627.5 1004.0, 627.5 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 904.0 C 216.0 1087.0, 627.5 1087.0, 627.5 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1043.0 C 438.0 1156.5, 627.5 1156.5, 627.5 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 599.0 C 549.0 934.5, 627.5 934.5, 627.5 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1182.0 C 438.0 1226.0, 627.5 1226.0, 627.5 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 904.0 C 438.0 1087.0, 627.5 1087.0, 627.5 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 664.5 1283.0 C 672.5 1283.0, 664.5 1283.0, 672.5 1283.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 711.5 1294.0 C 711.5 1308.0, 627.5 1283.0, 627.5 1297.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 664.5 1310.0 C 672.5 1310.0, 664.5 1310.0, 672.5 1310.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 711.5 1321.0 C 711.5 1335.0, 627.5 1310.0, 627.5 1324.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 664.5 1337.0 C 672.5 1337.0, 664.5 1337.0, 672.5 1337.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 711.5 1348.0 C 711.5 1362.0, 627.5 1337.0, 627.5 1351.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 226.0, 549.0 226.0, 549.0 270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 586.0 283.0 C 594.0 283.0, 586.0 283.0, 594.0 283.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 633.0 294.0 C 633.0 308.0, 549.0 283.0, 549.0 297.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 522.0 182.0 C 522.0 517.5, 660.0 517.5, 660.0 853.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 549.0 738.0 C 549.0 795.5, 660.0 795.5, 660.0 853.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 697.0 866.0 C 705.0 866.0, 697.0 866.0, 705.0 866.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 744.0 877.0 C 744.0 891.0, 660.0 866.0, 660.0 880.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 627.5 1375.0 C 627.5 1419.0, 327.0 1419.0, 327.0 1463.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1182.0 C 438.0 1322.5, 327.0 1322.5, 327.0 1463.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 327.0 599.0 C 327.0 1031.0, 327.0 1031.0, 327.0 1463.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 364.0 1476.0 C 372.0 1476.0, 364.0 1476.0, 372.0 1476.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 1487.0 C 411.0 1501.0, 327.0 1476.0, 327.0 1490.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 364.0 1503.0 C 372.0 1503.0, 364.0 1503.0, 372.0 1503.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 105.0 738.0 C 105.0 934.5, 660.0 934.5, 660.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 904.0 C 216.0 1017.5, 660.0 1017.5, 660.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1043.0 C 438.0 1087.0, 660.0 1087.0, 660.0 1131.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 697.0 1144.0 C 705.0 1144.0, 697.0 1144.0, 705.0 1144.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 744.0 1155.0 C 744.0 1169.0, 660.0 1144.0, 660.0 1158.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 771.0 765.0 C 771.0 1183.5, 327.0 1183.5, 327.0 1602.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 660.0 904.0 C 660.0 1253.0, 327.0 1253.0, 327.0 1602.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 1514.0 C 411.0 1558.0, 327.0 1558.0, 327.0 1602.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 364.0 1615.0 C 372.0 1615.0, 364.0 1615.0, 372.0 1615.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 1626.0 C 411.0 1640.0, 327.0 1615.0, 327.0 1629.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 438.0 1182.0 C 438.0 1226.0, 817.0 1226.0, 817.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 327.0 738.0 C 327.0 1004.0, 817.0 1004.0, 817.0 1270.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 854.0 1283.0 C 862.0 1283.0, 854.0 1283.0, 862.0 1283.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 901.0 1294.0 C 901.0 1308.0, 817.0 1283.0, 817.0 1297.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 817.0 1321.0 C 817.0 1392.0, 549.0 1392.0, 549.0 1463.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 586.0 1476.0 C 594.0 1476.0, 586.0 1476.0, 594.0 1476.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 411.0 1514.0 C 411.0 1558.0, 549.0 1558.0, 549.0 1602.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 771.0 765.0 C 771.0 1183.5, 549.0 1183.5, 549.0 1602.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 817.0 1321.0 C 817.0 1461.5, 549.0 1461.5, 549.0 1602.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 586.0 1615.0 C 594.0 1615.0, 586.0 1615.0, 594.0 1615.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 633.0 1626.0 C 633.0 1640.0, 549.0 1615.0, 549.0 1629.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 248.5 1321.0 C 248.5 1392.0, 771.0 1392.0, 771.0 1463.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 216.0 1182.0 C 216.0 1322.5, 771.0 1322.5, 771.0 1463.0" marker-end="url(#dag-arrow)"/>
+<path class="edge" d="M 808.0 1476.0 C 816.0 1476.0, 808.0 1476.0, 816.0 1476.0" marker-end="url(#dag-arrow)"/>
+<g class="cluster-head">
+<text x="401.0" y="33.5" fill="#2c411d" font-weight="bold">core.errors</text>
+<circle cx="557.0" cy="29.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
 <g class="node node-done">
-<title>core.errors — Done
-Error types</title>
-<rect x="402.0" y="16.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.errors/core — Done
+Base exception</title>
+<rect x="401.0" y="48.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-errors">
-<text x="480.0" y="34.5" text-anchor="middle" fill="#ffffff">core.errors</text>
+<text x="438.0" y="63.0" text-anchor="middle" fill="#ffffff">core</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.basic — Done
-Basic expression object</title>
-<rect x="402.0" y="90.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.errors/slice — Done
+Slice exception slots</title>
+<rect x="485.0" y="48.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-errors">
+<text x="522.0" y="63.0" text-anchor="middle" fill="#ffffff">slice</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="401.0" y="145.5" fill="#2c411d" font-weight="bold">core.basic</text>
+<circle cx="557.0" cy="141.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.basic/model — Done
+Expression model</title>
+<rect x="401.0" y="160.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-basic">
-<text x="480.0" y="108.5" text-anchor="middle" fill="#ffffff">core.basic</text>
+<text x="438.0" y="175.0" text-anchor="middle" fill="#ffffff">model</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.singleton — Done
-Singleton cache</title>
-<rect x="292.0" y="164.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.basic/order — Done
+Frozen order and compare</title>
+<rect x="485.0" y="160.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-basic">
+<text x="522.0" y="175.0" text-anchor="middle" fill="#ffffff">order</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="290.0" y="257.5" fill="#2c411d" font-weight="bold">core.singleton</text>
+<circle cx="446.0" cy="253.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.singleton/registry — Done
+Singleton registry</title>
+<rect x="290.0" y="272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-singleton">
-<text x="370.0" y="182.5" text-anchor="middle" fill="#ffffff">core.singleton</text>
+<text x="327.0" y="287.0" text-anchor="middle" fill="#ffffff">registry</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.symbol — Done
-Symbol</title>
-<rect x="292.0" y="238.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.singleton/cache — Done
+Singleton cache</title>
+<rect x="374.0" y="272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-singleton">
+<text x="411.0" y="287.0" text-anchor="middle" fill="#ffffff">cache</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="290.0" y="396.5" fill="#2c411d" font-weight="bold">core.symbol</text>
+<circle cx="446.0" cy="392.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.symbol/node — Done
+Symbol node</title>
+<rect x="290.0" y="411.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-symbol">
-<text x="370.0" y="256.5" text-anchor="middle" fill="#ffffff">core.symbol</text>
+<text x="327.0" y="426.0" text-anchor="middle" fill="#ffffff">node</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.numbers — Done
-Numbers</title>
-<rect x="512.0" y="238.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.symbol/name — Done
+Name access</title>
+<rect x="374.0" y="411.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-symbol">
+<text x="411.0" y="426.0" text-anchor="middle" fill="#ffffff">name</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="512.0" y="396.5" fill="#2c411d" font-weight="bold">core.numbers</text>
+<circle cx="668.0" cy="392.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.numbers/integer — Done
+Integer</title>
+<rect x="512.0" y="411.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-numbers">
-<text x="590.0" y="256.5" text-anchor="middle" fill="#ffffff">core.numbers</text>
+<text x="549.0" y="426.0" text-anchor="middle" fill="#ffffff">integer</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.expr — Done
-Expr base</title>
-<rect x="72.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.numbers/rational — Done
+Rational</title>
+<rect x="596.0" y="411.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-numbers">
+<text x="633.0" y="426.0" text-anchor="middle" fill="#ffffff">rational</text>
+</a>
+</g>
+<g class="node node-done">
+<title>core.numbers/complex — Done
+Imaginary unit</title>
+<rect x="512.0" y="438.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-numbers">
+<text x="549.0" y="453.0" text-anchor="middle" fill="#ffffff">complex</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="68.0" y="535.5" fill="#2c411d" font-weight="bold">core.expr</text>
+<circle cx="224.0" cy="531.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.expr/api — Done
+Expr interface</title>
+<rect x="68.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-expr">
-<text x="150.0" y="330.5" text-anchor="middle" fill="#ffffff">core.expr</text>
+<text x="105.0" y="565.0" text-anchor="middle" fill="#ffffff">api</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.add — Done
-Add</title>
-<rect x="72.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.expr/order — Done
+Ordered terms and factors</title>
+<rect x="152.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-expr">
+<text x="189.0" y="565.0" text-anchor="middle" fill="#ffffff">order</text>
+</a>
+</g>
+<g class="node node-done">
+<title>core.expr/key — Done
+Default sort key</title>
+<rect x="68.0" y="577.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-expr">
+<text x="105.0" y="592.0" text-anchor="middle" fill="#ffffff">key</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="68.0" y="674.5" fill="#2c411d" font-weight="bold">core.add</text>
+<circle cx="224.0" cy="670.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.add/flatten — Done
+Flatten</title>
+<rect x="68.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-add">
-<text x="150.0" y="404.5" text-anchor="middle" fill="#ffffff">core.add</text>
+<text x="105.0" y="704.0" text-anchor="middle" fill="#ffffff">flatten</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.mul — Done
-Mul</title>
-<rect x="182.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.add/collect — Done
+Like-term collection</title>
+<rect x="152.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-add">
+<text x="189.0" y="704.0" text-anchor="middle" fill="#ffffff">collect</text>
+</a>
+</g>
+<g class="node node-done">
+<title>core.add/negate — Done
+Negation and ordering</title>
+<rect x="68.0" y="716.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-add">
+<text x="105.0" y="731.0" text-anchor="middle" fill="#ffffff">negate</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="179.0" y="840.5" fill="#2c411d" font-weight="bold">core.mul</text>
+<circle cx="335.0" cy="836.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.mul/flatten — Done
+Flatten</title>
+<rect x="179.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-mul">
-<text x="260.0" y="478.5" text-anchor="middle" fill="#ffffff">core.mul</text>
+<text x="216.0" y="870.0" text-anchor="middle" fill="#ffffff">flatten</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.power — Done
-Pow</title>
-<rect x="402.0" y="534.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.mul/coeff — Done
+Coefficient collection</title>
+<rect x="263.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-mul">
+<text x="300.0" y="870.0" text-anchor="middle" fill="#ffffff">coeff</text>
+</a>
+</g>
+<g class="node node-done">
+<title>core.mul/split — Done
+Denominator split</title>
+<rect x="179.0" y="882.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-mul">
+<text x="216.0" y="897.0" text-anchor="middle" fill="#ffffff">split</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="401.0" y="979.5" fill="#2c411d" font-weight="bold">core.power</text>
+<circle cx="557.0" cy="975.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.power/eval — Done
+Power evaluation</title>
+<rect x="401.0" y="994.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-power">
-<text x="480.0" y="552.5" text-anchor="middle" fill="#ffffff">core.power</text>
+<text x="438.0" y="1009.0" text-anchor="middle" fill="#ffffff">eval</text>
 </a>
 </g>
 <g class="node node-done">
-<title>printing.str — Done
-String printer</title>
-<rect x="72.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.power/rational — Done
+Rationalisation</title>
+<rect x="485.0" y="994.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-power">
+<text x="522.0" y="1009.0" text-anchor="middle" fill="#ffffff">rational</text>
+</a>
+</g>
+<g class="node node-done">
+<title>core.power/perfect — Done
+Perfect-power evaluation</title>
+<rect x="401.0" y="1021.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-power">
+<text x="438.0" y="1036.0" text-anchor="middle" fill="#ffffff">perfect</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="179.0" y="1118.5" fill="#2c411d" font-weight="bold">printing.str</text>
+<circle cx="335.0" cy="1114.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>printing.str/addmul — Done
+Add/Mul/Pow printing</title>
+<rect x="179.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-printing-str">
-<text x="150.0" y="626.5" text-anchor="middle" fill="#ffffff">printing.str</text>
+<text x="216.0" y="1148.0" text-anchor="middle" fill="#ffffff">addmul</text>
 </a>
 </g>
 <g class="node node-done">
-<title>printing.repr — Done
-srepr printer</title>
-<rect x="12.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>printing.str/rational — Done
+Rationals and parentheses</title>
+<rect x="263.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-printing-str">
+<text x="300.0" y="1148.0" text-anchor="middle" fill="#ffffff">rational</text>
+</a>
+</g>
+<g class="node node-done">
+<title>printing.str/settings — Done
+Sign rules</title>
+<rect x="179.0" y="1160.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-printing-str">
+<text x="216.0" y="1175.0" text-anchor="middle" fill="#ffffff">settings</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="22.0" y="1257.5" fill="#2c411d" font-weight="bold">printing.repr</text>
+<circle cx="178.0" cy="1253.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>printing.repr/nodes — Done
+Node structure</title>
+<rect x="22.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-printing-repr">
-<text x="90.0" y="700.5" text-anchor="middle" fill="#ffffff">printing.repr</text>
+<text x="59.0" y="1287.0" text-anchor="middle" fill="#ffffff">nodes</text>
 </a>
 </g>
 <g class="node node-done">
-<title>capi — Done
-C ABI</title>
-<rect x="12.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>printing.repr/atoms — Done
+Atom printing</title>
+<rect x="106.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-printing-repr">
+<text x="143.0" y="1287.0" text-anchor="middle" fill="#ffffff">atoms</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="68.0" y="1450.5" fill="#2c411d" font-weight="bold">capi</text>
+<circle cx="224.0" cy="1446.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>capi/handles — Done
+Opaque handles</title>
+<rect x="68.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-capi">
-<text x="90.0" y="774.5" text-anchor="middle" fill="#ffffff">capi</text>
+<text x="105.0" y="1480.0" text-anchor="middle" fill="#ffffff">handles</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.assumptions — Done
-Assumptions</title>
-<rect x="292.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>capi/expr — Done
+Expression API</title>
+<rect x="152.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-capi">
+<text x="189.0" y="1480.0" text-anchor="middle" fill="#ffffff">expr</text>
+</a>
+</g>
+<g class="node node-done">
+<title>capi/parse — Done
+Parse/eval entries</title>
+<rect x="68.0" y="1492.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-capi">
+<text x="105.0" y="1507.0" text-anchor="middle" fill="#ffffff">parse</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="290.0" y="535.5" fill="#2c411d" font-weight="bold">core.assumptions</text>
+<circle cx="446.0" cy="531.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.assumptions/facts — Done
+30 facts</title>
+<rect x="290.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-assumptions">
-<text x="370.0" y="330.5" text-anchor="middle" fill="#ffffff">core.assumptions</text>
+<text x="327.0" y="565.0" text-anchor="middle" fill="#ffffff">facts</text>
 </a>
 </g>
 <g class="node node-done">
-<title>core.evalf — Done
-Numerical evaluation</title>
-<rect x="292.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.assumptions/rules — Done
+Rule closure</title>
+<rect x="374.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-assumptions">
+<text x="411.0" y="565.0" text-anchor="middle" fill="#ffffff">rules</text>
+</a>
+</g>
+<g class="node node-done">
+<title>core.assumptions/query — Done
+Query API</title>
+<rect x="290.0" y="577.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-assumptions">
+<text x="327.0" y="592.0" text-anchor="middle" fill="#ffffff">query</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="290.0" y="674.5" fill="#2c411d" font-weight="bold">core.evalf</text>
+<circle cx="446.0" cy="670.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>core.evalf/core — Done
+Core numbers</title>
+<rect x="290.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-core-evalf">
-<text x="370.0" y="404.5" text-anchor="middle" fill="#ffffff">core.evalf</text>
+<text x="327.0" y="704.0" text-anchor="middle" fill="#ffffff">core</text>
 </a>
 </g>
 <g class="node node-done">
-<title>logic.boolalg — Done
-Boolean algebra</title>
-<rect x="512.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>core.evalf/funcs — Done
+Function values</title>
+<rect x="374.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-evalf">
+<text x="411.0" y="704.0" text-anchor="middle" fill="#ffffff">funcs</text>
+</a>
+</g>
+<g class="node node-done">
+<title>core.evalf/format — Done
+Output format</title>
+<rect x="290.0" y="716.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-core-evalf">
+<text x="327.0" y="731.0" text-anchor="middle" fill="#ffffff">format</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="512.0" y="674.5" fill="#2c411d" font-weight="bold">logic.boolalg</text>
+<circle cx="668.0" cy="670.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>logic.boolalg/nodes — Done
+Boolean nodes</title>
+<rect x="512.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-logic-boolalg">
-<text x="590.0" y="404.5" text-anchor="middle" fill="#ffffff">logic.boolalg</text>
+<text x="549.0" y="704.0" text-anchor="middle" fill="#ffffff">nodes</text>
 </a>
 </g>
 <g class="node node-done">
-<title>functions.elementary — Done
-Elementary functions</title>
-<rect x="292.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>logic.boolalg/normal — Done
+NNF/CNF/DNF/ANF</title>
+<rect x="596.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-logic-boolalg">
+<text x="633.0" y="704.0" text-anchor="middle" fill="#ffffff">normal</text>
+</a>
+</g>
+<g class="node node-done">
+<title>logic.boolalg/simplify — Done
+SOP/POS simplification</title>
+<rect x="512.0" y="716.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-logic-boolalg">
+<text x="549.0" y="731.0" text-anchor="middle" fill="#ffffff">simplify</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="401.0" y="1118.5" fill="#2c411d" font-weight="bold">functions.elementary</text>
+<circle cx="557.0" cy="1114.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>functions.elementary/exp — Done
+Exponential</title>
+<rect x="401.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-functions-elementary">
-<text x="370.0" y="626.5" text-anchor="middle" fill="#ffffff">functions.elementary</text>
+<text x="438.0" y="1148.0" text-anchor="middle" fill="#ffffff">exp</text>
 </a>
 </g>
 <g class="node node-done">
-<title>functions.combinatorial — Done
-Combinatorial functions</title>
-<rect x="402.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>functions.elementary/log — Done
+Logarithm</title>
+<rect x="485.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-functions-elementary">
+<text x="522.0" y="1148.0" text-anchor="middle" fill="#ffffff">log</text>
+</a>
+</g>
+<g class="node node-done">
+<title>functions.elementary/constants — Done
+E and pi constants</title>
+<rect x="401.0" y="1160.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-functions-elementary">
+<text x="438.0" y="1175.0" text-anchor="middle" fill="#ffffff">constants</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="401.0" y="840.5" fill="#2c411d" font-weight="bold">functions.combinatorial</text>
+<circle cx="557.0" cy="836.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>functions.combinatorial/factorial — Done
+Factorial family</title>
+<rect x="401.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-functions-combinatorial">
-<text x="480.0" y="478.5" text-anchor="middle" fill="#ffffff">functions.combinatorial</text>
+<text x="438.0" y="870.0" text-anchor="middle" fill="#ffffff">factorial</text>
 </a>
 </g>
 <g class="node node-done">
-<title>printing.latex — Done
-LaTeX printer</title>
-<rect x="207.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>functions.combinatorial/rising — Done
+Rising/falling factorial</title>
+<rect x="485.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-functions-combinatorial">
+<text x="522.0" y="870.0" text-anchor="middle" fill="#ffffff">rising</text>
+</a>
+</g>
+<g class="node node-done">
+<title>functions.combinatorial/binomial — Done
+Binomial and zoo</title>
+<rect x="401.0" y="882.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-functions-combinatorial">
+<text x="438.0" y="897.0" text-anchor="middle" fill="#ffffff">binomial</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="211.5" y="1257.5" fill="#2c411d" font-weight="bold">printing.latex</text>
+<circle cx="367.5" cy="1253.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>printing.latex/core — Done
+Core nodes</title>
+<rect x="211.5" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-printing-latex">
-<text x="285.0" y="700.5" text-anchor="middle" fill="#ffffff">printing.latex</text>
+<text x="248.5" y="1287.0" text-anchor="middle" fill="#ffffff">core</text>
 </a>
 </g>
 <g class="node node-done">
-<title>parsing.sympify — Done
-Parsing and sympify</title>
-<rect x="402.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>printing.latex/settings — Done
+Printer settings</title>
+<rect x="295.5" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-printing-latex">
+<text x="332.5" y="1287.0" text-anchor="middle" fill="#ffffff">settings</text>
+</a>
+</g>
+<g class="node node-done">
+<title>printing.latex/symbols — Done
+Greek letters and scripts</title>
+<rect x="211.5" y="1299.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-printing-latex">
+<text x="248.5" y="1314.0" text-anchor="middle" fill="#ffffff">symbols</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="401.0" y="1257.5" fill="#2c411d" font-weight="bold">parsing.sympify</text>
+<circle cx="557.0" cy="1253.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>parsing.sympify/lexer — Done
+Tokeniser</title>
+<rect x="401.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-parsing-sympify">
-<text x="480.0" y="700.5" text-anchor="middle" fill="#ffffff">parsing.sympify</text>
+<text x="438.0" y="1287.0" text-anchor="middle" fill="#ffffff">lexer</text>
 </a>
 </g>
 <g class="node node-done">
-<title>ntheory — Done
-Number theory</title>
-<rect x="512.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>parsing.sympify/transform — Done
+Token transforms</title>
+<rect x="485.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-parsing-sympify">
+<text x="522.0" y="1287.0" text-anchor="middle" fill="#ffffff">transform</text>
+</a>
+</g>
+<g class="node node-done">
+<title>parsing.sympify/entry — Done
+Parse entry points</title>
+<rect x="401.0" y="1299.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-parsing-sympify">
+<text x="438.0" y="1314.0" text-anchor="middle" fill="#ffffff">entry</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="512.0" y="535.5" fill="#2c411d" font-weight="bold">ntheory</text>
+<circle cx="668.0" cy="531.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>ntheory/primes — Done
+Primes and primality</title>
+<rect x="512.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-ntheory">
-<text x="590.0" y="330.5" text-anchor="middle" fill="#ffffff">ntheory</text>
+<text x="549.0" y="565.0" text-anchor="middle" fill="#ffffff">primes</text>
 </a>
 </g>
 <g class="node node-done">
-<title>polys.domains — Done
-Polynomial domains</title>
-<rect x="732.0" y="312.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>ntheory/factor — Done
+Factorisation</title>
+<rect x="596.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-ntheory">
+<text x="633.0" y="565.0" text-anchor="middle" fill="#ffffff">factor</text>
+</a>
+</g>
+<g class="node node-done">
+<title>ntheory/modular — Done
+Modular arithmetic</title>
+<rect x="512.0" y="577.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-ntheory">
+<text x="549.0" y="592.0" text-anchor="middle" fill="#ffffff">modular</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="734.0" y="535.5" fill="#2c411d" font-weight="bold">polys.domains</text>
+<circle cx="890.0" cy="531.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>polys.domains/basic — Done
+Domain basics and errors</title>
+<rect x="734.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-polys-domains">
-<text x="810.0" y="330.5" text-anchor="middle" fill="#ffffff">polys.domains</text>
+<text x="771.0" y="565.0" text-anchor="middle" fill="#ffffff">basic</text>
 </a>
 </g>
 <g class="node node-done">
-<title>polys.polytools — Done
-Polynomial tools</title>
-<rect x="732.0" y="386.0" width="156" height="28" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<title>polys.domains/zz — Done
+Integer ring ZZ</title>
+<rect x="818.0" y="550.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-polys-domains">
+<text x="855.0" y="565.0" text-anchor="middle" fill="#ffffff">zz</text>
+</a>
+</g>
+<g class="node node-done">
+<title>polys.domains/qq — Done
+Rational field QQ</title>
+<rect x="734.0" y="577.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-polys-domains">
+<text x="771.0" y="592.0" text-anchor="middle" fill="#ffffff">qq</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="734.0" y="674.5" fill="#2c411d" font-weight="bold">polys.polytools</text>
+<circle cx="890.0" cy="670.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>polys.polytools/poly — Done
+Poly core</title>
+<rect x="734.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-polys-polytools">
-<text x="810.0" y="404.5" text-anchor="middle" fill="#ffffff">polys.polytools</text>
+<text x="771.0" y="704.0" text-anchor="middle" fill="#ffffff">poly</text>
 </a>
 </g>
-<g class="node node-active">
-<title>expand — In progress
-Expansion</title>
-<rect x="512.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
+<g class="node node-done">
+<title>polys.polytools/ops — Done
+Arithmetic and division</title>
+<rect x="818.0" y="689.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-polys-polytools">
+<text x="855.0" y="704.0" text-anchor="middle" fill="#ffffff">ops</text>
+</a>
+</g>
+<g class="node node-done">
+<title>polys.polytools/gcd — Done
+GCD/LCM</title>
+<rect x="734.0" y="716.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-polys-polytools">
+<text x="771.0" y="731.0" text-anchor="middle" fill="#ffffff">gcd</text>
+</a>
+</g>
+<g class="node node-done">
+<title>polys.polytools/calculus — Done
+Calculus and substitution</title>
+<rect x="818.0" y="716.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-polys-polytools">
+<text x="855.0" y="731.0" text-anchor="middle" fill="#ffffff">calculus</text>
+</a>
+</g>
+<g class="node node-done">
+<title>polys.polytools/sqf — Done
+Square-free and resultants</title>
+<rect x="734.0" y="743.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-polys-polytools">
+<text x="771.0" y="758.0" text-anchor="middle" fill="#ffffff">sqf</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="590.5" y="1257.5" fill="#2c411d" font-weight="bold">expand</text>
+<circle cx="746.5" cy="1253.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-done">
+<title>expand/loop — Done
+Main loop and options</title>
+<rect x="590.5" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-expand">
-<text x="590.0" y="626.5" text-anchor="middle" fill="#ffffff">expand</text>
+<text x="627.5" y="1287.0" text-anchor="middle" fill="#ffffff">loop</text>
 </a>
-<circle cx="521.0" cy="622.0" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
+</g>
+<g class="node node-done">
+<title>expand/mul — Done
+Mul expansion</title>
+<rect x="674.5" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-expand">
+<text x="711.5" y="1287.0" text-anchor="middle" fill="#ffffff">mul</text>
+</a>
+</g>
+<g class="node node-done">
+<title>expand/multinomial — Done
+Multinomial expansion</title>
+<rect x="590.5" y="1299.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-expand">
+<text x="627.5" y="1314.0" text-anchor="middle" fill="#ffffff">multinomial</text>
+</a>
+</g>
+<g class="node node-done">
+<title>expand/power_base — Done
+Power-base expansion</title>
+<rect x="674.5" y="1299.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-expand">
+<text x="711.5" y="1314.0" text-anchor="middle" fill="#ffffff">power_base</text>
+</a>
+</g>
+<g class="node node-done">
+<title>expand/power_exp — Done
+Power-exponent expansion</title>
+<rect x="590.5" y="1326.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-expand">
+<text x="627.5" y="1341.0" text-anchor="middle" fill="#ffffff">power_exp</text>
+</a>
+</g>
+<g class="node node-done">
+<title>expand/log — Done
+Log expansion</title>
+<rect x="674.5" y="1326.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-expand">
+<text x="711.5" y="1341.0" text-anchor="middle" fill="#ffffff">log</text>
+</a>
+</g>
+<g class="node node-done">
+<title>expand/func — Done
+Combinatorial expansion</title>
+<rect x="590.5" y="1353.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
+<a href="#if-expand">
+<text x="627.5" y="1368.0" text-anchor="middle" fill="#ffffff">func</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="512.0" y="257.5" fill="#2c411d" font-weight="bold">utilities</text>
+<circle cx="668.0" cy="253.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
 </g>
 <g class="node node-todo">
-<title>utilities — Not started
-Utilities</title>
-<rect x="512.0" y="164.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>utilities/iter — Not started
+Iteration helpers</title>
+<rect x="512.0" y="272.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-utilities">
-<text x="590.0" y="182.5" text-anchor="middle" fill="#444444">utilities</text>
+<text x="549.0" y="287.0" text-anchor="middle" fill="#444444">iter</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>sets — Not started
-Sets and intervals</title>
-<rect x="622.0" y="460.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>utilities/cache — Not started
+Caching</title>
+<rect x="596.0" y="272.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-utilities">
+<text x="633.0" y="287.0" text-anchor="middle" fill="#444444">cache</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>utilities/timing — Not started
+Timing</title>
+<rect x="512.0" y="299.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-utilities">
+<text x="549.0" y="314.0" text-anchor="middle" fill="#444444">timing</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="623.0" y="840.5" fill="#2c411d" font-weight="bold">sets</text>
+<circle cx="779.0" cy="836.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>sets/finite — Not started
+Finite sets</title>
+<rect x="623.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-sets">
-<text x="700.0" y="478.5" text-anchor="middle" fill="#444444">sets</text>
+<text x="660.0" y="870.0" text-anchor="middle" fill="#444444">finite</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>simplify — Not started
-Simplification</title>
-<rect x="597.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>sets/interval — Not started
+Intervals</title>
+<rect x="707.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-sets">
+<text x="744.0" y="870.0" text-anchor="middle" fill="#444444">interval</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>sets/ops — Not started
+Union/intersection/difference</title>
+<rect x="623.0" y="882.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-sets">
+<text x="660.0" y="897.0" text-anchor="middle" fill="#444444">ops</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="290.0" y="1450.5" fill="#2c411d" font-weight="bold">simplify</text>
+<circle cx="446.0" cy="1446.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>simplify/main — Not started
+Simplify main loop</title>
+<rect x="290.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-simplify">
-<text x="675.0" y="700.5" text-anchor="middle" fill="#444444">simplify</text>
+<text x="327.0" y="1480.0" text-anchor="middle" fill="#444444">main</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>matrices — Not started
-Matrices</title>
-<rect x="732.0" y="608.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>simplify/trig — Not started
+Trigonometric simplification</title>
+<rect x="374.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-simplify">
+<text x="411.0" y="1480.0" text-anchor="middle" fill="#444444">trig</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>simplify/power — Not started
+Power simplification</title>
+<rect x="290.0" y="1492.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-simplify">
+<text x="327.0" y="1507.0" text-anchor="middle" fill="#444444">power</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>simplify/radical — Not started
+Radical simplification</title>
+<rect x="374.0" y="1492.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-simplify">
+<text x="411.0" y="1507.0" text-anchor="middle" fill="#444444">radical</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="623.0" y="1118.5" fill="#2c411d" font-weight="bold">matrices</text>
+<circle cx="779.0" cy="1114.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>matrices/basic — Not started
+Basic matrix algebra</title>
+<rect x="623.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-matrices">
-<text x="810.0" y="626.5" text-anchor="middle" fill="#444444">matrices</text>
+<text x="660.0" y="1148.0" text-anchor="middle" fill="#444444">basic</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>solvers — Not started
-Solvers</title>
-<rect x="207.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>matrices/det — Not started
+Determinants and inverses</title>
+<rect x="707.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-matrices">
+<text x="744.0" y="1148.0" text-anchor="middle" fill="#444444">det</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>matrices/eigen — Not started
+Eigenvalues</title>
+<rect x="623.0" y="1160.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-matrices">
+<text x="660.0" y="1175.0" text-anchor="middle" fill="#444444">eigen</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="290.0" y="1589.5" fill="#2c411d" font-weight="bold">solvers</text>
+<circle cx="446.0" cy="1585.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>solvers/equations — Not started
+Equation solving</title>
+<rect x="290.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-solvers">
-<text x="285.0" y="774.5" text-anchor="middle" fill="#444444">solvers</text>
+<text x="327.0" y="1619.0" text-anchor="middle" fill="#444444">equations</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>series — Not started
-Series</title>
-<rect x="792.0" y="682.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>solvers/inequalities — Not started
+Inequality solving</title>
+<rect x="374.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-solvers">
+<text x="411.0" y="1619.0" text-anchor="middle" fill="#444444">inequalities</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>solvers/ode — Not started
+Basic ODEs</title>
+<rect x="290.0" y="1631.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-solvers">
+<text x="327.0" y="1646.0" text-anchor="middle" fill="#444444">ode</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="780.0" y="1257.5" fill="#2c411d" font-weight="bold">series</text>
+<circle cx="936.0" cy="1253.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>series/order — Not started
+Order terms</title>
+<rect x="780.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-series">
-<text x="870.0" y="700.5" text-anchor="middle" fill="#444444">series</text>
+<text x="817.0" y="1287.0" text-anchor="middle" fill="#444444">order</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>limits — Not started
+<title>series/series — Not started
+Series expansion</title>
+<rect x="864.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-series">
+<text x="901.0" y="1287.0" text-anchor="middle" fill="#444444">series</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>series/ops — Not started
+Series arithmetic</title>
+<rect x="780.0" y="1299.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-series">
+<text x="817.0" y="1314.0" text-anchor="middle" fill="#444444">ops</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="512.0" y="1450.5" fill="#2c411d" font-weight="bold">limits</text>
+<circle cx="668.0" cy="1446.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>limits/limit — Not started
 Limits</title>
-<rect x="402.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="512.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-limits">
-<text x="480.0" y="774.5" text-anchor="middle" fill="#444444">limits</text>
+<text x="549.0" y="1480.0" text-anchor="middle" fill="#444444">limit</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>integrals — Not started
-Integrals</title>
-<rect x="597.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>limits/sides — Not started
+One-sided limits</title>
+<rect x="596.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-limits">
+<text x="633.0" y="1480.0" text-anchor="middle" fill="#444444">sides</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="512.0" y="1589.5" fill="#2c411d" font-weight="bold">integrals</text>
+<circle cx="668.0" cy="1585.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>integrals/rational — Not started
+Rational integration</title>
+<rect x="512.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-integrals">
-<text x="675.0" y="774.5" text-anchor="middle" fill="#444444">integrals</text>
+<text x="549.0" y="1619.0" text-anchor="middle" fill="#444444">rational</text>
 </a>
 </g>
 <g class="node node-todo">
-<title>codegen — Not started
-Code printers</title>
-<rect x="792.0" y="756.0" width="156" height="28" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<title>integrals/heuristics — Not started
+Common heuristics</title>
+<rect x="596.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-integrals">
+<text x="633.0" y="1619.0" text-anchor="middle" fill="#444444">heuristics</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>integrals/symbolic — Not started
+Symbolic integration</title>
+<rect x="512.0" y="1631.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-integrals">
+<text x="549.0" y="1646.0" text-anchor="middle" fill="#444444">symbolic</text>
+</a>
+</g>
+<g class="cluster-head">
+<text x="734.0" y="1450.5" fill="#2c411d" font-weight="bold">codegen</text>
+<circle cx="890.0" cy="1446.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+</g>
+<g class="node node-todo">
+<title>codegen/c — Not started
+C printer</title>
+<rect x="734.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
 <a href="#if-codegen">
-<text x="870.0" y="774.5" text-anchor="middle" fill="#444444">codegen</text>
+<text x="771.0" y="1480.0" text-anchor="middle" fill="#444444">c</text>
+</a>
+</g>
+<g class="node node-todo">
+<title>codegen/python — Not started
+Python printer</title>
+<rect x="818.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<a href="#if-codegen">
+<text x="855.0" y="1480.0" text-anchor="middle" fill="#444444">python</text>
 </a>
 </g>
 </svg>
@@ -398,7 +1200,7 @@ Code printers</title>
 <tr id="if-ntheory" class="prow-done"><td class="seq" data-label="No.">20</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>ntheory</code><br><span class="iname">Number theory</span></td><td class="path" data-label="Upstream"><code>sympy/ntheory/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/ntheory/</code></td><td class="deps" data-label="Depends on">core.numbers</td><td class="summary" data-label="Summary">Primes, factorisation, modular arithmetic and other number theory basics.</td></tr>
 <tr id="if-polys-domains" class="prow-done"><td class="seq" data-label="No.">21</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>polys.domains</code><br><span class="iname">Polynomial domains</span></td><td class="path" data-label="Upstream"><code>sympy/polys/domains/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/polys/domains/</code></td><td class="deps" data-label="Depends on">core.numbers</td><td class="summary" data-label="Summary">Integer rings, the rational field and number-field arithmetic.</td></tr>
 <tr id="if-polys-polytools" class="prow-done"><td class="seq" data-label="No.">22</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>polys.polytools</code><br><span class="iname">Polynomial tools</span></td><td class="path" data-label="Upstream"><code>sympy/polys/polytools.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/polys/polytools.hpp</code></td><td class="deps" data-label="Depends on">polys.domains<br>core.expr</td><td class="summary" data-label="Summary">Polynomial rings, GCD, factorisation, resultants, Gröbner bases and root finding.</td></tr>
-<tr id="if-expand" class="prow-active"><td class="seq" data-label="No.">23</td><td data-label="Status"><span class="badge badge-active">In progress</span></td><td class="ident" data-label="Interface"><code>expand</code><br><span class="iname">Expansion</span></td><td class="path" data-label="Upstream"><code>sympy/core/expr.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/expand.hpp</code></td><td class="deps" data-label="Depends on">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="Summary">The expand family: distributive expansion, trigonometric expansion and more.</td></tr>
+<tr id="if-expand" class="prow-done"><td class="seq" data-label="No.">23</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>expand</code><br><span class="iname">Expansion</span></td><td class="path" data-label="Upstream"><code>sympy/core/expr.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/expand.hpp</code></td><td class="deps" data-label="Depends on">core.add<br>core.mul<br>core.power<br>ntheory<br>functions.elementary<br>functions.combinatorial</td><td class="summary" data-label="Summary">The expand-family slice: distributive, power, log and combinatorial expansion with modulus and frac/numer/denom options (trigonometric and complex expansion remain for later slices).</td></tr>
 <tr id="if-utilities" class="prow-todo"><td class="seq" data-label="No.">24</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>utilities</code><br><span class="iname">Utilities</span></td><td class="path" data-label="Upstream"><code>sympy/utilities/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/utilities/</code></td><td class="deps" data-label="Depends on">core.basic</td><td class="summary" data-label="Summary">Iteration, caching, timing and other basic helpers.</td></tr>
 <tr id="if-sets" class="prow-todo"><td class="seq" data-label="No.">25</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>sets</code><br><span class="iname">Sets and intervals</span></td><td class="path" data-label="Upstream"><code>sympy/sets/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/sets/</code></td><td class="deps" data-label="Depends on">core.basic<br>logic.boolalg</td><td class="summary" data-label="Summary">Finite sets, intervals, union/intersection/difference and set relations.</td></tr>
 <tr id="if-simplify" class="prow-todo"><td class="seq" data-label="No.">26</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>simplify</code><br><span class="iname">Simplification</span></td><td class="path" data-label="Upstream"><code>sympy/simplify/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/simplify/</code></td><td class="deps" data-label="Depends on">expand<br>functions.elementary<br>core.assumptions</td><td class="summary" data-label="Summary">The simplify main loop plus trigsimp, powsimp, radsimp and related routines.</td></tr>

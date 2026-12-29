@@ -518,7 +518,12 @@ td.p-todo { color: #777777; }
 }
 
 .dag .node text {
-  font-size: 11px;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.dag .cluster-head text {
+  font-size: 10.5px;
   pointer-events: none;
 }
 

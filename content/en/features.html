@@ -1,21 +1,21 @@
 <h2>Features and modules</h2>
 <p>SymC++ takes its feature scope straight from the upstream SymPy package layout. Below is what v1 plans to cover and its current state, followed by a more detailed file-level list.</p>
-<p><strong>Status:</strong> “Not started” means no C++ code yet; “In progress” means code exists but the comparison tests are not all green; “Done” is used only after every comparison case for that module passes. The first batch of 12 interfaces (core basics, str/srepr printing and the C ABI) is done and passes the comparison tests; the rest of core (Float, assumptions and so on) and LaTeX are not finished, so the core / printing / C interface rows below remain “In progress”. See the <a href="progress.html">Interface Progress</a> page for per-interface status.</p>
+<p><strong>Status:</strong> “Not started” means no C++ code yet; “Partial” means that module group has slices committed with passing comparison tests, while the rest of the upstream directory is still being ported. The table only gives a coarse phase per module group; for per-interface status, dependencies and the submodule-level dependency graph, see the <a href="progress.html">Interface Progress</a> page.</p>
 
 <h3>v1 scope and status</h3>
 <table>
   <tr><th style="width:20%">Module group</th><th style="width:27%">Upstream directory</th><th style="width:43%">What it covers</th><th style="width:10%">Status</th></tr>
-  <tr><td>core</td><td>sympy/core</td><td>Expression tree, immutable nodes, Add/Mul/Pow normalisation, Symbol, Integer/Rational/Float, basic assumptions</td><td>In progress</td></tr>
-  <tr><td>assumptions / logic</td><td>sympy/assumptions, sympy/logic</td><td>Assumption queries and basic reasoning; boolean expressions and logic operations</td><td>Not started</td></tr>
-  <tr><td>printing</td><td>sympy/printing</td><td>str / srepr / repr / LaTeX / pretty output</td><td>In progress</td></tr>
-  <tr><td>parsing</td><td>sympy/parsing</td><td>String expression parsing (subset of parse_expr)</td><td>Not started</td></tr>
-  <tr><td>functions</td><td>sympy/functions</td><td>Elementary, combinatorial and common special functions with their eval rules</td><td>Not started</td></tr>
-  <tr><td>polys</td><td>sympy/polys</td><td>Polynomial representation and domains, GCD, factorisation, Gröbner bases, roots</td><td>Not started</td></tr>
+  <tr><td>core</td><td>sympy/core</td><td>Expression tree, immutable nodes, Add/Mul/Pow normalisation, Symbol, Integer/Rational/Float, basic assumptions</td><td>Partial</td></tr>
+  <tr><td>assumptions / logic</td><td>sympy/assumptions, sympy/logic</td><td>Assumption queries and basic reasoning; boolean expressions and logic operations</td><td>Partial</td></tr>
+  <tr><td>printing</td><td>sympy/printing</td><td>str / srepr / repr / LaTeX / pretty output</td><td>Partial</td></tr>
+  <tr><td>parsing</td><td>sympy/parsing</td><td>String expression parsing (subset of parse_expr)</td><td>Partial</td></tr>
+  <tr><td>functions</td><td>sympy/functions</td><td>Elementary, combinatorial and common special functions with their eval rules</td><td>Partial</td></tr>
+  <tr><td>polys</td><td>sympy/polys</td><td>Polynomial representation and domains, GCD, factorisation, Gröbner bases, roots</td><td>Partial</td></tr>
   <tr><td>simplify</td><td>sympy/simplify</td><td>expand, simplify, trigsimp, powsimp, radsimp, CSE, etc.</td><td>Not started</td></tr>
   <tr><td>matrices</td><td>sympy/matrices</td><td>Dense/sparse matrices, determinant, inverse, rref, LU, eigenvalues</td><td>Not started</td></tr>
   <tr><td>sets / solvers</td><td>sympy/sets, sympy/solvers</td><td>Intervals and sets; equations, inequalities, systems and ODEs</td><td>Not started</td></tr>
   <tr><td>calculus and series</td><td>sympy/series, sympy/integrals, sympy/concrete, sympy/calculus</td><td>limit, series expansion, symbolic integration, sums and products</td><td>Not started</td></tr>
-  <tr><td>C interface</td><td>none (external API layer)</td><td>extern "C" opaque handle, error codes, string output and free functions</td><td>In progress</td></tr>
+  <tr><td>C interface</td><td>none (external API layer)</td><td>extern "C" opaque handle, error codes, string output and free functions</td><td>Partial</td></tr>
 </table>
 
 <h3>Modules left out of v1</h3>

@@ -88,6 +88,22 @@ def load_interfaces():
                 raise SystemExit("progress/interfaces.json: %s depends on unknown interface %r" % (it["id"], dep))
             if dep == it["id"]:
                 raise SystemExit("progress/interfaces.json: %s depends on itself" % it["id"])
+        subs = it.get("submodules")
+        if not isinstance(subs, list) or not subs:
+            raise SystemExit("progress/interfaces.json: %s must define a non-empty submodules list" % it["id"])
+        seen_subs = set()
+        for sidx, sub in enumerate(subs):
+            if not isinstance(sub, dict):
+                raise SystemExit("progress/interfaces.json: %s submodule %d is not an object" % (it["id"], sidx))
+            sid = sub.get("id")
+            if not isinstance(sid, str) or not re.match(r"^[A-Za-z0-9_.-]+$", sid):
+                raise SystemExit("progress/interfaces.json: %s has invalid submodule id %r" % (it["id"], sid))
+            if sid in seen_subs:
+                raise SystemExit("progress/interfaces.json: %s has duplicate submodule id %r" % (it["id"], sid))
+            seen_subs.add(sid)
+            name = sub.get("name")
+            if not isinstance(name, dict) or not name:
+                raise SystemExit("progress/interfaces.json: %s/%s is missing name" % (it["id"], sid))
 
     # Stable Kahn topological sort: always take the first ready item in file order.
     indeg = {it["id"]: len(set(it["depends"])) for it in items}
@@ -118,6 +134,80 @@ def load_interfaces():
         it["layer"] = layers[it["id"]]
         it["anchor"] = "if-" + re.sub(r"[^A-Za-z0-9_-]", "-", it["id"])
 
+    # Submodule graph.  Each interface lists its submodules in execution order:
+    # by default the first one depends on the exit submodule of every interface
+    # dependency, and each later one depends on its predecessor.  A submodule
+    # may give an explicit "depends" list using local ids, "iface/sub" ids or
+    # interface ids (which expand to that interface's exit submodule).
+    all_subs = {}
+    local_subs = {}
+    exit_sub = {}
+    for it in ordered:
+        local = set()
+        for sub in it["submodules"]:
+            full = it["id"] + "/" + sub["id"]
+            sub["full_id"] = full
+            sub["parent"] = it["id"]
+            local.add(sub["id"])
+            all_subs[full] = sub
+        local_subs[it["id"]] = local
+        exit_sub[it["id"]] = it["id"] + "/" + it["submodules"][-1]["id"]
+        it["exit_sub"] = exit_sub[it["id"]]
+
+    graph_nodes = []
+    for it in ordered:
+        for sidx, sub in enumerate(it["submodules"]):
+            raw_deps = sub.get("depends")
+            if raw_deps is None:
+                raw_deps = list(it["depends"]) if sidx == 0 else [it["submodules"][sidx - 1]["id"]]
+            if not isinstance(raw_deps, list) or any(not isinstance(d, str) for d in raw_deps):
+                raise SystemExit("progress/interfaces.json: %s/%s has invalid depends list" % (it["id"], sub["id"]))
+            deps = []
+            for tok in raw_deps:
+                if tok in local_subs[it["id"]]:
+                    full = it["id"] + "/" + tok
+                elif tok in all_subs:
+                    full = tok
+                elif tok in exit_sub:
+                    full = exit_sub[tok]
+                else:
+                    raise SystemExit("progress/interfaces.json: %s/%s depends on unknown submodule %r" % (it["id"], sub["id"], tok))
+                if full == sub["full_id"]:
+                    raise SystemExit("progress/interfaces.json: %s depends on itself" % full)
+                if full not in deps:
+                    deps.append(full)
+            sub["depends_full"] = deps
+            graph_nodes.append(sub["full_id"])
+
+    # Validate the submodule graph is acyclic and compute submodule layers.
+    sub_indeg = {nid: 0 for nid in graph_nodes}
+    for it in ordered:
+        for sub in it["submodules"]:
+            for dep in sub["depends_full"]:
+                if dep not in sub_indeg:
+                    raise SystemExit("progress/interfaces.json: unknown submodule dependency %r" % dep)
+                sub_indeg[sub["full_id"]] += 1
+    queue = [nid for nid in graph_nodes if sub_indeg[nid] == 0]
+    visited = []
+    while queue:
+        nid = queue.pop(0)
+        visited.append(nid)
+        for other in graph_nodes:
+            if nid in all_subs[other]["depends_full"]:
+                sub_indeg[other] -= 1
+                if sub_indeg[other] == 0:
+                    queue.append(other)
+    if len(visited) != len(graph_nodes):
+        raise SystemExit("progress/interfaces.json: submodule dependency cycle detected")
+    sub_layers = {}
+    for it in ordered:
+        for sub in it["submodules"]:
+            deps = sub["depends_full"]
+            sub_layers[sub["full_id"]] = 0 if not deps else 1 + max(sub_layers[d] for d in deps)
+            sub["layer"] = sub_layers[sub["full_id"]]
+    for it in ordered:
+        it["submodule_count"] = len(it["submodules"])
+
     return ordered
 
 
@@ -134,56 +224,115 @@ def pick_loc(obj, code):
 # ---------------------------------------------------------------------------
 
 def build_progress_svg(items, tr, code, title):
+    """Render the dependency DAG at submodule granularity.
+
+    Each interface is a labelled container; every submodule is a small box
+    inside it, and arrows connect submodule boxes (never just interface
+    containers).  Interfaces still provide the vertical layering so the graph
+    stays readable top to bottom.
+    """
     txt = tr["progress"]
-    SVG_W = 960
-    NODE_W = 156
-    NODE_H = 28
-    ROW = 74
-    TOP = 16
-    BOTTOM = 14
+    CLUSTER_W = 174
+    HEADER_H = 22
+    PAD = 8
+    SUB_W = 74
+    SUB_H = 22
+    SUB_GAP_X = 10
+    SUB_GAP_Y = 5
+    COLS = 2
+    TOP = 18
+    LAYER_GAP = 52
+    MIN_W = 960
+
+    def cluster_height(it):
+        n = len(it["submodules"])
+        rows = (n + COLS - 1) // COLS
+        return HEADER_H + PAD + rows * SUB_H + (rows - 1) * SUB_GAP_Y + PAD
 
     max_layer = max(it["layer"] for it in items)
     by_layer = [[] for _ in range(max_layer + 1)]
     for it in items:
         by_layer[it["layer"]].append(it)
 
-    height = TOP + max_layer * ROW + NODE_H + BOTTOM
+    layer_heights = [max(cluster_height(it) for it in row) for row in by_layer]
+    layer_y = []
+    ycur = TOP
+    for h in layer_heights:
+        layer_y.append(ycur)
+        ycur += h + LAYER_GAP
+    height = ycur - LAYER_GAP + 14
 
-    def box_x(it):
+    max_row_w = max(len(row) * CLUSTER_W + (len(row) - 1) * 14 for row in by_layer)
+    svg_w = max(MIN_W, max_row_w + 28)
+
+    def cluster_x(it):
         row = by_layer[it["layer"]]
         n = len(row)
         if n == 1:
-            return (SVG_W - NODE_W) / 2.0
-        gap = (SVG_W - 24 - n * NODE_W) / float(n - 1)
-        gap = max(14.0, min(64.0, gap))
-        total = n * NODE_W + (n - 1) * gap
-        start = (SVG_W - total) / 2.0
-        return start + row.index(it) * (NODE_W + gap)
+            return (svg_w - CLUSTER_W) / 2.0
+        gap = (svg_w - 28 - n * CLUSTER_W) / float(n - 1)
+        gap = max(14.0, min(48.0, gap))
+        total = n * CLUSTER_W + (n - 1) * gap
+        start = (svg_w - total) / 2.0
+        return start + row.index(it) * (CLUSTER_W + gap)
 
-    def box_y(it):
-        return TOP + it["layer"] * ROW
+    cluster_pos = {it["id"]: (cluster_x(it), layer_y[it["layer"]]) for it in items}
 
-    pos = {it["id"]: (box_x(it), box_y(it)) for it in items}
+    def sub_rect(it, idx):
+        cx, cy = cluster_pos[it["id"]]
+        col = idx % COLS
+        row = idx // COLS
+        return (cx + PAD + col * (SUB_W + SUB_GAP_X),
+                cy + HEADER_H + PAD + row * (SUB_H + SUB_GAP_Y), SUB_W, SUB_H)
+
+    sub_rects = {}
+    for it in items:
+        for idx, sub in enumerate(it["submodules"]):
+            sub_rects[sub["full_id"]] = sub_rect(it, idx)
 
     out = []
     out.append('<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">'.format(
-        w=SVG_W, h=height, label=escape(title, quote=True)))
+        w=svg_w, h=height, label=escape(title, quote=True)))
     out.append('<title>%s</title>' % escape(title, quote=False))
     out.append('<defs><marker id="dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
                '<path d="M0,0 L8,4 L0,8 z" fill="#7a8a6a"/></marker></defs>')
 
-    # 连线先画，节点盖在上层
+    # Interface containers first (background layer).
     for it in items:
-        tx, ty = pos[it["id"]]
-        tx = tx + NODE_W / 2.0
-        for dep in it["depends"]:
-            sx, sy = pos[dep]
-            sx = sx + NODE_W / 2.0
-            y1 = sy + NODE_H
-            y2 = ty - 2
-            dy = max(18.0, (y2 - y1) * 0.5)
-            out.append('<path class="edge" d="M %.1f %.1f C %.1f %.1f, %.1f %.1f, %.1f %.1f" marker-end="url(#dag-arrow)"/>' % (
-                sx, y1, sx, y1 + dy, tx, y2 - dy, tx, y2))
+        cx, cy = cluster_pos[it["id"]]
+        h = cluster_height(it)
+        out.append('<g class="cluster cluster-%s">' % it["status"])
+        out.append('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>' % (
+            cx, cy, CLUSTER_W, h))
+        out.append('</g>')
+
+    # Submodule-to-submodule dependency arrows (behind the submodule boxes).
+    for it in items:
+        for sub in it["submodules"]:
+            sid = sub["full_id"]
+            sx, sy, sw, sh = sub_rects[sid]
+            s_parent = sub["parent"]
+            for dep in sub["depends_full"]:
+                dx, dy, dw, dh = sub_rects[dep]
+                d_parent = dep.split("/", 1)[0]
+                same_cluster = (s_parent == d_parent)
+                same_row = abs(sy - dy) < 0.5
+                if same_cluster and same_row:
+                    x1 = dx + dw
+                    y1 = dy + dh / 2.0
+                    x2 = sx - 2
+                    y2 = sy + sh / 2.0
+                    bx = max(8.0, (x2 - x1) * 0.5)
+                    out.append('<path class="edge" d="M %.1f %.1f C %.1f %.1f, %.1f %.1f, %.1f %.1f" marker-end="url(#dag-arrow)"/>' % (
+                        x1, y1, x1 + bx, y1, x2 - bx, y2, x2, y2))
+                else:
+                    x1 = dx + dw / 2.0
+                    y1 = dy + dh
+                    x2 = sx + sw / 2.0
+                    y2 = sy - 2
+                    cy_off = max(14.0, (y2 - y1) * 0.5)
+                    out.append('<path class="edge" d="M %.1f %.1f C %.1f %.1f, %.1f %.1f, %.1f %.1f" marker-end="url(#dag-arrow)"/>' % (
+                        x1, y1, x1, y1 + cy_off, x2, y2 - cy_off, x2, y2))
 
     status_fill = {
         "done": ("#3B5526", "#2c411d", "#ffffff"),
@@ -193,26 +342,33 @@ def build_progress_svg(items, tr, code, title):
     status_label = txt["status"]
 
     for it in items:
-        x, y = pos[it["id"]]
+        cx, cy = cluster_pos[it["id"]]
         fill, stroke, text_fill = status_fill[it["status"]]
-        label = pick_loc(it["name"], code)
-        tooltip = "%s — %s\n%s" % (it["id"], status_label[it["status"]], label)
-        out.append('<g class="node node-%s">' % it["status"])
-        out.append('<title>%s</title>' % escape(tooltip, quote=False))
-        out.append('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="3" ry="3" fill="%s" stroke="%s" stroke-width="1"/>' % (
-            x, y, NODE_W, NODE_H, fill, stroke))
-        out.append('<a href="#%s">' % it["anchor"])
-        out.append('<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s">%s</text>' % (
-            x + NODE_W / 2.0, y + 18.5, text_fill, escape(it["id"])))
-        out.append('</a>')
-        if it["status"] == "active":
-            out.append('<circle cx="%.1f" cy="%.1f" r="3.2" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>' % (
-                x + 9, y + NODE_H / 2.0))
+        out.append('<g class="cluster-head">')
+        out.append('<text x="%.1f" y="%.1f" fill="#2c411d" font-weight="bold">%s</text>' % (
+            cx + PAD, cy + 15.5, escape(it["id"])))
+        out.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="%s" stroke="#2c411d" stroke-width="0.8"/>' % (
+            cx + CLUSTER_W - 10, cy + 11.5, fill))
         out.append('</g>')
+        for idx, sub in enumerate(it["submodules"]):
+            x, y, w, h = sub_rects[sub["full_id"]]
+            label = pick_loc(sub["name"], code)
+            tooltip = "%s — %s\n%s" % (sub["full_id"], status_label[it["status"]], label)
+            out.append('<g class="node node-%s">' % it["status"])
+            out.append('<title>%s</title>' % escape(tooltip, quote=False))
+            out.append('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="3" ry="3" fill="%s" stroke="%s" stroke-width="1"/>' % (
+                x, y, w, h, fill, stroke))
+            out.append('<a href="#%s">' % it["anchor"])
+            out.append('<text x="%.1f" y="%.1f" text-anchor="middle" fill="%s">%s</text>' % (
+                x + w / 2.0, y + 15.0, text_fill, escape(sub["id"])))
+            out.append('</a>')
+            if it["status"] == "active" and idx == 0:
+                out.append('<circle cx="%.1f" cy="%.1f" r="2.8" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>' % (
+                    x + 7, y + h / 2.0))
+            out.append('</g>')
 
     out.append('</svg>')
     return "\n".join(out)
-
 
 def build_progress_body(items, tr, root, code):
     txt = tr["progress"]
@@ -220,9 +376,10 @@ def build_progress_body(items, tr, root, code):
     for it in items:
         counts[it["status"]] += 1
     total = len(items)
+    sub_total = sum(len(it["submodules"]) for it in items)
 
     parts = []
-    parts.append(txt["intro"].format(root=root, total=total))
+    parts.append(txt["intro"].format(root=root, total=total, sub_total=sub_total))
 
     # 维护约定（醒目提示）
     parts.append('<p class="rule">%s</p>' % txt["rule"])
@@ -236,7 +393,7 @@ def build_progress_body(items, tr, root, code):
     parts.append('<th>%s</th><td class="p-todo">%d</td>' % (escape(txt["status"]["todo"]), counts["todo"]))
     parts.append('<th>%s</th><td>%d</td>' % (escape(txt["col"]["total"]), total))
     parts.append('</tr></table>')
-    parts.append('<p class="progress-count">%s</p>' % txt["count"].format(total=total, done=counts["done"], active=counts["active"], todo=counts["todo"]))
+    parts.append('<p class="progress-count">%s</p>' % txt["count"].format(total=total, sub_total=sub_total, done=counts["done"], active=counts["active"], todo=counts["todo"]))
 
     # 依赖图（自上而下）
     parts.append("<h3>%s</h3>" % escape(txt["graph_h3"]))
@@ -292,6 +449,7 @@ def build_home_progress(items, tr, code):
     for it in items:
         counts[it["status"]] += 1
     total = len(items)
+    sub_total = sum(len(it["submodules"]) for it in items)
     done_ids = {it["id"] for it in items if it["status"] == "done"}
 
     active_items = [it for it in items if it["status"] == "active"]
@@ -343,12 +501,12 @@ def build_home_progress(items, tr, code):
 </section>""".format(
         title=escape(home["title"]),
         all_link=escape(home["all_link"]),
-        aria=escape(home["count"].format(total=total, **counts)),
+        aria=escape(home["count"].format(total=total, sub_total=sub_total, **counts)),
         done_pct=pct(counts["done"]),
         active_pct=pct(counts["active"]),
         todo_pct=pct(counts["todo"]),
         legend="".join(legend),
-        count=escape(home["count"].format(total=total, **counts)),
+        count=escape(home["count"].format(total=total, sub_total=sub_total, **counts)),
         next_title=escape(next_title),
         next_html=next_html)
 
@@ -516,6 +674,11 @@ def main():
                             if CJK_RE.search(val):
                                 untranslated += 1
                                 print("untranslated progress field:", it["id"], field, file=sys.stderr)
+                        for sub in it["submodules"]:
+                            val = pick_loc(sub["name"], code)
+                            if CJK_RE.search(val):
+                                untranslated += 1
+                                print("untranslated progress field:", sub["full_id"], "name", file=sys.stderr)
                 html = page_html(lang, tr, page, body, wide=True)
             else:
                 body = read_fragment(code, page)

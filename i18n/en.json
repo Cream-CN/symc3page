@@ -26,7 +26,7 @@
   "home": {
     "title": "Interface progress",
     "all_link": "Full DAG and interface list",
-    "count": "{total} interfaces in total: {done} done, {active} in progress, {todo} not started.",
+    "count": "{total} interfaces in total ({sub_total} submodules): {done} done, {active} in progress, {todo} not started.",
     "next_h3": "Ready for the next batch",
     "active_h3": "In progress",
     "none": "There are no interfaces left to start."
@@ -47,19 +47,19 @@
     "credit": "By Cream-CN. Thanks to all the SymPy developers for their contributions."
   },
   "progress": {
-    "intro": "<p>This page records the porting progress of every SymC++ interface. Interfaces are ordered top to bottom by the dependency DAG: roots with no dependencies come first, and an interface always comes after everything it depends on; ties keep the order in the data file. Each interface corresponds to one commit in the main repository; its status becomes done only after that commit and the comparison tests pass.</p><p>The comparison baseline is upstream SymPy frozen at commit <code>0e98924aa6e5</code>. The C++ implementation is C++14 only and may use Boost as a prerequisite; the same inputs must produce the same output on both sides.</p>",
-    "rule": "Maintenance rule: whenever the SymC++ code changes (starting or finishing an interface), update <code>status</code> (<code>todo</code> / <code>active</code> / <code>done</code>) in <code>progress/interfaces.json</code> and run <code>python3 tools/build.py</code>. Do not edit the generated HTML or reorder the list by hand: the order is a topological sort of the dependencies.",
+    "intro": "<p>This page records the porting progress of every SymC++ interface. Interfaces are ordered top to bottom by the dependency DAG: roots with no dependencies come first, and an interface always comes after everything it depends on; ties keep the order in the data file. Each interface corresponds to one commit in the main repository; its status becomes done only after that commit and the comparison tests pass.</p><p>The dependency graph is shown at submodule granularity: an outer box is an interface, the small boxes inside it are that interface's submodules and the arrows connect submodules. Submodule status is inherited from its interface and is not maintained separately in the progress data.</p><p>The comparison baseline is upstream SymPy frozen at commit <code>0e98924aa6e5</code>. The C++ implementation is C++14 only and may use Boost as a prerequisite; the same inputs must produce the same output on both sides.</p>",
+    "rule": "Maintenance rule: whenever the SymC++ code changes (starting or finishing an interface), update <code>status</code> (<code>todo</code> / <code>active</code> / <code>done</code>) in <code>progress/interfaces.json</code> and run <code>python3 tools/build.py</code>. Do not edit the generated HTML or reorder the list by hand: the interface order is a topological sort of the dependencies. Submodules live in each interface's <code>submodules</code> field; inside an interface they chain by default, and the first submodule connects to the exit submodule of every interface dependency; an explicit <code>depends</code> list may name submodules directly.",
     "summary_h2": "Progress summary",
-    "summary_note": "Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only.",
-    "count": "{total} interfaces in total: {done} done, {active} in progress, {todo} not started.",
+    "summary_note": "Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only, and submodule nodes inherit their interface status.",
+    "count": "{total} interfaces in total ({sub_total} submodules): {done} done, {active} in progress, {todo} not started.",
     "status": {
       "done": "Done",
       "active": "In progress",
       "todo": "Not started"
     },
-    "graph_h3": "Dependency graph (top to bottom)",
-    "graph_note": "Each box is one interface and each arrow points from a dependency to the interface that depends on it. Box colour shows status (dark green done, light green in progress, pale not started). Click a box to jump to its row below. On narrow phone screens, swipe horizontally to see the full graph and table.",
-    "graph_title": "SymC++ interface dependency graph",
+    "graph_h3": "Submodule-level dependency graph (top to bottom)",
+    "graph_note": "An outer box is one interface and the small boxes inside it are its submodules; each arrow points from a dependency submodule to the submodule that depends on it. Box colour shows status (dark green done, light green in progress, pale not started), inherited by submodules from their interface. Click any box to jump to its interface row below. On narrow phone screens, swipe horizontally to see the full graph and table.",
+    "graph_title": "SymC++ interface and submodule dependency graph",
     "list_h3": "Interface list",
     "list_note": "The list is ordered top to bottom by a topological sort of the dependency DAG: every interface comes after all of its dependencies. This is also the commit order: one interface, one commit.",
     "col": {
