@@ -271,7 +271,7 @@
       "id": "expand",
       "source": "sympy/core/expr.py",
       "target": "include/symcpp/core/expand.hpp",
-      "status": "todo",
+      "status": "active",
       "depends": ["core.add", "core.mul", "core.power"],
       "name": {"zh-CN": "展开", "en": "Expansion"},
       "summary": {
