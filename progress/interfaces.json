@@ -972,8 +972,8 @@
         "en": "Utilities"
       },
       "summary": {
-        "zh-CN": "utilities 边界补齐：iterables 序列/图/整数分区与多重集组合、reshape、capture、numbered_symbols、timethis 已完成；递归缓存与 timed/时间标度保持等价。",
-        "en": "Utilities boundaries completed: iterables sequence/graph/integer-partition and multiset helpers, reshape, capture, numbered_symbols and timethis are done; recurrence memoization and timed/time scaling remain equivalent."
+        "zh-CN": "utilities 边界补齐：自研 PyValue 异构嵌套容器（list/tuple/set 与标量、写时复制、Python 风格 repr）已接入 flatten/unflatten/reshape/is_palindromic，iterables 序列/图/整数分区与多重集组合、reshape、capture、numbered_symbols、timethis 已完成；递归缓存与 timed/时间标度保持等价。",
+        "en": "Utilities boundaries completed: a custom PyValue heterogeneous nested container (list/tuple/set and scalars, copy-on-write, Python-style repr) is wired into flatten/unflatten/reshape/is_palindromic, alongside iterables sequence/graph/integer-partition and multiset helpers, reshape, capture, numbered_symbols and timethis; recurrence memoization and timed/time scaling remain equivalent."
       },
       "submodules": [
         {
