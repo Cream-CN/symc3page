@@ -33,12 +33,12 @@
 <h2>Progress summary</h2>
 <p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only, and submodule nodes inherit their interface status.</p>
 <table class="progress-stats"><tr>
-<th>Done</th><td class="p-done">24</td>
+<th>Done</th><td class="p-done">25</td>
 <th>In progress</th><td class="p-active">0</td>
-<th>Not started</th><td class="p-todo">8</td>
+<th>Not started</th><td class="p-todo">7</td>
 <th>Total</th><td>32</td>
 </tr></table>
-<p class="progress-count">32 interfaces in total (96 submodules): 24 done, 0 in progress, 8 not started.</p>
+<p class="progress-count">32 interfaces in total (96 submodules): 25 done, 0 in progress, 7 not started.</p>
 <h3>Submodule-level dependency graph (top to bottom)</h3>
 <p class="note">An outer box is one interface and the small boxes inside it are its submodules; each arrow points from a dependency submodule to the submodule that depends on it. Box colour shows status (dark green done, light green in progress, pale not started), inherited by submodules from their interface. Click any box to jump to its interface row below. On narrow phone screens, swipe horizontally to see the full graph and table.</p>
 <div class="dag">
@@ -117,7 +117,7 @@
 <g class="cluster cluster-done">
 <rect x="504.0" y="242.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
-<g class="cluster cluster-todo">
+<g class="cluster cluster-done">
 <rect x="615.0" y="825.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
 <g class="cluster cluster-todo">
@@ -956,30 +956,30 @@ Timing</title>
 </g>
 <g class="cluster-head">
 <text x="623.0" y="840.5" fill="#2c411d" font-weight="bold">sets</text>
-<circle cx="779.0" cy="836.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+<circle cx="779.0" cy="836.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
 </g>
-<g class="node node-todo">
-<title>sets/finite — Not started
+<g class="node node-done">
+<title>sets/finite — Done
 Finite sets</title>
-<rect x="623.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="623.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-sets">
-<text x="660.0" y="870.0" text-anchor="middle" fill="#444444">finite</text>
+<text x="660.0" y="870.0" text-anchor="middle" fill="#ffffff">finite</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>sets/interval — Not started
+<g class="node node-done">
+<title>sets/interval — Done
 Intervals</title>
-<rect x="707.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="707.0" y="855.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-sets">
-<text x="744.0" y="870.0" text-anchor="middle" fill="#444444">interval</text>
+<text x="744.0" y="870.0" text-anchor="middle" fill="#ffffff">interval</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>sets/ops — Not started
+<g class="node node-done">
+<title>sets/ops — Done
 Union/intersection/difference</title>
-<rect x="623.0" y="882.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="623.0" y="882.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-sets">
-<text x="660.0" y="897.0" text-anchor="middle" fill="#444444">ops</text>
+<text x="660.0" y="897.0" text-anchor="middle" fill="#ffffff">ops</text>
 </a>
 </g>
 <g class="cluster-head">
@@ -1202,7 +1202,7 @@ Python printer</title>
 <tr id="if-polys-polytools" class="prow-done"><td class="seq" data-label="No.">22</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>polys.polytools</code><br><span class="iname">Polynomial tools</span></td><td class="path" data-label="Upstream"><code>sympy/polys/polytools.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/polys/polytools.hpp</code></td><td class="deps" data-label="Depends on">polys.domains<br>core.expr</td><td class="summary" data-label="Summary">Polynomial rings, GCD, factorisation, resultants, Gröbner bases and root finding.</td></tr>
 <tr id="if-expand" class="prow-done"><td class="seq" data-label="No.">23</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>expand</code><br><span class="iname">Expansion</span></td><td class="path" data-label="Upstream"><code>sympy/core/expr.py</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/core/expand.hpp</code></td><td class="deps" data-label="Depends on">core.add<br>core.mul<br>core.power<br>ntheory<br>functions.elementary<br>functions.combinatorial</td><td class="summary" data-label="Summary">The expand-family slice: distributive, power, log and combinatorial expansion with modulus and frac/numer/denom options (trigonometric and complex expansion remain for later slices).</td></tr>
 <tr id="if-utilities" class="prow-done"><td class="seq" data-label="No.">24</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>utilities</code><br><span class="iname">Utilities</span></td><td class="path" data-label="Upstream"><code>sympy/utilities/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/utilities/</code></td><td class="deps" data-label="Depends on">core.basic</td><td class="summary" data-label="Summary">Utilities boundaries completed: a custom PyValue heterogeneous nested container (list/tuple/set and scalars, copy-on-write, Python-style repr) is wired into flatten/unflatten/reshape/is_palindromic, alongside iterables sequence/graph/integer-partition and multiset helpers, reshape, capture, numbered_symbols and timethis; recurrence memoization and timed/time scaling remain equivalent.</td></tr>
-<tr id="if-sets" class="prow-todo"><td class="seq" data-label="No.">25</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>sets</code><br><span class="iname">Sets and intervals</span></td><td class="path" data-label="Upstream"><code>sympy/sets/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/sets/</code></td><td class="deps" data-label="Depends on">core.basic<br>logic.boolalg</td><td class="summary" data-label="Summary">Finite sets, intervals, union/intersection/difference and set relations.</td></tr>
+<tr id="if-sets" class="prow-done"><td class="seq" data-label="No.">25</td><td data-label="Status"><span class="badge badge-done">Done</span></td><td class="ident" data-label="Interface"><code>sets</code><br><span class="iname">Sets and intervals</span></td><td class="path" data-label="Upstream"><code>sympy/sets/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/sets/</code></td><td class="deps" data-label="Depends on">core.basic<br>logic.boolalg</td><td class="summary" data-label="Summary">First slice complete: FiniteSet, finite-real-endpoint Interval, Union/Intersection/Complement, SymmetricDifference, and EmptySet/UniversalSet singletons, with three-valued membership/subset/disjoint/empty/finite queries, str/srepr/latex printing, and parser constructors; 116 golden, 88 relation, 110 API checks and 230+193 random differential cases pass. No Infinity/Reals/Range/ImageSet/ProductSet/Relational; symbolic membership returns tri-state unknown.</td></tr>
 <tr id="if-simplify" class="prow-todo"><td class="seq" data-label="No.">26</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>simplify</code><br><span class="iname">Simplification</span></td><td class="path" data-label="Upstream"><code>sympy/simplify/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/simplify/</code></td><td class="deps" data-label="Depends on">expand<br>functions.elementary<br>core.assumptions</td><td class="summary" data-label="Summary">The simplify main loop plus trigsimp, powsimp, radsimp and related routines.</td></tr>
 <tr id="if-matrices" class="prow-todo"><td class="seq" data-label="No.">27</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>matrices</code><br><span class="iname">Matrices</span></td><td class="path" data-label="Upstream"><code>sympy/matrices/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/matrices/</code></td><td class="deps" data-label="Depends on">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="Summary">Basic matrix algebra, determinants, inverses and eigenvalues.</td></tr>
 <tr id="if-solvers" class="prow-todo"><td class="seq" data-label="No.">28</td><td data-label="Status"><span class="badge badge-todo">Not started</span></td><td class="ident" data-label="Interface"><code>solvers</code><br><span class="iname">Solvers</span></td><td class="path" data-label="Upstream"><code>sympy/solvers/</code></td><td class="path" data-label="C++ implementation"><code>include/symcpp/solvers/</code></td><td class="deps" data-label="Depends on">polys.polytools<br>sets<br>simplify</td><td class="summary" data-label="Summary">Equation, inequality and basic ODE solving.</td></tr>

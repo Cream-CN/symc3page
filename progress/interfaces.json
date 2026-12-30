@@ -1003,7 +1003,7 @@
       "id": "sets",
       "source": "sympy/sets/",
       "target": "include/symcpp/sets/",
-      "status": "todo",
+      "status": "done",
       "depends": [
         "core.basic",
         "logic.boolalg"
@@ -1013,8 +1013,8 @@
         "en": "Sets and intervals"
       },
       "summary": {
-        "zh-CN": "有限集、区间、并交差及集合关系。",
-        "en": "Finite sets, intervals, union/intersection/difference and set relations."
+        "zh-CN": "首切片完成：FiniteSet、有限实数端点 Interval、Union/Intersection/Complement、SymmetricDifference 与 EmptySet/UniversalSet 单例，含三值成员/子集/互斥/为空/有限集查询、str/srepr/latex 打印与解析器构造；116 条 golden、88 条关系、110 条 API 及 230+193 随机差分通过。无 Infinity/Reals/Range/ImageSet/ProductSet/Relational，符号判定返回三值未知。",
+        "en": "First slice complete: FiniteSet, finite-real-endpoint Interval, Union/Intersection/Complement, SymmetricDifference, and EmptySet/UniversalSet singletons, with three-valued membership/subset/disjoint/empty/finite queries, str/srepr/latex printing, and parser constructors; 116 golden, 88 relation, 110 API checks and 230+193 random differential cases pass. No Infinity/Reals/Range/ImageSet/ProductSet/Relational; symbolic membership returns tri-state unknown."
       },
       "submodules": [
         {
