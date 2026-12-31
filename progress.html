@@ -34,11 +34,11 @@
 <p class="note">状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态；子模块节点继承所属接口的状态。</p>
 <table class="progress-stats"><tr>
 <th>已完成</th><td class="p-done">25</td>
-<th>进行中</th><td class="p-active">0</td>
-<th>待开始</th><td class="p-todo">7</td>
+<th>进行中</th><td class="p-active">1</td>
+<th>待开始</th><td class="p-todo">6</td>
 <th>接口总数</th><td>32</td>
 </tr></table>
-<p class="progress-count">共 32 个接口（96 个子模块）：已完成 25 个，进行中 0 个，待开始 7 个。</p>
+<p class="progress-count">共 32 个接口（96 个子模块）：已完成 25 个，进行中 1 个，待开始 6 个。</p>
 <h3>子模块级依赖图（自上而下）</h3>
 <p class="note">外层方框是接口，里面的小方框是接口下的子模块；箭头从被依赖的子模块指向依赖它的子模块。方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始），子模块继承所属接口的状态。点击任一方框可跳到下面的接口行。手机窄屏下，依赖图和接口表可以左右滑动查看。</p>
 <div class="dag">
@@ -120,7 +120,7 @@
 <g class="cluster cluster-done">
 <rect x="615.0" y="825.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
-<g class="cluster cluster-todo">
+<g class="cluster cluster-active">
 <rect x="282.0" y="1435.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
 <g class="cluster cluster-todo">
@@ -984,38 +984,39 @@ GCD/LCM</title>
 </g>
 <g class="cluster-head">
 <text x="290.0" y="1450.5" fill="#2c411d" font-weight="bold">simplify</text>
-<circle cx="446.0" cy="1446.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+<circle cx="446.0" cy="1446.5" r="3.4" fill="#81B953" stroke="#2c411d" stroke-width="0.8"/>
 </g>
-<g class="node node-todo">
-<title>simplify/main — 待开始
+<g class="node node-active">
+<title>simplify/main — 进行中
 化简主流程</title>
-<rect x="290.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="290.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
 <a href="#if-simplify">
-<text x="327.0" y="1480.0" text-anchor="middle" fill="#444444">main</text>
+<text x="327.0" y="1480.0" text-anchor="middle" fill="#ffffff">main</text>
 </a>
+<circle cx="297.0" cy="1476.0" r="2.8" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
 </g>
-<g class="node node-todo">
-<title>simplify/trig — 待开始
+<g class="node node-active">
+<title>simplify/trig — 进行中
 三角化简</title>
-<rect x="374.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="374.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
 <a href="#if-simplify">
-<text x="411.0" y="1480.0" text-anchor="middle" fill="#444444">trig</text>
+<text x="411.0" y="1480.0" text-anchor="middle" fill="#ffffff">trig</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>simplify/power — 待开始
+<g class="node node-active">
+<title>simplify/power — 进行中
 幂化简</title>
-<rect x="290.0" y="1492.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="290.0" y="1492.0" width="74" height="22" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
 <a href="#if-simplify">
-<text x="327.0" y="1507.0" text-anchor="middle" fill="#444444">power</text>
+<text x="327.0" y="1507.0" text-anchor="middle" fill="#ffffff">power</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>simplify/radical — 待开始
+<g class="node node-active">
+<title>simplify/radical — 进行中
 根式化简</title>
-<rect x="374.0" y="1492.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="374.0" y="1492.0" width="74" height="22" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
 <a href="#if-simplify">
-<text x="411.0" y="1507.0" text-anchor="middle" fill="#444444">radical</text>
+<text x="411.0" y="1507.0" text-anchor="middle" fill="#ffffff">radical</text>
 </a>
 </g>
 <g class="cluster-head">
@@ -1203,7 +1204,7 @@ Python 代码打印</title>
 <tr id="if-expand" class="prow-done"><td class="seq" data-label="序号">23</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>expand</code><br><span class="iname">展开</span></td><td class="path" data-label="上游对照"><code>sympy/core/expr.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/core/expand.hpp</code></td><td class="deps" data-label="依赖">core.add<br>core.mul<br>core.power<br>ntheory<br>functions.elementary<br>functions.combinatorial</td><td class="summary" data-label="说明">expand 系列切片：分配律/幂/对数/组合函数展开与 modulus、frac/numer/denom 选项（三角与复数功能展开待后续切片）。</td></tr>
 <tr id="if-utilities" class="prow-done"><td class="seq" data-label="序号">24</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>utilities</code><br><span class="iname">辅助工具</span></td><td class="path" data-label="上游对照"><code>sympy/utilities/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/utilities/</code></td><td class="deps" data-label="依赖">core.basic</td><td class="summary" data-label="说明">utilities 边界补齐：自研 PyValue 异构嵌套容器（list/tuple/set 与标量、写时复制、Python 风格 repr）已接入 flatten/unflatten/reshape/is_palindromic，iterables 序列/图/整数分区与多重集组合、reshape、capture、numbered_symbols、timethis 已完成；递归缓存与 timed/时间标度保持等价。</td></tr>
 <tr id="if-sets" class="prow-done"><td class="seq" data-label="序号">25</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>sets</code><br><span class="iname">集合与区间</span></td><td class="path" data-label="上游对照"><code>sympy/sets/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/sets/</code></td><td class="deps" data-label="依赖">core.basic<br>logic.boolalg</td><td class="summary" data-label="说明">首切片完成：FiniteSet、有限实数端点 Interval、Union/Intersection/Complement、SymmetricDifference 与 EmptySet/UniversalSet 单例，含三值成员/子集/互斥/为空/有限集查询、str/srepr/latex 打印与解析器构造；116 条 golden、88 条关系、110 条 API 及 230+193 随机差分通过。无 Infinity/Reals/Range/ImageSet/ProductSet/Relational，符号判定返回三值未知。</td></tr>
-<tr id="if-simplify" class="prow-todo"><td class="seq" data-label="序号">26</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>simplify</code><br><span class="iname">化简</span></td><td class="path" data-label="上游对照"><code>sympy/simplify/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/simplify/</code></td><td class="deps" data-label="依赖">expand<br>functions.elementary<br>core.assumptions</td><td class="summary" data-label="说明">simplify 主流程以及 trigsimp / powsimp / radsimp 等。</td></tr>
+<tr id="if-simplify" class="prow-active"><td class="seq" data-label="序号">26</td><td data-label="状态"><span class="badge badge-active">进行中</span></td><td class="ident" data-label="接口"><code>simplify</code><br><span class="iname">化简</span></td><td class="path" data-label="上游对照"><code>sympy/simplify/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/simplify/</code></td><td class="deps" data-label="依赖">expand<br>functions.elementary<br>core.assumptions</td><td class="summary" data-label="说明">进行中：幂化简首切片 powsimp / powdenest 已完成（combine=all/exp/base、deep、force、有理幂 Mul 底数重组、exp-log 与嵌套幂去嵌套、整数完美幂分解），分式 fraction / numer / denom（含 exact）已完成，1470 + 196 条黄金对照与 42 条 API 断言通过；simplify 主流程、trigsimp、radsimp 与其余化简器仍待后续切片（当前核心无带假设 Symbol、无 polar 节点）。</td></tr>
 <tr id="if-matrices" class="prow-todo"><td class="seq" data-label="序号">27</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>matrices</code><br><span class="iname">矩阵</span></td><td class="path" data-label="上游对照"><code>sympy/matrices/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/matrices/</code></td><td class="deps" data-label="依赖">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">矩阵基础运算、行列式、逆与特征值。</td></tr>
 <tr id="if-solvers" class="prow-todo"><td class="seq" data-label="序号">28</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>solvers</code><br><span class="iname">求解器</span></td><td class="path" data-label="上游对照"><code>sympy/solvers/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/solvers/</code></td><td class="deps" data-label="依赖">polys.polytools<br>sets<br>simplify</td><td class="summary" data-label="说明">方程、不等式与基础 ODE 求解。</td></tr>
 <tr id="if-series" class="prow-todo"><td class="seq" data-label="序号">29</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>series</code><br><span class="iname">级数</span></td><td class="path" data-label="上游对照"><code>sympy/series/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/series/</code></td><td class="deps" data-label="依赖">functions.elementary<br>core.evalf</td><td class="summary" data-label="说明">series、Order 项与级数运算。</td></tr>
