@@ -28,8 +28,8 @@
   </div>
   <div id="main">
   <div id="content" class="wide">
-<p>This page records the porting progress of every SymC++ interface. Interfaces are ordered top to bottom by the dependency DAG: roots with no dependencies come first, and an interface always comes after everything it depends on; ties keep the order in the data file. Each interface corresponds to one commit in the main repository; its status becomes done only after that commit and the comparison tests pass.</p><p>The dependency graph is shown at submodule granularity: an outer box is an interface, the small boxes inside it are that interface's submodules and the arrows connect submodules. Submodule status is inherited from its interface and is not maintained separately in the progress data.</p><p>The comparison baseline is upstream SymPy frozen at commit <code>0e98924aa6e5</code>. The C++ implementation is C++14 only and may use Boost as a prerequisite; the same inputs must produce the same output on both sides.</p>
-<p class="rule">Maintenance rule: whenever the SymC++ code changes (starting or finishing an interface), update <code>status</code> (<code>todo</code> / <code>active</code> / <code>done</code>) in <code>progress/interfaces.json</code> and run <code>python3 tools/build.py</code>. Do not edit the generated HTML or reorder the list by hand: the interface order is a topological sort of the dependencies. Submodules live in each interface's <code>submodules</code> field; inside an interface they chain by default, and the first submodule connects to the exit submodule of every interface dependency; an explicit <code>depends</code> list may name submodules directly.</p>
+<p>This page records the porting progress of every SymC++ interface. Interfaces are ordered top to bottom by the dependency DAG: roots with no dependencies come first, and an interface always comes after everything it depends on; ties keep the order in the data file. Each interface corresponds to one commit in the main repository; its status becomes done only after that commit and the comparison tests pass.</p><p>The dependency graph is shown at submodule granularity: an outer box is an interface, the small boxes inside it are that interface's submodules and the arrows connect submodules. Submodule status is inherited from its interface and is not maintained separately in the progress data. The button below the original DAG loads a function/method-level DAG on demand.</p><p>The comparison baseline is upstream SymPy frozen at commit <code>0e98924aa6e5</code>. The C++ implementation is C++14 only and may use Boost as a prerequisite; the same inputs must produce the same output on both sides.</p>
+<p class="rule">Maintenance rule: whenever the SymC++ code changes (starting or finishing an interface), update <code>status</code> (<code>todo</code> / <code>active</code> / <code>done</code>) in <code>progress/interfaces.json</code> and run <code>python3 tools/build.py</code>. Do not edit the generated HTML or reorder the list by hand: the interface order is a topological sort of the dependencies. Submodules live in each interface's <code>submodules</code> field; inside an interface they chain by default, and the first submodule connects to the exit submodule of every interface dependency; an explicit <code>depends</code> list may name submodules directly. The function-level DAG data is regenerated with <code>python3 tools/gen_function_dag.py</code>, then run <code>python3 tools/build.py</code> again.</p>
 <h2>Progress summary</h2>
 <p class="note">Three states: done = committed with comparison tests passing; active = being implemented or compared; todo = not started. No dates are shown on this page; progress is tracked by interface status only, and submodule nodes inherit their interface status.</p>
 <table class="progress-stats"><tr>
@@ -1173,6 +1173,72 @@ Python printer</title>
 </g>
 </svg>
 </div>
+<div class="dag-fn-load">
+<button type="button" id="load-function-dag" class="dag-button" data-root="../" data-loading="Loading function-level DAG…" data-loaded="Function-level DAG loaded" data-error="Failed to load the function-level DAG; refresh the page and try again.">Load function-level DAG</button>
+</div>
+<section id="function-dag-section" class="fn-dag-section" hidden>
+<h3>Function-level dependency DAG (top to bottom)</h3>
+<p class="note">Loaded on demand from the button above. Nodes are the function and method definitions actually present in <code>include/</code> and <code>src/</code> (2206 functions from 109 source files) with 6863 dependency edges; each arrow points from a called function to its caller, matching the top-to-bottom dependency direction of the graph above. To keep the graph an acyclic DAG, call edges inside mutually recursive function groups (21 groups) are omitted (327 edges); every function still remains its own node. The data is produced by <code>tools/gen_function_dag.py</code> scanning the C++ sources; overloaded and repeated names are resolved by class, file and module, and calls that cannot be resolved are skipped. The graph is shown in a bordered scroll area below; hover for the full name, signature and location, and click a node with an owning interface to jump to its row.</p>
+<p class="fn-dag-legend">Box colours follow the owning interface status: <span class="hp-legend-item"><i class="hp-dot hp-done"></i>Done</span> <span class="hp-legend-item"><i class="hp-dot hp-active"></i>In progress</span> <span class="hp-legend-item"><i class="hp-dot hp-todo"></i>Not started</span></p>
+<div class="dag dag-fn" id="function-dag" role="region" aria-label="SymC++ function-level dependency graph" data-title="SymC++ function-level dependency graph" data-status-done="Done" data-status-active="In progress" data-status-todo="Not started"></div>
+</section>
+<script>
+(function () {
+  var btn = document.getElementById("load-function-dag");
+  if (!btn || !document.createElement) return;
+  var root = btn.getAttribute("data-root") || "";
+  var busy = false;
+  function loadScript(src, ok, fail) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = ok;
+    script.onerror = fail;
+    document.head.appendChild(script);
+  }
+  function showError() {
+    var box = document.getElementById("function-dag");
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = btn.getAttribute("data-label") || btn.textContent;
+    if (box) box.textContent = btn.getAttribute("data-error") || "Error";
+  }
+  btn.setAttribute("data-label", btn.textContent);
+  btn.addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = btn.getAttribute("data-loading") || btn.textContent;
+    var section = document.getElementById("function-dag-section");
+    var box = document.getElementById("function-dag");
+    if (section) section.hidden = false;
+    if (box) box.textContent = btn.getAttribute("data-loading") || "";
+    function render() {
+      window.setTimeout(function () {
+        try {
+          if (!window.symcppRenderFunctionDag) throw new Error("renderer missing");
+          window.symcppRenderFunctionDag(box);
+          btn.textContent = btn.getAttribute("data-loaded") || btn.textContent;
+          busy = false;
+        } catch (err) {
+          showError();
+        }
+      }, 0);
+    }
+    if (window.symcppRenderFunctionDag && window.SYMCPP_FUNCTION_DAG) {
+      render();
+      return;
+    }
+    if (window.symcppRenderFunctionDag) {
+      loadScript(root + "function-dag-data.js", render, showError);
+      return;
+    }
+    loadScript(root + "function-dag.js", function () {
+      if (window.SYMCPP_FUNCTION_DAG) render();
+      else loadScript(root + "function-dag-data.js", render, showError);
+    }, showError);
+  });
+})();
+</script>
 <h3>Interface list</h3>
 <p class="note">The list is ordered top to bottom by a topological sort of the dependency DAG: every interface comes after all of its dependencies. This is also the commit order: one interface, one commit.</p>
 <div class="scroll"><table class="progress-table">

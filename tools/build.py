@@ -17,6 +17,7 @@ from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROGRESS_JSON = os.path.join(ROOT, "progress", "interfaces.json")
+FUNCTION_DAG_JSON = os.path.join(ROOT, "progress", "function_dag.json")
 REPO_URL = "https://github.com/Cream-CN/symcpp"
 
 # 语言表：第一项是默认语言（写在仓库根目录），其余写在 <out>/ 子目录。
@@ -211,6 +212,48 @@ def load_interfaces():
     return ordered
 
 
+def load_function_dag():
+    """Load and validate progress/function_dag.json (generated separately)."""
+    if not os.path.isfile(FUNCTION_DAG_JSON):
+        raise SystemExit(
+            "progress/function_dag.json is missing; run python3 tools/gen_function_dag.py")
+    with open(FUNCTION_DAG_JSON, "r", encoding="utf-8") as fh:
+        data = json.load(fh)
+    if data.get("schema") != 1:
+        raise SystemExit("progress/function_dag.json: unsupported schema")
+    nodes = data.get("nodes")
+    edges = data.get("edges")
+    stats = data.get("stats")
+    if not isinstance(nodes, list) or not nodes:
+        raise SystemExit("progress/function_dag.json: nodes must be a non-empty list")
+    if not isinstance(edges, list):
+        raise SystemExit("progress/function_dag.json: edges must be a list")
+    if not isinstance(stats, dict):
+        raise SystemExit("progress/function_dag.json: stats must be an object")
+    for idx, node in enumerate(nodes):
+        if not isinstance(node, dict):
+            raise SystemExit("progress/function_dag.json: node %d is not an object" % idx)
+        for field in ("name", "file", "line", "sig", "iface", "module", "status", "layer"):
+            if field not in node:
+                raise SystemExit("progress/function_dag.json: node %d missing %s" % (idx, field))
+        if node["status"] not in STATUS_ORDER:
+            raise SystemExit("progress/function_dag.json: node %d has invalid status %r" % (idx, node["status"]))
+        if not isinstance(node["layer"], int) or node["layer"] < 0:
+            raise SystemExit("progress/function_dag.json: node %d has invalid layer" % idx)
+    for idx, edge in enumerate(edges):
+        if (not isinstance(edge, list) or len(edge) != 2 or
+                not isinstance(edge[0], int) or not isinstance(edge[1], int)):
+            raise SystemExit("progress/function_dag.json: edge %d is not a pair of indices" % idx)
+        a, b = edge
+        if a < 0 or b < 0 or a >= len(nodes) or b >= len(nodes):
+            raise SystemExit("progress/function_dag.json: edge %d out of range" % idx)
+        if a == b:
+            raise SystemExit("progress/function_dag.json: edge %d is a self-loop" % idx)
+        if nodes[a]["layer"] >= nodes[b]["layer"]:
+            raise SystemExit("progress/function_dag.json: edge %d is not acyclic by layer" % idx)
+    return data
+
+
 def pick_loc(obj, code):
     if not isinstance(obj, dict):
         return str(obj)
@@ -370,7 +413,7 @@ def build_progress_svg(items, tr, code, title):
     out.append('</svg>')
     return "\n".join(out)
 
-def build_progress_body(items, tr, root, code):
+def build_progress_body(items, tr, root, code, fn_dag):
     txt = tr["progress"]
     counts = {s: 0 for s in STATUS_ORDER}
     for it in items:
@@ -401,6 +444,95 @@ def build_progress_body(items, tr, root, code):
     parts.append('<div class="dag">')
     parts.append(build_progress_svg(items, tr, code, txt["graph_title"]))
     parts.append("</div>")
+
+    # 函数粒度 DAG：按钮按需加载 progress/function_dag.json 生成的 JS 数据。
+    fn_stats = fn_dag.get("stats", {})
+    fn_total = len(fn_dag.get("nodes", []))
+    fn_edges = len(fn_dag.get("edges", []))
+    parts.append('<div class="dag-fn-load">')
+    parts.append(
+        '<button type="button" id="load-function-dag" class="dag-button" '
+        'data-root="%s" data-loading="%s" data-loaded="%s" data-error="%s">%s</button>' % (
+            escape(root, quote=True),
+            escape(txt["fn_graph_loading"], quote=True),
+            escape(txt["fn_graph_loaded"], quote=True),
+            escape(txt["fn_graph_error"], quote=True),
+            escape(txt["fn_graph_button"])))
+    parts.append('</div>')
+    parts.append('<section id="function-dag-section" class="fn-dag-section" hidden>')
+    parts.append('<h3>%s</h3>' % escape(txt["fn_graph_h3"]))
+    parts.append('<p class="note">%s</p>' % txt["fn_graph_note"].format(
+        total=fn_total, edges=fn_edges, files=fn_stats.get("files", 0),
+        groups=fn_stats.get("nontrivial_sccs", 0),
+        omitted=fn_stats.get("omitted_cycle_edges", 0)))
+    parts.append('<p class="fn-dag-legend">%s</p>' % txt["fn_graph_legend"])
+    parts.append(
+        '<div class="dag dag-fn" id="function-dag" role="region" aria-label="%s" '
+        'data-title="%s" data-status-done="%s" data-status-active="%s" '
+        'data-status-todo="%s"></div>' % (
+            escape(txt["fn_graph_title"], quote=True),
+            escape(txt["fn_graph_title"], quote=True),
+            escape(txt["status"]["done"], quote=True),
+            escape(txt["status"]["active"], quote=True),
+            escape(txt["status"]["todo"], quote=True)))
+    parts.append('</section>')
+    parts.append("""<script>
+(function () {
+  var btn = document.getElementById("load-function-dag");
+  if (!btn || !document.createElement) return;
+  var root = btn.getAttribute("data-root") || "";
+  var busy = false;
+  function loadScript(src, ok, fail) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = ok;
+    script.onerror = fail;
+    document.head.appendChild(script);
+  }
+  function showError() {
+    var box = document.getElementById("function-dag");
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = btn.getAttribute("data-label") || btn.textContent;
+    if (box) box.textContent = btn.getAttribute("data-error") || "Error";
+  }
+  btn.setAttribute("data-label", btn.textContent);
+  btn.addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = btn.getAttribute("data-loading") || btn.textContent;
+    var section = document.getElementById("function-dag-section");
+    var box = document.getElementById("function-dag");
+    if (section) section.hidden = false;
+    if (box) box.textContent = btn.getAttribute("data-loading") || "";
+    function render() {
+      window.setTimeout(function () {
+        try {
+          if (!window.symcppRenderFunctionDag) throw new Error("renderer missing");
+          window.symcppRenderFunctionDag(box);
+          btn.textContent = btn.getAttribute("data-loaded") || btn.textContent;
+          busy = false;
+        } catch (err) {
+          showError();
+        }
+      }, 0);
+    }
+    if (window.symcppRenderFunctionDag && window.SYMCPP_FUNCTION_DAG) {
+      render();
+      return;
+    }
+    if (window.symcppRenderFunctionDag) {
+      loadScript(root + "function-dag-data.js", render, showError);
+      return;
+    }
+    loadScript(root + "function-dag.js", function () {
+      if (window.SYMCPP_FUNCTION_DAG) render();
+      else loadScript(root + "function-dag-data.js", render, showError);
+    }, showError);
+  });
+})();
+</script>""")
 
     # 接口列表
     parts.append("<h3>%s</h3>" % escape(txt["list_h3"]))
@@ -648,6 +780,11 @@ def write_file(path, text):
 
 def main():
     interfaces = load_interfaces()
+    fn_dag = load_function_dag()
+    write_file(os.path.join(ROOT, "function-dag-data.js"),
+               "window.SYMCPP_FUNCTION_DAG = " +
+               json.dumps(fn_dag, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("wrote function-dag-data.js")
     langs = []
     data = {}
     for spec in LANGS:
@@ -666,7 +803,7 @@ def main():
             os.makedirs(outdir)
         for page in PAGES:
             if page == "progress":
-                body = build_progress_body(interfaces, tr, lang["root"], code)
+                body = build_progress_body(interfaces, tr, lang["root"], code, fn_dag)
                 if code == "en":
                     for it in interfaces:
                         for field in ("name", "summary"):

@@ -536,6 +536,91 @@ td.p-todo { color: #777777; }
   stroke-width: 2;
 }
 
+/* ---- function-level DAG (locked behind a load button) ---- */
+
+.dag-fn-load {
+  margin: 6px 0 12px 0;
+}
+
+.dag-button {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 5px 12px;
+  color: #2f5e1e;
+  background: #f6f9f2;
+  border: 1px solid #3b5526;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.dag-button:hover:not(:disabled) {
+  background: #e7f0df;
+  color: #1d2b14;
+}
+
+.dag-button:active:not(:disabled) {
+  background: #d8e6cd;
+}
+
+.dag-button:focus {
+  outline: 2px solid #81b953;
+  outline-offset: 1px;
+}
+
+.dag-button:disabled {
+  cursor: default;
+  color: #556644;
+  background: #eef3ea;
+  border-color: #9aa78f;
+}
+
+.fn-dag-section[hidden] {
+  display: none;
+}
+
+.fn-dag-section {
+  margin: 10px 0 14px 0;
+}
+
+.fn-dag-legend {
+  margin: 4px 0 6px 0;
+  font-size: 12px;
+  color: #444444;
+}
+
+.dag.dag-fn {
+  max-height: 78vh;
+  overflow: auto;
+  border: 1px solid #d6e2cc;
+  background: #fbfcf9;
+  margin-top: 6px;
+}
+
+.dag-fn .edge {
+  stroke-opacity: 0.28;
+  stroke-width: 0.65;
+}
+
+.dag-fn .node text {
+  font-size: 8.5px;
+}
+
+.dag-fn svg {
+  max-width: none;
+}
+
+@media screen and (max-width: 640px) {
+  .dag-button {
+    display: block;
+    width: 100%;
+    padding: 7px 10px;
+  }
+  .dag.dag-fn {
+    max-height: 70vh;
+  }
+}
+
 @media screen and (max-width: 780px) {
   #langbar {
     position: static;
