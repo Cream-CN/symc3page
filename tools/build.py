@@ -562,6 +562,7 @@ def build_function_dag_html(lang, tr, fn_dag):
 (function () {
   var box = document.getElementById("function-dag");
   var err = document.getElementById("function-dag-error");
+  var wrap = document.getElementById("fdb-wrap");
   var scale = 1, baseW = 0, baseH = 0;
   function applyZoom() {
     if (!box) return;
@@ -571,8 +572,15 @@ def build_function_dag_html(lang, tr, fn_dag):
       baseW = parseFloat(svg.getAttribute("width")) || 1;
       baseH = parseFloat(svg.getAttribute("height")) || 1;
     }
-    svg.setAttribute("width", Math.round(baseW * scale));
-    svg.setAttribute("height", Math.round(baseH * scale));
+    var drawW = Math.round(baseW * scale);
+    var drawH = Math.round(baseH * scale);
+    svg.setAttribute("width", drawW);
+    svg.setAttribute("height", drawH);
+    if (wrap) {
+      var cs = window.getComputedStyle(wrap);
+      var avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      box.style.marginLeft = Math.max(0, Math.floor((avail - drawW) / 2)) + "px";
+    }
     var lab = document.getElementById("fdb-zoom-label");
     if (lab) lab.textContent = Math.round(scale * 100) + "%%";
   }
@@ -593,7 +601,6 @@ def build_function_dag_html(lang, tr, fn_dag):
   bind("fdb-zoom-out", function () { scale = Math.max(0.25, scale - 0.25); applyZoom(); });
   bind("fdb-zoom-in", function () { scale = Math.min(4, scale + 0.25); applyZoom(); });
   bind("fdb-zoom-reset", function () { scale = 1; applyZoom(); });
-  var wrap = document.getElementById("fdb-wrap");
   if (wrap) {
     wrap.addEventListener("wheel", function (ev) {
       if (!ev.ctrlKey) return;

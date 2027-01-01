@@ -34,13 +34,13 @@
     var edges = data.edges;
     // Natural, readable card layout.  The page scrolls instead of squeezing
     // the graph into the viewport.
-    var W = 184;
-    var H = 24;
-    var GX = 16;
-    var GY = 12;
-    var LGAP = 60;
-    var PAD = 24;
-    var MAX_COLS = 12;
+    var W = 208;
+    var H = 30;
+    var GX = 32;
+    var GY = 24;
+    var LGAP = 110;
+    var PAD = 40;
+    var MAX_COLS = 25;
 
     var maxLayer = 0;
     var i;
@@ -122,13 +122,13 @@
         x2.toFixed(1) + "," + (y2 - cy).toFixed(1) + " " +
         x2.toFixed(1) + "," + y2.toFixed(1));
       arrowD.push("M" + x2.toFixed(1) + "," + (y2 + 0.5).toFixed(1) +
-        " L" + (x2 - 3.2).toFixed(1) + "," + (y2 - 5.6).toFixed(1) +
-        " L" + (x2 + 3.2).toFixed(1) + "," + (y2 - 5.6).toFixed(1) + " Z");
+        " L" + (x2 - 3.6).toFixed(1) + "," + (y2 - 6.4).toFixed(1) +
+        " L" + (x2 + 3.6).toFixed(1) + "," + (y2 - 6.4).toFixed(1) + " Z");
     }
     if (edgeD.length) {
-      out.push('<path class="edge" fill="none" stroke="#7a8a6a" stroke-width="0.8" stroke-opacity="0.30" d="' +
+      out.push('<path class="edge" fill="none" stroke="#7a8a6a" stroke-width="0.9" stroke-opacity="0.24" d="' +
         edgeD.join(" ") + '"/>');
-      out.push('<path class="edge-arrow" fill="#7a8a6a" fill-opacity="0.42" stroke="none" d="' +
+      out.push('<path class="edge-arrow" fill="#7a8a6a" fill-opacity="0.36" stroke="none" d="' +
         arrowD.join(" ") + '"/>');
     }
 
@@ -156,7 +156,7 @@
       out.push('<rect x="' + pos[0].toFixed(1) + '" y="' + pos[1].toFixed(1) +
         '" width="' + W + '" height="' + H + '" rx="3" ry="3" fill="' + colors[0] +
         '" stroke="' + colors[1] + '" stroke-width="1"/>');
-      out.push('<text x="' + (pos[0] + W / 2).toFixed(1) + '" y="' + (pos[1] + 16).toFixed(1) +
+      out.push('<text x="' + (pos[0] + W / 2).toFixed(1) + '" y="' + (pos[1] + 19.5).toFixed(1) +
         '" text-anchor="middle" fill="' + colors[2] + '">' +
         esc(shortLabel(n.name)) + '</text>');
       if (n.iface) out.push('</a>');

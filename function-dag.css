@@ -165,8 +165,8 @@ body {
 .dag-fn .edge {
   fill: none;
   stroke: #7a8a6a;
-  stroke-opacity: 0.30;
-  stroke-width: 0.8;
+  stroke-opacity: 0.24;
+  stroke-width: 0.9;
 }
 
 .dag-fn .edge-arrow {
@@ -174,7 +174,7 @@ body {
 }
 
 .dag-fn .node text {
-  font-size: 10.5px;
+  font-size: 12px;
   pointer-events: none;
 }
 
