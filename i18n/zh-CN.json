@@ -83,6 +83,11 @@
     "fn_graph_title": "SymC++ 函数级依赖图",
     "fn_graph_note": "本页显示精确到函数/方法的依赖图，由接口进度页的“加载函数粒度DAG”按钮在新标签页打开。节点是 <code>include/</code> 与 <code>src/</code> 中实际定义的函数与方法（{total} 个，来自 {files} 个源文件），依赖边 {edges} 条；箭头从被调用的函数指向调用它的函数，与接口进度页的 DAG 一样是“被依赖者在上、依赖者在下”。为保证图形是无环 DAG，互相递归的函数组（{groups} 组）内部调用边已省略（共 {omitted} 条），每个函数仍单独显示为节点。数据由 <code>tools/gen_function_dag.py</code> 静态扫描 C++ 源码生成；重载与同名函数按所属类、文件和模块解析，无法确定的调用不计入。图在下方带边框区域内显示，可横向和纵向滚动；悬停查看完整函数名、签名与文件位置，点击有归属接口的节点可跳到接口进度页对应行。",
     "fn_graph_legend": "方框颜色沿用所属接口的状态：<span class=\"hp-legend-item\"><i class=\"hp-dot hp-done\"></i>已完成</span> <span class=\"hp-legend-item\"><i class=\"hp-dot hp-active\"></i>进行中</span> <span class=\"hp-legend-item\"><i class=\"hp-dot hp-todo\"></i>待开始</span>",
-    "fn_graph_back": "返回接口进度"
+    "fn_graph_back": "返回接口进度",
+    "fn_graph_stats": "函数节点 {total} 个 · 依赖边 {edges} 条 · 源文件 {files} 个 · 递归组 {groups} 组 · 省略环边 {omitted} 条",
+    "fn_graph_zoom_out": "缩小",
+    "fn_graph_zoom_in": "放大",
+    "fn_graph_zoom_reset": "重置",
+    "fn_graph_zoom_aria": "缩放控制"
   }
 }

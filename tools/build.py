@@ -494,54 +494,148 @@ def build_progress_body(items, tr, root, code):
 # 主页进度概览
 # ---------------------------------------------------------------------------
 
-def build_function_dag_body(fn_dag, tr, root, code):
-    """Build the standalone function-level DAG page (opened in a new tab)."""
+def build_function_dag_html(lang, tr, fn_dag):
+    """Build the standalone full-page function-level DAG document.
+
+    This page intentionally does not use the site masthead/navigation/sidebar/
+    footer shell: it is a single-purpose graph viewer with its own compact
+    toolbar and a scrollable natural-size canvas.
+    """
+    code = lang["code"]
+    root = lang["root"]
     txt = tr["progress"]
     fn_stats = fn_dag.get("stats", {})
     fn_total = len(fn_dag.get("nodes", []))
     fn_edges = len(fn_dag.get("edges", []))
-    parts = []
-    parts.append('<p class="fn-dag-back"><a href="%sprogress.html">&larr; %s</a></p>' % (
-        escape(root, quote=True), escape(txt["fn_graph_back"])))
-    parts.append('<h2>%s</h2>' % escape(txt["fn_graph_h3"]))
-    parts.append('<p class="note">%s</p>' % txt["fn_graph_note"].format(
+    other = None
+    for item in LANGS:
+        if item["code"] != code:
+            other = item
+            break
+    if other is not None:
+        if other["out"]:
+            other_href = "%s%s/function-dag.html" % (root, other["out"])
+        else:
+            other_href = "%sfunction-dag.html" % root
+        lang_html = '<a href="%s">%s</a>' % (
+            escape(other_href, quote=True), escape(tr["lang_other"]))
+    else:
+        lang_html = ""
+    stats_text = txt["fn_graph_stats"].format(
         total=fn_total, edges=fn_edges, files=fn_stats.get("files", 0),
         groups=fn_stats.get("nontrivial_sccs", 0),
-        omitted=fn_stats.get("omitted_cycle_edges", 0)))
-    parts.append('<p class="fn-dag-legend">%s</p>' % txt["fn_graph_legend"])
-    parts.append(
-        '<div class="dag dag-fn dag-page" id="function-dag" role="region" aria-label="%s" '
-        'data-title="%s" data-progress-href="%sprogress.html" '
-        'data-status-done="%s" data-status-active="%s" '
-        'data-status-todo="%s">%s</div>' % (
-            escape(txt["fn_graph_title"], quote=True),
-            escape(txt["fn_graph_title"], quote=True),
-            escape(root, quote=True),
-            escape(txt["status"]["done"], quote=True),
-            escape(txt["status"]["active"], quote=True),
-            escape(txt["status"]["todo"], quote=True),
-            escape(txt["fn_graph_loading"])))
-    parts.append('<div id="function-dag-error" class="dag-error" hidden>%s</div>' % escape(txt["fn_graph_error"]))
-    parts.append('<noscript><p class="dag-error">%s</p></noscript>' % escape(txt["fn_graph_error"]))
-    parts.append('<script src="%sfunction-dag-data.js"></script>' % escape(root))
-    parts.append('<script src="%sfunction-dag.js"></script>' % escape(root))
-    parts.append("""<script>
+        omitted=fn_stats.get("omitted_cycle_edges", 0))
+    parts = []
+    parts.append("""<!DOCTYPE html>
+<html lang="%s">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%s</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="%sfunction-dag.css" type="text/css">
+</head>
+<body>
+<header class="fdb-bar">
+  <h1 class="fdb-title">%s</h1>
+  <span class="fdb-back"><a href="%sprogress.html">&larr; %s</a></span>
+  <span class="fdb-stats">%s</span>
+  <span class="fdb-legend">%s</span>
+  <span class="fdb-spacer"></span>
+  <span class="fdb-zoom" role="group" aria-label="%s">
+    <button type="button" id="fdb-zoom-out" title="%s" aria-label="%s">&minus;</button>
+    <span id="fdb-zoom-label">100%%</span>
+    <button type="button" id="fdb-zoom-in" title="%s" aria-label="%s">+</button>
+    <button type="button" id="fdb-zoom-reset" title="%s">%s</button>
+  </span>
+  <span class="fdb-lang">%s</span>
+</header>
+<main class="fdb-wrap" id="fdb-wrap">
+  <div class="dag dag-fn" id="function-dag" role="region" aria-label="%s" data-title="%s" data-progress-href="%sprogress.html" data-status-done="%s" data-status-active="%s" data-status-todo="%s">%s</div>
+  <div id="function-dag-error" class="fdb-error" hidden>%s</div>
+  <noscript><p class="fdb-error">%s</p></noscript>
+</main>
+<div class="fdb-foot">%s</div>
+<script src="%sfunction-dag-data.js"></script>
+<script src="%sfunction-dag.js"></script>
+<script>
 (function () {
   var box = document.getElementById("function-dag");
   var err = document.getElementById("function-dag-error");
+  var scale = 1, baseW = 0, baseH = 0;
+  function applyZoom() {
+    if (!box) return;
+    var svg = box.querySelector("svg");
+    if (!svg) return;
+    if (!baseW) {
+      baseW = parseFloat(svg.getAttribute("width")) || 1;
+      baseH = parseFloat(svg.getAttribute("height")) || 1;
+    }
+    svg.setAttribute("width", Math.round(baseW * scale));
+    svg.setAttribute("height", Math.round(baseH * scale));
+    var lab = document.getElementById("fdb-zoom-label");
+    if (lab) lab.textContent = Math.round(scale * 100) + "%%";
+  }
   try {
     if (!box) throw new Error("missing function DAG container");
     if (!window.symcppRenderFunctionDag) throw new Error("renderer missing");
     window.symcppRenderFunctionDag(box);
     if (box.getAttribute("data-rendered") !== "1") throw new Error("renderer failed");
+    applyZoom();
   } catch (e) {
     if (box) box.textContent = "";
     if (err) err.hidden = false;
   }
+  function bind(id, fn) {
+    var el = document.getElementById(id);
+    if (el) el.onclick = fn;
+  }
+  bind("fdb-zoom-out", function () { scale = Math.max(0.25, scale - 0.25); applyZoom(); });
+  bind("fdb-zoom-in", function () { scale = Math.min(4, scale + 0.25); applyZoom(); });
+  bind("fdb-zoom-reset", function () { scale = 1; applyZoom(); });
+  var wrap = document.getElementById("fdb-wrap");
+  if (wrap) {
+    wrap.addEventListener("wheel", function (ev) {
+      if (!ev.ctrlKey) return;
+      ev.preventDefault();
+      scale = ev.deltaY < 0 ? Math.min(4, scale + 0.1) : Math.max(0.25, scale - 0.1);
+      applyZoom();
+    }, { passive: false });
+  }
 })();
-</script>""")
-    return "\n".join(parts)
-
+</script>
+</body>
+</html>
+""" % (
+        escape(tr["html_lang"], quote=True),
+        escape(tr["titles"]["function-dag"]),
+        escape(root, quote=True),
+        escape(txt["fn_graph_title"]),
+        escape(root, quote=True),
+        escape(txt["fn_graph_back"]),
+        escape(stats_text),
+        txt["fn_graph_legend"],
+        escape(txt["fn_graph_zoom_aria"], quote=True),
+        escape(txt["fn_graph_zoom_out"], quote=True),
+        escape(txt["fn_graph_zoom_out"], quote=True),
+        escape(txt["fn_graph_zoom_in"], quote=True),
+        escape(txt["fn_graph_zoom_in"], quote=True),
+        escape(txt["fn_graph_zoom_reset"], quote=True),
+        escape(txt["fn_graph_zoom_reset"]),
+        lang_html,
+        escape(txt["fn_graph_title"], quote=True),
+        escape(txt["fn_graph_title"], quote=True),
+        escape(root, quote=True),
+        escape(txt["status"]["done"], quote=True),
+        escape(txt["status"]["active"], quote=True),
+        escape(txt["status"]["todo"], quote=True),
+        escape(txt["fn_graph_loading"]),
+        escape(txt["fn_graph_error"]),
+        escape(txt["fn_graph_error"]),
+        escape(tr["footer"]["credit"]),
+        escape(root, quote=True),
+        escape(root, quote=True)))
+    return "".join(parts)
 
 def build_home_progress(items, tr, code):
     home = tr["home"]
@@ -794,8 +888,7 @@ def main():
                 html = page_html(lang, tr, page, body)
             write_file(os.path.join(outdir, page + ".html"), html)
             print("wrote", os.path.relpath(os.path.join(outdir, page + ".html"), ROOT))
-        dag_body = build_function_dag_body(fn_dag, tr, lang["root"], code)
-        dag_html = page_html(lang, tr, "function-dag", dag_body, wide=True)
+        dag_html = build_function_dag_html(lang, tr, fn_dag)
         dag_path = os.path.join(outdir, "function-dag.html")
         write_file(dag_path, dag_html)
         print("wrote", os.path.relpath(dag_path, ROOT))

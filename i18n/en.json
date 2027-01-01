@@ -83,6 +83,11 @@
     "fn_graph_title": "SymC++ function-level dependency graph",
     "fn_graph_note": "This page shows the function/method-level dependency DAG, opened in a new tab from the “Load function-level DAG” button on the Interface Progress page. Nodes are the function and method definitions actually present in <code>include/</code> and <code>src/</code> ({total} functions from {files} source files) with {edges} dependency edges; each arrow points from a called function to its caller, matching the top-to-bottom dependency direction of the DAG on the progress page. To keep the graph an acyclic DAG, call edges inside mutually recursive function groups ({groups} groups) are omitted ({omitted} edges); every function still remains its own node. The data is produced by <code>tools/gen_function_dag.py</code> scanning the C++ sources; overloaded and repeated names are resolved by class, file and module, and calls that cannot be resolved are skipped. The graph is shown in a bordered scroll area below; hover for the full name, signature and location, and click a node with an owning interface to jump to its row on the Interface Progress page.",
     "fn_graph_legend": "Box colours follow the owning interface status: <span class=\"hp-legend-item\"><i class=\"hp-dot hp-done\"></i>Done</span> <span class=\"hp-legend-item\"><i class=\"hp-dot hp-active\"></i>In progress</span> <span class=\"hp-legend-item\"><i class=\"hp-dot hp-todo\"></i>Not started</span>",
-    "fn_graph_back": "Back to Interface Progress"
+    "fn_graph_back": "Back to Interface Progress",
+    "fn_graph_stats": "{total} functions · {edges} edges · {files} files · {groups} recursive groups · {omitted} cycle edges omitted",
+    "fn_graph_zoom_out": "Zoom out",
+    "fn_graph_zoom_in": "Zoom in",
+    "fn_graph_zoom_reset": "Reset",
+    "fn_graph_zoom_aria": "Zoom controls"
   }
 }

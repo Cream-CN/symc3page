@@ -5,60 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Function-level dependency DAG - SymC++</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../site.css" type="text/css">
+  <link rel="stylesheet" href="../function-dag.css" type="text/css">
 </head>
 <body>
-<div id="container">
-  <div id="masthead">
-    <h1><a href="../index.html">SymC++</a></h1>
-    <span class="tagline">SymPy in C++14</span>
-    <div id="langbar">Language: <strong>English</strong> | <a href="../function-dag.html">中文</a></div>
-    <p class="desc">A C++ symbolic computation library, ported module by module from the SymPy source (unofficial fork)</p>
-  </div>
-  <div id="mainnav">
-    <ul>
-    <li><a href="../index.html">Home</a></li>
-    <li><a href="../features.html">Features</a></li>
-    <li><a href="../download.html">Download</a></li>
-    <li><a href="../docs.html">Docs</a></li>
-    <li><a href="../roadmap.html">Roadmap</a></li>
-    <li><a href="../progress.html">Interface Progress</a></li>
-    <li><a href="../development.html">Development</a></li>
-    </ul>
-  </div>
-  <div id="main">
-  <div id="content" class="wide">
-<p class="fn-dag-back"><a href="../progress.html">&larr; Back to Interface Progress</a></p>
-<h2>Function-level dependency DAG (top to bottom)</h2>
-<p class="note">This page shows the function/method-level dependency DAG, opened in a new tab from the “Load function-level DAG” button on the Interface Progress page. Nodes are the function and method definitions actually present in <code>include/</code> and <code>src/</code> (2256 functions from 109 source files) with 7082 dependency edges; each arrow points from a called function to its caller, matching the top-to-bottom dependency direction of the DAG on the progress page. To keep the graph an acyclic DAG, call edges inside mutually recursive function groups (23 groups) are omitted (331 edges); every function still remains its own node. The data is produced by <code>tools/gen_function_dag.py</code> scanning the C++ sources; overloaded and repeated names are resolved by class, file and module, and calls that cannot be resolved are skipped. The graph is shown in a bordered scroll area below; hover for the full name, signature and location, and click a node with an owning interface to jump to its row on the Interface Progress page.</p>
-<p class="fn-dag-legend">Box colours follow the owning interface status: <span class="hp-legend-item"><i class="hp-dot hp-done"></i>Done</span> <span class="hp-legend-item"><i class="hp-dot hp-active"></i>In progress</span> <span class="hp-legend-item"><i class="hp-dot hp-todo"></i>Not started</span></p>
-<div class="dag dag-fn dag-page" id="function-dag" role="region" aria-label="SymC++ function-level dependency graph" data-title="SymC++ function-level dependency graph" data-progress-href="../progress.html" data-status-done="Done" data-status-active="In progress" data-status-todo="Not started">Loading function-level DAG…</div>
-<div id="function-dag-error" class="dag-error" hidden>Failed to load the function-level DAG; refresh the page and try again.</div>
-<noscript><p class="dag-error">Failed to load the function-level DAG; refresh the page and try again.</p></noscript>
+<header class="fdb-bar">
+  <h1 class="fdb-title">SymC++ function-level dependency graph</h1>
+  <span class="fdb-back"><a href="../progress.html">&larr; Back to Interface Progress</a></span>
+  <span class="fdb-stats">2256 functions · 7082 edges · 109 files · 23 recursive groups · 331 cycle edges omitted</span>
+  <span class="fdb-legend">Box colours follow the owning interface status: <span class="hp-legend-item"><i class="hp-dot hp-done"></i>Done</span> <span class="hp-legend-item"><i class="hp-dot hp-active"></i>In progress</span> <span class="hp-legend-item"><i class="hp-dot hp-todo"></i>Not started</span></span>
+  <span class="fdb-spacer"></span>
+  <span class="fdb-zoom" role="group" aria-label="Zoom controls">
+    <button type="button" id="fdb-zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+    <span id="fdb-zoom-label">100%</span>
+    <button type="button" id="fdb-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" id="fdb-zoom-reset" title="Reset">Reset</button>
+  </span>
+  <span class="fdb-lang"><a href="../function-dag.html">中文</a></span>
+</header>
+<main class="fdb-wrap" id="fdb-wrap">
+  <div class="dag dag-fn" id="function-dag" role="region" aria-label="SymC++ function-level dependency graph" data-title="SymC++ function-level dependency graph" data-progress-href="../progress.html" data-status-done="Done" data-status-active="In progress" data-status-todo="Not started">Loading function-level DAG…</div>
+  <div id="function-dag-error" class="fdb-error" hidden>Failed to load the function-level DAG; refresh the page and try again.</div>
+  <noscript><p class="fdb-error">Failed to load the function-level DAG; refresh the page and try again.</p></noscript>
+</main>
+<div class="fdb-foot">By Cream-CN. Thanks to all the SymPy developers for their contributions.</div>
 <script src="../function-dag-data.js"></script>
 <script src="../function-dag.js"></script>
 <script>
 (function () {
   var box = document.getElementById("function-dag");
   var err = document.getElementById("function-dag-error");
+  var scale = 1, baseW = 0, baseH = 0;
+  function applyZoom() {
+    if (!box) return;
+    var svg = box.querySelector("svg");
+    if (!svg) return;
+    if (!baseW) {
+      baseW = parseFloat(svg.getAttribute("width")) || 1;
+      baseH = parseFloat(svg.getAttribute("height")) || 1;
+    }
+    svg.setAttribute("width", Math.round(baseW * scale));
+    svg.setAttribute("height", Math.round(baseH * scale));
+    var lab = document.getElementById("fdb-zoom-label");
+    if (lab) lab.textContent = Math.round(scale * 100) + "%";
+  }
   try {
     if (!box) throw new Error("missing function DAG container");
     if (!window.symcppRenderFunctionDag) throw new Error("renderer missing");
     window.symcppRenderFunctionDag(box);
     if (box.getAttribute("data-rendered") !== "1") throw new Error("renderer failed");
+    applyZoom();
   } catch (e) {
     if (box) box.textContent = "";
     if (err) err.hidden = false;
   }
+  function bind(id, fn) {
+    var el = document.getElementById(id);
+    if (el) el.onclick = fn;
+  }
+  bind("fdb-zoom-out", function () { scale = Math.max(0.25, scale - 0.25); applyZoom(); });
+  bind("fdb-zoom-in", function () { scale = Math.min(4, scale + 0.25); applyZoom(); });
+  bind("fdb-zoom-reset", function () { scale = 1; applyZoom(); });
+  var wrap = document.getElementById("fdb-wrap");
+  if (wrap) {
+    wrap.addEventListener("wheel", function (ev) {
+      if (!ev.ctrlKey) return;
+      ev.preventDefault();
+      scale = ev.deltaY < 0 ? Math.min(4, scale + 0.1) : Math.max(0.25, scale - 0.1);
+      applyZoom();
+    }, { passive: false });
+  }
 })();
 </script>
-  </div>
-  </div>
-  <div id="footer">
-    <p>Copyright &copy; SymC++ contributors. This site is released under the BSD license, the same license as upstream SymPy.</p>
-    <p>SymPy is a project of the SymPy Development Team; SymC++ is not affiliated with it. The source of this site is hosted on <a href="https://github.com/Cream-CN/symc3page">GitHub</a>; patches are welcome.</p>
-    <p class="credit">By Cream-CN. Thanks to all the SymPy developers for their contributions.</p>
-  </div>
-</div>
 </body>
 </html>

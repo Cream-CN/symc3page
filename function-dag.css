@@ -1,0 +1,233 @@
+/* Standalone full-page function-level DAG view.
+ * No site masthead/nav/sidebar/footer; the graph keeps its natural size and
+ * scrolls inside the viewport. */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #eeeeee;
+  color: #222222;
+  font-family: Verdana, Arial, "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fdb-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 6px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #c9c9c9;
+}
+
+.fdb-title {
+  margin: 0;
+  color: #3B5526;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.fdb-back a,
+.fdb-lang a,
+.fdb-lang strong {
+  color: #2F5E1E;
+}
+
+.fdb-back a,
+.fdb-lang a {
+  text-decoration: underline;
+}
+
+.fdb-stats {
+  color: #444444;
+  font-size: 11px;
+}
+
+.fdb-legend {
+  color: #444444;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.hp-legend-item {
+  display: inline-block;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.hp-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  border: 1px solid #9aa78f;
+}
+
+.hp-done {
+  background: #3B5526;
+  border-color: #2c411d;
+}
+
+.hp-active {
+  background: #81B953;
+  border-color: #3B5526;
+}
+
+.hp-todo {
+  background: #fbfbf8;
+}
+
+.fdb-spacer {
+  flex: 1 1 auto;
+}
+
+.fdb-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fdb-zoom button {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  min-width: 24px;
+  padding: 2px 7px;
+  color: #2f5e1e;
+  background: #f6f9f2;
+  border: 1px solid #3b5526;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.fdb-zoom button:hover {
+  background: #e7f0df;
+  color: #1d2b14;
+}
+
+.fdb-zoom button:focus {
+  outline: 2px solid #81b953;
+  outline-offset: 1px;
+}
+
+#fdb-zoom-label {
+  min-width: 42px;
+  text-align: center;
+  color: #444444;
+  font-size: 11px;
+}
+
+.fdb-lang {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.fdb-wrap {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 14px;
+  background: #f0f1ec;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dag.dag-fn {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  background: #fbfcf9;
+  border: 1px solid #b9c4af;
+}
+
+.dag.dag-fn svg {
+  display: block;
+  max-width: none;
+  font-family: Consolas, "Courier New", "Microsoft YaHei", monospace;
+}
+
+.dag-fn .edge {
+  fill: none;
+  stroke: #7a8a6a;
+  stroke-opacity: 0.30;
+  stroke-width: 0.8;
+}
+
+.dag-fn .edge-arrow {
+  stroke: none;
+}
+
+.dag-fn .node text {
+  font-size: 10.5px;
+  pointer-events: none;
+}
+
+.dag-fn .node a {
+  text-decoration: none;
+}
+
+.dag-fn .node:hover rect {
+  stroke: #1d2b14;
+  stroke-width: 2;
+}
+
+.fdb-error {
+  margin: 10px 0;
+  padding: 8px 10px;
+  border: 1px solid #9aa78f;
+  background: #fbfbf8;
+  color: #444444;
+}
+
+.fdb-foot {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  background: #ffffff;
+  border-top: 1px solid #d6e2cc;
+  color: #556644;
+  font-size: 11px;
+  text-align: right;
+}
+
+@media screen and (max-width: 760px) {
+  .fdb-bar {
+    padding: 5px 8px;
+    gap: 3px 10px;
+  }
+  .fdb-title {
+    width: 100%;
+    font-size: 16px;
+  }
+  .fdb-stats,
+  .fdb-legend {
+    width: 100%;
+    font-size: 10.5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .fdb-spacer {
+    display: none;
+  }
+  .fdb-wrap {
+    padding: 8px;
+  }
+  .fdb-foot {
+    text-align: left;
+  }
+}
