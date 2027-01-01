@@ -43,7 +43,7 @@
 </ul>
 
 <h2>接口大概长什么样</h2>
-<p>下面是计划中的写法（接口草案；主代码仓库为 <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，目前尚未对外发布正式版本）：</p>
+<p>下面是计划中的写法（接口草案；主代码仓库为 <a href="https://github.com/Cream-CN/symcpp">Cream-CN/symcpp</a>，目前尚未对外发布正式版本；向 master 提交的 PR 会自动运行测试并发布名为 <code>Build</code> 的预发布标签）：</p>
 <pre><code>#include &lt;symcpp/symcpp.h&gt;
 #include &lt;iostream&gt;
 
@@ -71,7 +71,7 @@ int main() {
     <p class="hp-empty">当前没有待开始的接口。</p>
   </div>
 </section>
-<p>好消息：32 个接口已全部完成并提交（32 个子模块 96 个，去重后为 32 接口 / 96 子模块）。最后补齐的四个接口：级数接口 series 提供显式截断阶数的 Series、removeO、truncate 与加减乘除/整数幂/求导/积分运算，以及围绕 0 的泰勒展开（多项式、有理函数、exp、log(1+u)、有理幂）；极限接口 limits 支持有限有理点的双侧与单侧 limit，含 L'Hôpital 消去 0/0；积分接口 integrals 支持多项式、线性分母有理式、线性换元 exp/log、x*exp(a*x+b) 分部积分与有限有理端点定积分；代码打印接口 codegen 提供 ccode/pycode，覆盖核心算术、幂、根式、exp/log 与 I/E/pi。矩阵、求解器、初等函数、打印等既有接口的边界仍保留。全量 CTest 74/74 通过：累计通过 14,893 条黄金对照、24,128 条假设属性对照和 2,128 条 API 断言（另含 C ABI 冒烟与敌意/边界回归专项，均通过）。已完成多轮边界用例与敌意 fuzz 加固并从根源修复：级数溢出/符号不匹配、极限 zoo/不定式泄漏、定积分跨极点静默错误、代码打印 Python 优先级与 cbrt 格式、大整数 Newton 开方与 pow_int 位长预算、mpf 工作精度上限、十进制位数/哈希热路径、PyValue 深链迭代析构、boolalg 越界/移位 UB、nextprime 扫描预算，以及求和同类项分组比较器 Add::make 在千项展开时的性能爆炸（原用 default_sort_key 比较器分组，改用 Basic.compare 全序，limit 复现从 2063 ms 降到 397 ms）。边界：级数只展开到 0 点且核心无 Order 节点；极限遇发散到 ±oo 抛 LimitError（核心无 Infinity）；积分不返回未求值积分对象，高次分母部分分式与三角/双曲/特殊函数抛 IntegralError；代码打印不支持三角、导数、积分、矩阵与未映射函数节点。全部边界见<a href="progress.html">接口进度</a>与仓库 docs/symcpp-mapping.md。目前尚未发布正式版本，也没有可下载安装包。各接口按依赖 DAG 排列的状态见<a href="progress.html">接口进度</a>，逐模块清单见<a href="features.html">功能与模块</a>。</p>
+<p>好消息：32 个接口已全部完成并提交（32 个子模块 96 个，去重后为 32 接口 / 96 子模块）。最后补齐的四个接口：级数接口 series 提供显式截断阶数的 Series、removeO、truncate 与加减乘除/整数幂/求导/积分运算，以及围绕 0 的泰勒展开（多项式、有理函数、exp、log(1+u)、有理幂）；极限接口 limits 支持有限有理点的双侧与单侧 limit，含 L'Hôpital 消去 0/0；积分接口 integrals 支持多项式、线性分母有理式、线性换元 exp/log、x*exp(a*x+b) 分部积分与有限有理端点定积分；代码打印接口 codegen 提供 ccode/pycode，覆盖核心算术、幂、根式、exp/log 与 I/E/pi。矩阵、求解器、初等函数、打印等既有接口的边界仍保留。全量 CTest 74/74 通过：累计通过 14,893 条黄金对照、24,128 条假设属性对照和 2,128 条 API 断言（另含 C ABI 冒烟与敌意/边界回归专项，均通过）。已完成多轮边界用例与敌意 fuzz 加固并从根源修复：级数溢出/符号不匹配、极限 zoo/不定式泄漏、定积分跨极点静默错误、代码打印 Python 优先级与 cbrt 格式、大整数 Newton 开方与 pow_int 位长预算、mpf 工作精度上限、十进制位数/哈希热路径、PyValue 深链迭代析构、boolalg 越界/移位 UB、nextprime 扫描预算，以及求和同类项分组比较器 Add::make 在千项展开时的性能爆炸（原用 default_sort_key 比较器分组，改用 Basic.compare 全序，limit 复现从 2063 ms 降到 397 ms）。边界：级数只展开到 0 点且核心无 Order 节点；极限遇发散到 ±oo 抛 LimitError（核心无 Infinity）；积分不返回未求值积分对象，高次分母部分分式与三角/双曲/特殊函数抛 IntegralError；代码打印不支持三角、导数、积分、矩阵与未映射函数节点。全部边界见<a href="progress.html">接口进度</a>与仓库 docs/symcpp-mapping.md。目前尚未发布正式版本；仓库已启用 CI：每个指向 master 的 PR 都会自动构建并运行全量测试，通过后发布名为 <code>Build</code> 的 Pre-Release 预发布包（可在 GitHub Releases 下载）。各接口按依赖 DAG 排列的状态见<a href="progress.html">接口进度</a>，逐模块清单见<a href="features.html">功能与模块</a>。</p>
   </div>
   <div id="sidebar">
 <div class="sidebar-card">
