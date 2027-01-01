@@ -61,17 +61,17 @@ int main() {
     <h2 id="home-progress-title">接口进度</h2>
     <a class="hp-all-link" href="progress.html">完整 DAG 与接口列表</a>
   </div>
-  <div class="hp-bar" role="img" aria-label="共 32 个接口（96 个子模块）：已完成 27 个，进行中 1 个，待开始 4 个。">
-    <span class="hp-seg hp-done" style="width:84.38%"></span><span class="hp-seg hp-active" style="width:3.12%"></span><span class="hp-seg hp-todo" style="width:12.50%"></span>
+  <div class="hp-bar" role="img" aria-label="共 32 个接口（96 个子模块）：已完成 28 个，进行中 0 个，待开始 4 个。">
+    <span class="hp-seg hp-done" style="width:87.50%"></span><span class="hp-seg hp-active" style="width:0.00%"></span><span class="hp-seg hp-todo" style="width:12.50%"></span>
   </div>
-  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>已完成 <b>27</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>进行中 <b>1</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>待开始 <b>4</b></span></div>
-  <p class="hp-count">共 32 个接口（96 个子模块）：已完成 27 个，进行中 1 个，待开始 4 个。</p>
+  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>已完成 <b>28</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>进行中 <b>0</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>待开始 <b>4</b></span></div>
+  <p class="hp-count">共 32 个接口（96 个子模块）：已完成 28 个，进行中 0 个，待开始 4 个。</p>
   <div class="hp-next">
-    <h3>正在进行</h3>
-    <ol class="hp-next-list"><li><a href="progress.html#if-solvers"><code>solvers</code></a> <span class="hp-item-name">求解器</span></li></ol>
+    <h3>下一批可开始</h3>
+    <ol class="hp-next-list"><li><a href="progress.html#if-series"><code>series</code></a> <span class="hp-item-name">级数</span></li><li><a href="progress.html#if-codegen"><code>codegen</code></a> <span class="hp-item-name">代码打印</span></li></ol>
   </div>
 </section>
-<p>说实话：还在起步阶段。32 个接口里已经完成并提交 27 个（从 core 基础、打印、假设、evalf、布尔代数、初等函数与组合函数一路到 utilities 工具集，最近完成了矩阵接口 matrices 的 basic、det/inverse 与 eigen 三个子模块，矩阵接口现已完成），目前正在推进第 28 个接口 solvers 的 equations 子模块单方程 solve 首切片：已实现 solve(equation, symbol) 与自动收集唯一自由符号的 solve(equation)，支持线性方程（含符号系数与其他符号常数）、分式方程分母合并与增根剔除、Q 上一元多项式（有理根定理提取线性因子，剩余二次因子用求根公式处理根式/复数根，重根去重），以及 sqrt / exp / log 简单反演与回代验证；解集按 default_sort_key 排序；累计通过 4562 条黄金对照和 605 条 API 断言。边界：仅支持单方程单未知数，方程组 / solveset / linsolve / nonlinsolve、不等式、ODE / dsolve、rsolve、丢番图 / 线性规划 / PDE 均未移植；上游 solve 的 dict / set / check / simplify / rational 等 flags 未暴露；Q 上不可约三次及以上、多个不可约二次因子或符号系数二次方程抛 SolverNotImplementedError；exp(k*x)（k!=1）的周期分支未实现；一般分数幂与非 sqrt / exp / log 函数节点不支持；有理根搜索使用 64 位整数，系数超限抛边界异常；这些与矩阵、simplify 等既有边界一并列在接口进度里。尚未发布正式版本，也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，各接口按依赖 DAG 排列的状态见<a href="progress.html">接口进度</a>，逐模块的清单见<a href="features.html">功能与模块</a>。</p>
+<p>说实话：还在起步阶段。32 个接口里已经完成并提交 28 个（从 core 基础、打印、假设、evalf、布尔代数、初等函数与组合函数一路到 utilities 工具集，最近完成了矩阵接口 matrices 与求解器接口 solvers）。求解器接口已完成 equations、inequalities 与 ode 三个子模块首切片：方程子模块支持 solve(equation, symbol) 与自动唯一符号推断，覆盖线性/符号系数/分式增根剔除/Q 上一元多项式（有理线性因子加至多一个不可约二次因子）与 sqrt / exp / log 简单反演，并支持线性方程组 solve(eqs, syms)（高斯消元、相容判定、符号系数、3×3）；不等式子模块实现 solve_univariate_inequality 与 reduce_inequalities，按有理临界点符号表返回核心 sets 的 Interval / FiniteSet / Union / EmptySet / UniversalSet / Complement 表示；ODE 子模块以右端形式 dsolve(rhs, x, y[, C]) 支持独立于 y 的积分、齐次线性 p(x)*y 与常系数线性仿射 a*y+b；累计通过 4605 条黄金对照和 664 条 API 断言。边界：solveset / linsolve / nonlinsolve / polysys / diophantine / rsolve / pde / simplex 与上游 solve flags 未移植，Q 上不可约三次及以上或符号系数二次方程抛 SolverNotImplementedError；核心 sets 无 Infinity 且 Interval 端点限于有限有理数，单个无界半直线解集或无理端点不等式抛边界，解为两射线时用 Complement(UniversalSet, 有界补集) 等价表示；ODE 因核心无 Function / Derivative / Eq 节点仅接受 RHS 形式，未移植 dsolve 高阶 / 非线性 / 变系数非齐次 / 分类 / checkodesol 等；这些与矩阵、simplify 等既有边界一并列在接口进度里。尚未发布正式版本，也没有可以下载的安装包。详细的先后顺序见<a href="roadmap.html">开发路线</a>，各接口按依赖 DAG 排列的状态见<a href="progress.html">接口进度</a>，逐模块的清单见<a href="features.html">功能与模块</a>。</p>
   </div>
   <div id="sidebar">
 <div class="sidebar-card">
