@@ -33,12 +33,12 @@
 <h2>进度概览</h2>
 <p class="note">状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态；子模块节点继承所属接口的状态。</p>
 <table class="progress-stats"><tr>
-<th>已完成</th><td class="p-done">28</td>
+<th>已完成</th><td class="p-done">32</td>
 <th>进行中</th><td class="p-active">0</td>
-<th>待开始</th><td class="p-todo">4</td>
+<th>待开始</th><td class="p-todo">0</td>
 <th>接口总数</th><td>32</td>
 </tr></table>
-<p class="progress-count">共 32 个接口（96 个子模块）：已完成 28 个，进行中 0 个，待开始 4 个。</p>
+<p class="progress-count">共 32 个接口（96 个子模块）：已完成 32 个，进行中 0 个，待开始 0 个。</p>
 <h3>子模块级依赖图（自上而下）</h3>
 <p class="note">外层方框是接口，里面的小方框是接口下的子模块；箭头从被依赖的子模块指向依赖它的子模块。方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始），子模块继承所属接口的状态。点击任一方框可跳到下面的接口行。手机窄屏下，依赖图和接口表可以左右滑动查看。</p>
 <div class="dag">
@@ -129,16 +129,16 @@
 <g class="cluster cluster-done">
 <rect x="282.0" y="1574.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
-<g class="cluster cluster-todo">
+<g class="cluster cluster-done">
 <rect x="772.0" y="1242.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
-<g class="cluster cluster-todo">
+<g class="cluster cluster-done">
 <rect x="504.0" y="1435.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
-<g class="cluster cluster-todo">
+<g class="cluster cluster-done">
 <rect x="504.0" y="1574.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
-<g class="cluster cluster-todo">
+<g class="cluster cluster-done">
 <rect x="726.0" y="1435.0" width="174" height="60" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
 <path class="edge" d="M 475.0 59.0 C 483.0 59.0, 475.0 59.0, 483.0 59.0" marker-end="url(#dag-arrow)"/>
@@ -1076,98 +1076,98 @@ GCD/LCM</title>
 </g>
 <g class="cluster-head">
 <text x="780.0" y="1257.5" fill="#2c411d" font-weight="bold">series</text>
-<circle cx="936.0" cy="1253.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+<circle cx="936.0" cy="1253.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
 </g>
-<g class="node node-todo">
-<title>series/order — 待开始
+<g class="node node-done">
+<title>series/order — 已完成
 Order 项</title>
-<rect x="780.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="780.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-series">
-<text x="817.0" y="1287.0" text-anchor="middle" fill="#444444">order</text>
+<text x="817.0" y="1287.0" text-anchor="middle" fill="#ffffff">order</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>series/series — 待开始
+<g class="node node-done">
+<title>series/series — 已完成
 级数展开</title>
-<rect x="864.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="864.0" y="1272.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-series">
-<text x="901.0" y="1287.0" text-anchor="middle" fill="#444444">series</text>
+<text x="901.0" y="1287.0" text-anchor="middle" fill="#ffffff">series</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>series/ops — 待开始
+<g class="node node-done">
+<title>series/ops — 已完成
 级数运算</title>
-<rect x="780.0" y="1299.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="780.0" y="1299.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-series">
-<text x="817.0" y="1314.0" text-anchor="middle" fill="#444444">ops</text>
+<text x="817.0" y="1314.0" text-anchor="middle" fill="#ffffff">ops</text>
 </a>
 </g>
 <g class="cluster-head">
 <text x="512.0" y="1450.5" fill="#2c411d" font-weight="bold">limits</text>
-<circle cx="668.0" cy="1446.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+<circle cx="668.0" cy="1446.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
 </g>
-<g class="node node-todo">
-<title>limits/limit — 待开始
+<g class="node node-done">
+<title>limits/limit — 已完成
 极限</title>
-<rect x="512.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="512.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-limits">
-<text x="549.0" y="1480.0" text-anchor="middle" fill="#444444">limit</text>
+<text x="549.0" y="1480.0" text-anchor="middle" fill="#ffffff">limit</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>limits/sides — 待开始
+<g class="node node-done">
+<title>limits/sides — 已完成
 左右极限</title>
-<rect x="596.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="596.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-limits">
-<text x="633.0" y="1480.0" text-anchor="middle" fill="#444444">sides</text>
+<text x="633.0" y="1480.0" text-anchor="middle" fill="#ffffff">sides</text>
 </a>
 </g>
 <g class="cluster-head">
 <text x="512.0" y="1589.5" fill="#2c411d" font-weight="bold">integrals</text>
-<circle cx="668.0" cy="1585.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+<circle cx="668.0" cy="1585.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
 </g>
-<g class="node node-todo">
-<title>integrals/rational — 待开始
+<g class="node node-done">
+<title>integrals/rational — 已完成
 有理函数积分</title>
-<rect x="512.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="512.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-integrals">
-<text x="549.0" y="1619.0" text-anchor="middle" fill="#444444">rational</text>
+<text x="549.0" y="1619.0" text-anchor="middle" fill="#ffffff">rational</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>integrals/heuristics — 待开始
+<g class="node node-done">
+<title>integrals/heuristics — 已完成
 常用启发式</title>
-<rect x="596.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="596.0" y="1604.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-integrals">
-<text x="633.0" y="1619.0" text-anchor="middle" fill="#444444">heuristics</text>
+<text x="633.0" y="1619.0" text-anchor="middle" fill="#ffffff">heuristics</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>integrals/symbolic — 待开始
+<g class="node node-done">
+<title>integrals/symbolic — 已完成
 符号积分</title>
-<rect x="512.0" y="1631.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="512.0" y="1631.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-integrals">
-<text x="549.0" y="1646.0" text-anchor="middle" fill="#444444">symbolic</text>
+<text x="549.0" y="1646.0" text-anchor="middle" fill="#ffffff">symbolic</text>
 </a>
 </g>
 <g class="cluster-head">
 <text x="734.0" y="1450.5" fill="#2c411d" font-weight="bold">codegen</text>
-<circle cx="890.0" cy="1446.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+<circle cx="890.0" cy="1446.5" r="3.4" fill="#3B5526" stroke="#2c411d" stroke-width="0.8"/>
 </g>
-<g class="node node-todo">
-<title>codegen/c — 待开始
+<g class="node node-done">
+<title>codegen/c — 已完成
 C 代码打印</title>
-<rect x="734.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="734.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-codegen">
-<text x="771.0" y="1480.0" text-anchor="middle" fill="#444444">c</text>
+<text x="771.0" y="1480.0" text-anchor="middle" fill="#ffffff">c</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>codegen/python — 待开始
+<g class="node node-done">
+<title>codegen/python — 已完成
 Python 代码打印</title>
-<rect x="818.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="818.0" y="1465.0" width="74" height="22" rx="3" ry="3" fill="#3B5526" stroke="#2c411d" stroke-width="1"/>
 <a href="#if-codegen">
-<text x="855.0" y="1480.0" text-anchor="middle" fill="#444444">python</text>
+<text x="855.0" y="1480.0" text-anchor="middle" fill="#ffffff">python</text>
 </a>
 </g>
 </svg>
@@ -1209,10 +1209,10 @@ Python 代码打印</title>
 <tr id="if-simplify" class="prow-done"><td class="seq" data-label="序号">26</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>simplify</code><br><span class="iname">化简</span></td><td class="path" data-label="上游对照"><code>sympy/simplify/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/simplify/</code></td><td class="deps" data-label="依赖">expand<br>functions.elementary<br>core.assumptions</td><td class="summary" data-label="说明">当前核心可表示范围完成：幂化简 powsimp / powdenest、logcombine / inversecombine、signsimp、fraction / numer / denom、collect_sqrt / split_surds / rad_rationalize、fraction_expand / numer_expand / denom_expand、collect / rcollect、clear_coefficients、collect_const、gcd_terms、factor_terms、radsimp 主函数，以及 count_ops 与 simplify 主流程（含 ratio / rational / inverse / doit / measure 选项、Float 有理化与恢复、单变量多项式约分与 together、组合函数比值约简）已完成，累计 4084 条黄金对照与 350 条 API 断言通过（本轮新增 simplify/radsimp 247 条黄金与 39 条 API）。边界：trigsimp、ratsimp、sqrtdenest、posify、nsimplify 通用 PSLQ、nc_simplify、collect_abs、完整 combsimp/gammasimp、kroneckersimp、besselsimp、dotprodsimp、sum/product_simplify 等依赖尚未移植的核心节点、带假设 Symbol 或 gamma，留待相应接口补齐。</td></tr>
 <tr id="if-matrices" class="prow-done"><td class="seq" data-label="序号">27</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>matrices</code><br><span class="iname">矩阵</span></td><td class="path" data-label="上游对照"><code>sympy/matrices/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/matrices/</code></td><td class="deps" data-label="依赖">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">矩阵接口已完成 basic、det/inverse 与 eigen 三个子模块：显式稠密矩阵 Matrix/MutableDenseMatrix（独立类，不改 core Basic）支持构造、形状、负索引与赋值、row/col/extract/reshape/transpose/T、applyfunc、trace、multiply_elementwise、整数幂（正幂递归 dotprodsimp 展开、负幂经逆矩阵）、same_shape_and_entries/equals/is_zero_matrix、加减/矩阵乘/标量左右乘除、相等与不等；行列式 det（0×0..3×3 硬编码公式与 4×4 以上 Bareiss 分数自由消元、方法名校验与 bareis/det_lu 别名）、adjugate/cofactor_matrix/cofactor/minor/minor_submatrix、inv/inverse_ADJ；charpoly_expr（精确有理矩阵 Faddeev-LeVerrier、1×1/2×2 符号闭式）、eigenvals/eigenvects（有理根定理与至多一个不可约二次因子、有理数域与二次扩域上的精确 Gauss-Jordan 零空间）、is_diagonalizable、diagonalize(reals_only)；sstr 多行右对齐（Float 单元格按嵌套 print level 去尾零）、srepr MutableDenseMatrix(...)、latex 矩阵环境。累计 4490 条黄金对照与 534 条 API 断言通过（本轮新增 matrices eigen 173 条黄金与 49 条 API 断言）。边界：核心暂无 NaN，0/0-&gt;nan 不支持；det 仅 Bareiss 计算路径；未实现 inverse_GE/LU/CH/LDL/QR 与 DomainMatrix 路径（Float 矩阵 inverse_ADJ 匹配上游 ADJ，默认 DM 舍入未复刻）；charpoly 上游 PurePoly/复合域未移植而以 charpoly_expr 提供；eigenvals/eigenvects 仅支持精确有理矩阵且特征多项式分解为有理线性因子加至多一个不可约二次因子，不可约三次及以上抛上游 eigenvals_error_message（或 error_when_incomplete=False 返回部分根），不支持 Float/符号矩阵、eigenvects 的 simplify/chop 回调、diagonalize 的 sort/normalize；jordan_form、left_eigenvects、singular_values、正定性、双对角化未移植；ImmutableDenseMatrix、MatrixExpr/MatrixSymbol、切片语法与解析器 Matrix 构造仍未实现。</td></tr>
 <tr id="if-solvers" class="prow-done"><td class="seq" data-label="序号">28</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>solvers</code><br><span class="iname">求解器</span></td><td class="path" data-label="上游对照"><code>sympy/solvers/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/solvers/</code></td><td class="deps" data-label="依赖">polys.polytools<br>sets<br>simplify</td><td class="summary" data-label="说明">求解器接口已完成 equations、inequalities、ode 三个子模块首切片：方程子模块支持 solve(equation, symbol) 与自动唯一符号推断，覆盖线性/符号系数/分式增根剔除/Q 上一元多项式（有理线性因子加至多一个不可约二次因子）与 sqrt/exp/log 简单反演，并支持线性方程组 solve(eqs, syms)（高斯消元、相容判定、符号系数、3×3）与不相容/欠定边界；不等式子模块实现 solve_univariate_inequality 与 reduce_inequalities，按有理临界点符号表返回核心 sets 的 Interval/FiniteSet/Union/EmptySet/UniversalSet/Complement 表示；ODE 子模块以右端形式 dsolve(rhs, x, y[, C]) 支持独立于 y 的积分、齐次线性 p(x)*y 与常系数线性仿射 a*y+b。累计 4605 条黄金对照与 664 条 API 断言通过（本轮新增 systems 9、inequalities 18、ode 16 条黄金与 59 条 API 断言）。边界：solveset/linsolve/nonlinsolve/polysys/diophantine/rsolve/pde/simplex 与上游 solve flags 未移植，Q 上不可约三次及以上或符号系数二次方程抛 SolverNotImplementedError；核心 sets 无 Infinity 且 Interval 端点限于有限有理数，单个无界半直线解集或无理端点不等式抛边界，解为两射线时用 Complement(UniversalSet, 有界补集) 等价表示；ODE 因核心无 Function/Derivative/Eq 节点仅接受 RHS 形式，未移植 dsolve 高阶/非线性/变系数非齐次/分类/checkodesol 等。</td></tr>
-<tr id="if-series" class="prow-todo"><td class="seq" data-label="序号">29</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>series</code><br><span class="iname">级数</span></td><td class="path" data-label="上游对照"><code>sympy/series/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/series/</code></td><td class="deps" data-label="依赖">functions.elementary<br>core.evalf</td><td class="summary" data-label="说明">series、Order 项与级数运算。</td></tr>
-<tr id="if-limits" class="prow-todo"><td class="seq" data-label="序号">30</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>limits</code><br><span class="iname">极限</span></td><td class="path" data-label="上游对照"><code>sympy/series/limits.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/series/limits.hpp</code></td><td class="deps" data-label="依赖">series</td><td class="summary" data-label="说明">limit 与左右极限。</td></tr>
-<tr id="if-integrals" class="prow-todo"><td class="seq" data-label="序号">31</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>integrals</code><br><span class="iname">积分</span></td><td class="path" data-label="上游对照"><code>sympy/integrals/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/integrals/</code></td><td class="deps" data-label="依赖">simplify<br>polys.polytools<br>series</td><td class="summary" data-label="说明">符号积分、有理函数积分与常用启发式。</td></tr>
-<tr id="if-codegen" class="prow-todo"><td class="seq" data-label="序号">32</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>codegen</code><br><span class="iname">代码打印</span></td><td class="path" data-label="上游对照"><code>sympy/printing/codeprinter.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/printing/codegen.hpp</code></td><td class="deps" data-label="依赖">printing.latex<br>printing.str</td><td class="summary" data-label="说明">C / Python 等目标语言的代码生成。</td></tr>
+<tr id="if-series" class="prow-done"><td class="seq" data-label="序号">29</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>series</code><br><span class="iname">级数</span></td><td class="path" data-label="上游对照"><code>sympy/series/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/series/</code></td><td class="deps" data-label="依赖">functions.elementary<br>core.evalf</td><td class="summary" data-label="说明">series、Order 项与级数运算。</td></tr>
+<tr id="if-limits" class="prow-done"><td class="seq" data-label="序号">30</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>limits</code><br><span class="iname">极限</span></td><td class="path" data-label="上游对照"><code>sympy/series/limits.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/series/limits.hpp</code></td><td class="deps" data-label="依赖">series</td><td class="summary" data-label="说明">limit 与左右极限。</td></tr>
+<tr id="if-integrals" class="prow-done"><td class="seq" data-label="序号">31</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>integrals</code><br><span class="iname">积分</span></td><td class="path" data-label="上游对照"><code>sympy/integrals/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/integrals/</code></td><td class="deps" data-label="依赖">simplify<br>polys.polytools<br>series</td><td class="summary" data-label="说明">符号积分、有理函数积分与常用启发式。</td></tr>
+<tr id="if-codegen" class="prow-done"><td class="seq" data-label="序号">32</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>codegen</code><br><span class="iname">代码打印</span></td><td class="path" data-label="上游对照"><code>sympy/printing/codeprinter.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/printing/codegen.hpp</code></td><td class="deps" data-label="依赖">printing.latex<br>printing.str</td><td class="summary" data-label="说明">C / Python 等目标语言的代码生成。</td></tr>
 </tbody></table></div>
 <p class="note">说明：本页不记录任何日期，也不使用 Project 排期；接口是否完成只以这里的状态和主仓库的提交为准。</p>
   </div>

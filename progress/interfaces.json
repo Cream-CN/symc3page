@@ -1177,7 +1177,7 @@
       "id": "series",
       "source": "sympy/series/",
       "target": "include/symcpp/series/",
-      "status": "todo",
+      "status": "done",
       "depends": [
         "functions.elementary",
         "core.evalf"
@@ -1218,7 +1218,7 @@
       "id": "limits",
       "source": "sympy/series/limits.py",
       "target": "include/symcpp/series/limits.hpp",
-      "status": "todo",
+      "status": "done",
       "depends": [
         "series"
       ],
@@ -1251,7 +1251,7 @@
       "id": "integrals",
       "source": "sympy/integrals/",
       "target": "include/symcpp/integrals/",
-      "status": "todo",
+      "status": "done",
       "depends": [
         "simplify",
         "polys.polytools",
@@ -1293,7 +1293,7 @@
       "id": "codegen",
       "source": "sympy/printing/codeprinter.py",
       "target": "include/symcpp/printing/codegen.hpp",
-      "status": "todo",
+      "status": "done",
       "depends": [
         "printing.latex",
         "printing.str"
