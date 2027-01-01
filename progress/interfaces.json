@@ -1093,7 +1093,7 @@
       "id": "matrices",
       "source": "sympy/matrices/",
       "target": "include/symcpp/matrices/",
-      "status": "todo",
+      "status": "active",
       "depends": [
         "core.add",
         "core.mul",
@@ -1104,8 +1104,8 @@
         "en": "Matrices"
       },
       "summary": {
-        "zh-CN": "矩阵基础运算、行列式、逆与特征值。",
-        "en": "Basic matrix algebra, determinants, inverses and eigenvalues."
+        "zh-CN": "矩阵接口正在推进 basic 子模块：已实现显式稠密矩阵 Matrix/MutableDenseMatrix（独立类，不改 core Basic），构造与形状/索引/负索引/赋值、row/col/extract/reshape/transpose/T、applyfunc、trace、multiply_elementwise、非负整数幂（递归 dotprodsimp 展开路径）、same_shape_and_entries/equals/is_zero_matrix、加减/矩阵乘/标量左右乘除/相等与不等，以及 sstr 多行右对齐、srepr MutableDenseMatrix(...)、latex 矩阵环境；异常 ShapeError/MatrixError 与上游文案对齐。累计 4185 条黄金对照与 419 条 API 断言通过（本轮新增 matrices basic 101 条黄金与 69 条 API 断言）。边界：核心暂无 NaN，0/0->nan 不支持；负指数依赖逆、非整数/符号指数依赖特征值/Jordan，留待 det 与 eigen 子模块；暂不含 ImmutableDenseMatrix、MatrixExpr/MatrixSymbol、切片语法与解析器 Matrix 构造。",
+        "en": "The matrices interface is advancing through its basic submodule: the explicit dense Matrix/MutableDenseMatrix class is implemented as a standalone class without changing core Basic, covering construction, shape/indexing/negative indexing/assignment, row/col/extract/reshape/transpose/T, applyfunc, trace, multiply_elementwise, non-negative integer powers (recursive dotprodsimp expansion path), same_shape_and_entries/equals/is_zero_matrix, addition/subtraction/matrix multiplication/scalar left-right multiplication and division, equality and inequality, plus multi-line right-aligned sstr, srepr MutableDenseMatrix(...) and latex matrix environments; ShapeError/MatrixError match upstream wording. 4185 golden comparisons and 419 API assertions pass in total (this round adds 101 golden and 69 API checks for matrices basic). Boundaries: the core has no NaN yet, so 0/0->nan is unsupported; negative powers need inverses and non-integer/symbolic powers need eigenvalues/Jordan, deferred to the det and eigen submodules; ImmutableDenseMatrix, MatrixExpr/MatrixSymbol, slicing syntax and parser Matrix construction are not yet included."
       },
       "submodules": [
         {

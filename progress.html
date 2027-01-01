@@ -34,11 +34,11 @@
 <p class="note">状态分三档：已完成＝代码已提交且对照测试通过；进行中＝正在实现或正在对拍；待开始＝尚未动工。本页不写日期，进度只看接口状态；子模块节点继承所属接口的状态。</p>
 <table class="progress-stats"><tr>
 <th>已完成</th><td class="p-done">26</td>
-<th>进行中</th><td class="p-active">0</td>
-<th>待开始</th><td class="p-todo">6</td>
+<th>进行中</th><td class="p-active">1</td>
+<th>待开始</th><td class="p-todo">5</td>
 <th>接口总数</th><td>32</td>
 </tr></table>
-<p class="progress-count">共 32 个接口（96 个子模块）：已完成 26 个，进行中 0 个，待开始 6 个。</p>
+<p class="progress-count">共 32 个接口（96 个子模块）：已完成 26 个，进行中 1 个，待开始 5 个。</p>
 <h3>子模块级依赖图（自上而下）</h3>
 <p class="note">外层方框是接口，里面的小方框是接口下的子模块；箭头从被依赖的子模块指向依赖它的子模块。方框颜色表示状态（深绿已完成、浅绿进行中、灰白待开始），子模块继承所属接口的状态。点击任一方框可跳到下面的接口行。手机窄屏下，依赖图和接口表可以左右滑动查看。</p>
 <div class="dag">
@@ -123,7 +123,7 @@
 <g class="cluster cluster-done">
 <rect x="282.0" y="1435.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
-<g class="cluster cluster-todo">
+<g class="cluster cluster-active">
 <rect x="615.0" y="1103.0" width="174" height="87" rx="4" ry="4" fill="#f7f8f4" stroke="#c3cdb8" stroke-width="1"/>
 </g>
 <g class="cluster cluster-todo">
@@ -1020,30 +1020,31 @@ GCD/LCM</title>
 </g>
 <g class="cluster-head">
 <text x="623.0" y="1118.5" fill="#2c411d" font-weight="bold">matrices</text>
-<circle cx="779.0" cy="1114.5" r="3.4" fill="#fbfbf8" stroke="#2c411d" stroke-width="0.8"/>
+<circle cx="779.0" cy="1114.5" r="3.4" fill="#81B953" stroke="#2c411d" stroke-width="0.8"/>
 </g>
-<g class="node node-todo">
-<title>matrices/basic — 待开始
+<g class="node node-active">
+<title>matrices/basic — 进行中
 矩阵基础运算</title>
-<rect x="623.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="623.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
 <a href="#if-matrices">
-<text x="660.0" y="1148.0" text-anchor="middle" fill="#444444">basic</text>
+<text x="660.0" y="1148.0" text-anchor="middle" fill="#ffffff">basic</text>
 </a>
+<circle cx="630.0" cy="1144.0" r="2.8" fill="#ffffff" stroke="#3B5526" stroke-width="1"/>
 </g>
-<g class="node node-todo">
-<title>matrices/det — 待开始
+<g class="node node-active">
+<title>matrices/det — 进行中
 行列式与逆</title>
-<rect x="707.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="707.0" y="1133.0" width="74" height="22" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
 <a href="#if-matrices">
-<text x="744.0" y="1148.0" text-anchor="middle" fill="#444444">det</text>
+<text x="744.0" y="1148.0" text-anchor="middle" fill="#ffffff">det</text>
 </a>
 </g>
-<g class="node node-todo">
-<title>matrices/eigen — 待开始
+<g class="node node-active">
+<title>matrices/eigen — 进行中
 特征值</title>
-<rect x="623.0" y="1160.0" width="74" height="22" rx="3" ry="3" fill="#fbfbf8" stroke="#9aa78f" stroke-width="1"/>
+<rect x="623.0" y="1160.0" width="74" height="22" rx="3" ry="3" fill="#81B953" stroke="#3B5526" stroke-width="1"/>
 <a href="#if-matrices">
-<text x="660.0" y="1175.0" text-anchor="middle" fill="#444444">eigen</text>
+<text x="660.0" y="1175.0" text-anchor="middle" fill="#ffffff">eigen</text>
 </a>
 </g>
 <g class="cluster-head">
@@ -1207,7 +1208,7 @@ Python 代码打印</title>
 <tr id="if-utilities" class="prow-done"><td class="seq" data-label="序号">24</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>utilities</code><br><span class="iname">辅助工具</span></td><td class="path" data-label="上游对照"><code>sympy/utilities/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/utilities/</code></td><td class="deps" data-label="依赖">core.basic</td><td class="summary" data-label="说明">utilities 边界补齐：自研 PyValue 异构嵌套容器（list/tuple/set 与标量、写时复制、Python 风格 repr）已接入 flatten/unflatten/reshape/is_palindromic，iterables 序列/图/整数分区与多重集组合、reshape、capture、numbered_symbols、timethis 已完成；递归缓存与 timed/时间标度保持等价。</td></tr>
 <tr id="if-sets" class="prow-done"><td class="seq" data-label="序号">25</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>sets</code><br><span class="iname">集合与区间</span></td><td class="path" data-label="上游对照"><code>sympy/sets/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/sets/</code></td><td class="deps" data-label="依赖">core.basic<br>logic.boolalg</td><td class="summary" data-label="说明">首切片完成：FiniteSet、有限实数端点 Interval、Union/Intersection/Complement、SymmetricDifference 与 EmptySet/UniversalSet 单例，含三值成员/子集/互斥/为空/有限集查询、str/srepr/latex 打印与解析器构造；116 条 golden、88 条关系、110 条 API 及 230+193 随机差分通过。无 Infinity/Reals/Range/ImageSet/ProductSet/Relational，符号判定返回三值未知。</td></tr>
 <tr id="if-simplify" class="prow-done"><td class="seq" data-label="序号">26</td><td data-label="状态"><span class="badge badge-done">已完成</span></td><td class="ident" data-label="接口"><code>simplify</code><br><span class="iname">化简</span></td><td class="path" data-label="上游对照"><code>sympy/simplify/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/simplify/</code></td><td class="deps" data-label="依赖">expand<br>functions.elementary<br>core.assumptions</td><td class="summary" data-label="说明">当前核心可表示范围完成：幂化简 powsimp / powdenest、logcombine / inversecombine、signsimp、fraction / numer / denom、collect_sqrt / split_surds / rad_rationalize、fraction_expand / numer_expand / denom_expand、collect / rcollect、clear_coefficients、collect_const、gcd_terms、factor_terms、radsimp 主函数，以及 count_ops 与 simplify 主流程（含 ratio / rational / inverse / doit / measure 选项、Float 有理化与恢复、单变量多项式约分与 together、组合函数比值约简）已完成，累计 4084 条黄金对照与 350 条 API 断言通过（本轮新增 simplify/radsimp 247 条黄金与 39 条 API）。边界：trigsimp、ratsimp、sqrtdenest、posify、nsimplify 通用 PSLQ、nc_simplify、collect_abs、完整 combsimp/gammasimp、kroneckersimp、besselsimp、dotprodsimp、sum/product_simplify 等依赖尚未移植的核心节点、带假设 Symbol 或 gamma，留待相应接口补齐。</td></tr>
-<tr id="if-matrices" class="prow-todo"><td class="seq" data-label="序号">27</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>matrices</code><br><span class="iname">矩阵</span></td><td class="path" data-label="上游对照"><code>sympy/matrices/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/matrices/</code></td><td class="deps" data-label="依赖">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">矩阵基础运算、行列式、逆与特征值。</td></tr>
+<tr id="if-matrices" class="prow-active"><td class="seq" data-label="序号">27</td><td data-label="状态"><span class="badge badge-active">进行中</span></td><td class="ident" data-label="接口"><code>matrices</code><br><span class="iname">矩阵</span></td><td class="path" data-label="上游对照"><code>sympy/matrices/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/matrices/</code></td><td class="deps" data-label="依赖">core.add<br>core.mul<br>core.power</td><td class="summary" data-label="说明">矩阵接口正在推进 basic 子模块：已实现显式稠密矩阵 Matrix/MutableDenseMatrix（独立类，不改 core Basic），构造与形状/索引/负索引/赋值、row/col/extract/reshape/transpose/T、applyfunc、trace、multiply_elementwise、非负整数幂（递归 dotprodsimp 展开路径）、same_shape_and_entries/equals/is_zero_matrix、加减/矩阵乘/标量左右乘除/相等与不等，以及 sstr 多行右对齐、srepr MutableDenseMatrix(...)、latex 矩阵环境；异常 ShapeError/MatrixError 与上游文案对齐。累计 4185 条黄金对照与 419 条 API 断言通过（本轮新增 matrices basic 101 条黄金与 69 条 API 断言）。边界：核心暂无 NaN，0/0-&gt;nan 不支持；负指数依赖逆、非整数/符号指数依赖特征值/Jordan，留待 det 与 eigen 子模块；暂不含 ImmutableDenseMatrix、MatrixExpr/MatrixSymbol、切片语法与解析器 Matrix 构造。</td></tr>
 <tr id="if-solvers" class="prow-todo"><td class="seq" data-label="序号">28</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>solvers</code><br><span class="iname">求解器</span></td><td class="path" data-label="上游对照"><code>sympy/solvers/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/solvers/</code></td><td class="deps" data-label="依赖">polys.polytools<br>sets<br>simplify</td><td class="summary" data-label="说明">方程、不等式与基础 ODE 求解。</td></tr>
 <tr id="if-series" class="prow-todo"><td class="seq" data-label="序号">29</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>series</code><br><span class="iname">级数</span></td><td class="path" data-label="上游对照"><code>sympy/series/</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/series/</code></td><td class="deps" data-label="依赖">functions.elementary<br>core.evalf</td><td class="summary" data-label="说明">series、Order 项与级数运算。</td></tr>
 <tr id="if-limits" class="prow-todo"><td class="seq" data-label="序号">30</td><td data-label="状态"><span class="badge badge-todo">待开始</span></td><td class="ident" data-label="接口"><code>limits</code><br><span class="iname">极限</span></td><td class="path" data-label="上游对照"><code>sympy/series/limits.py</code></td><td class="path" data-label="C++ 实现"><code>include/symcpp/series/limits.hpp</code></td><td class="deps" data-label="依赖">series</td><td class="summary" data-label="说明">limit 与左右极限。</td></tr>
