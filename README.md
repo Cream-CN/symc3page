@@ -6,14 +6,14 @@
 
 ## 目录结构
 
-- `index.html`、`features.html`、`download.html`、`docs.html`、`roadmap.html`、`progress.html`、`development.html`：中文页面（仓库根目录，构建产物）
+- `index.html`、`features.html`、`download.html`、`docs.html`、`roadmap.html`、`progress.html`、`development.html`、`function-dag.html`：中文页面（仓库根目录，构建产物）
 - `en/`：英文页面（构建产物）
 - `404.html`：双语 404 页（构建产物）
 - `content/zh-CN/`、`content/en/`：各页正文片段（要改页面文字就改这里）
 - `i18n/zh-CN.json`、`i18n/en.json`：导航、标题、侧栏、页脚等公共文字，以及接口进度页的说明文字
 - `progress/interfaces.json`：接口进度数据源：每个接口的上游对照路径、C++ 实现路径、状态（`todo` / `active` / `done`）和依赖列表；`progress.html` 的依赖图与接口列表由它生成，列表按依赖 DAG 自动拓扑排序（从上到下）
 - `progress/function_dag.json`：函数粒度 DAG 数据源，由 `tools/gen_function_dag.py` 静态扫描 `../symcpp` 的 `include/` 与 `src/` 中的函数/方法定义生成；节点带所在接口、状态、文件位置和分层，边为函数调用依赖（被调用函数 → 调用者），互相递归的强连通组内边被省略以保证无环
-- `function-dag.js`、`function-dag-data.js`：函数粒度 DAG 的渲染器（手写静态脚本）与构建产物（由 `tools/build.py` 从 `progress/function_dag.json` 写入）；`progress.html` 原 DAG 下方的“加载函数粒度DAG”按钮按需加载这两个脚本，不点击不加载
+- `function-dag.js`、`function-dag-data.js`：函数粒度 DAG 的渲染器（手写静态脚本）与构建产物（由 `tools/build.py` 从 `progress/function_dag.json` 写入）；`progress.html` 原 DAG 下方的“加载函数粒度DAG”按钮在新标签页打开 `function-dag.html`（英文页为 `en/function-dag.html`），由独立页面加载这两个脚本并渲染
 - `tools/build.py`：静态站点生成脚本（只用 Python 3 标准库）
 - `tools/gen_function_dag.py`：生成 `progress/function_dag.json` 的函数依赖扫描脚本（`python3 tools/gen_function_dag.py --symcpp ../symcpp`）
 - `site.css`：沿用原 SymPy 配色（深绿 `#3B5526`、浅绿 `#81B953`、灰底白卡片）的纯 CSS 样式

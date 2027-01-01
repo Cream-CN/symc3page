@@ -1,8 +1,8 @@
 /* SymC++ function-level dependency DAG renderer.
- * Loaded on demand by the "Load function-level DAG" button on progress.html;
- * expects window.SYMCPP_FUNCTION_DAG (written by tools/build.py from
- * progress/function_dag.json) and renders an inline SVG into #function-dag.
- * Plain ES5, no external libraries. */
+ * Used by the standalone function-dag.html page (opened in a new tab from
+ * progress.html).  Reads window.SYMCPP_FUNCTION_DAG (written by
+ * tools/build.py from progress/function_dag.json) and renders an SVG into
+ * the given container.  Plain ES5, no external libraries. */
 (function () {
   "use strict";
 
@@ -90,15 +90,19 @@
       todo: ["#fbfbf8", "#9aa78f", "#444444"]
     };
 
-    var out = [];
+    var progressHref = container.getAttribute("data-progress-href") || "";
     var title = container.getAttribute("data-title") || "SymC++ function-level dependency DAG";
+    var out = [];
     out.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + svgW + '" height="' + svgH +
       '" viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(title) + '">');
     out.push('<title>' + esc(title) + '</title>');
-    out.push('<defs><marker id="fn-dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">' +
-      '<path d="M0,0 L8,4 L0,8 z" fill="#7a8a6a"/></marker></defs>');
+    out.push('<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#fbfcf9"/>');
 
     // Edges first (background layer): dependency (top) -> caller (bottom).
+    // All edges are emitted as two combined paths so the browser does not
+    // have to create nearly 7000 separate SVG nodes.
+    var edgeD = [];
+    var arrowD = [];
     for (i = 0; i < edges.length; ++i) {
       var a = edges[i][0];
       var b = edges[i][1];
@@ -109,17 +113,28 @@
       var y1 = pa[1] + H;
       var x2 = pb[0] + W / 2;
       var y2 = pb[1] - 2;
+      if (y2 <= y1) continue;
       var cy = Math.max(10, (y2 - y1) * 0.5);
-      out.push('<path class="edge" d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) +
-        ' C' + x1.toFixed(1) + ',' + (y1 + cy).toFixed(1) + ' ' +
-        x2.toFixed(1) + ',' + (y2 - cy).toFixed(1) + ' ' +
-        x2.toFixed(1) + ',' + y2.toFixed(1) + '" marker-end="url(#fn-dag-arrow)"/>');
+      edgeD.push("M" + x1.toFixed(1) + "," + y1.toFixed(1) +
+        " C" + x1.toFixed(1) + "," + (y1 + cy).toFixed(1) + " " +
+        x2.toFixed(1) + "," + (y2 - cy).toFixed(1) + " " +
+        x2.toFixed(1) + "," + y2.toFixed(1));
+      arrowD.push("M" + x2.toFixed(1) + "," + (y2 + 0.5).toFixed(1) +
+        " L" + (x2 - 2.4).toFixed(1) + "," + (y2 - 4.2).toFixed(1) +
+        " L" + (x2 + 2.4).toFixed(1) + "," + (y2 - 4.2).toFixed(1) + " Z");
+    }
+    if (edgeD.length) {
+      out.push('<path class="edge" fill="none" stroke="#7a8a6a" stroke-width="0.65" stroke-opacity="0.28" d="' +
+        edgeD.join(" ") + '"/>');
+      out.push('<path class="edge-arrow" fill="#7a8a6a" fill-opacity="0.42" stroke="none" d="' +
+        arrowD.join(" ") + '"/>');
     }
 
     // Nodes.
     for (i = 0; i < nodes.length; ++i) {
       var n = nodes[i];
       var pos = positions[i];
+      if (!pos) continue;
       var st = n.status;
       if (!statusFill[st]) st = "done";
       var colors = statusFill[st];
@@ -133,7 +148,8 @@
       out.push('<g class="node node-' + st + '">');
       out.push('<title>' + esc(tip) + '</title>');
       if (n.iface) {
-        out.push('<a href="#' + esc(anchorFor(n.iface)) + '">');
+        var href = progressHref ? progressHref + "#" + anchorFor(n.iface) : "#" + anchorFor(n.iface);
+        out.push('<a href="' + esc(href) + '">');
       }
       out.push('<rect x="' + pos[0].toFixed(1) + '" y="' + pos[1].toFixed(1) +
         '" width="' + W + '" height="' + H + '" rx="2" ry="2" fill="' + colors[0] +

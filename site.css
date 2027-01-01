@@ -543,6 +543,7 @@ td.p-todo { color: #777777; }
 }
 
 .dag-button {
+  display: inline-block;
   font: inherit;
   font-size: 12px;
   line-height: 1.4;
@@ -551,6 +552,7 @@ td.p-todo { color: #777777; }
   background: #f6f9f2;
   border: 1px solid #3b5526;
   border-radius: 0;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -598,8 +600,33 @@ td.p-todo { color: #777777; }
 }
 
 .dag-fn .edge {
+  fill: none;
+  stroke: #7a8a6a;
   stroke-opacity: 0.28;
   stroke-width: 0.65;
+}
+
+.dag-fn .edge-arrow {
+  stroke: none;
+}
+
+.dag.dag-fn.dag-page {
+  height: calc(100vh - 290px);
+  min-height: 320px;
+  max-height: none;
+}
+
+.fn-dag-back {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+}
+
+.dag-error {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid #9aa78f;
+  background: #fbfbf8;
+  color: #444444;
 }
 
 .dag-fn .node text {
@@ -615,9 +642,15 @@ td.p-todo { color: #777777; }
     display: block;
     width: 100%;
     padding: 7px 10px;
+    box-sizing: border-box;
+    text-align: center;
   }
   .dag.dag-fn {
     max-height: 70vh;
+  }
+  .dag.dag-fn.dag-page {
+    height: 70vh;
+    min-height: 260px;
   }
 }
 

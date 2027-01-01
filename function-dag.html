@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>函数级依赖 DAG - SymC++</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css" type="text/css">
+</head>
+<body>
+<div id="container">
+  <div id="masthead">
+    <h1><a href="index.html">SymC++</a></h1>
+    <span class="tagline">SymPy in C++14</span>
+    <div id="langbar">语言：<strong>中文</strong> | <a href="en/function-dag.html">English</a></div>
+    <p class="desc">一个对照 SymPy 源码逐模块改写的 C++ 符号计算库（非官方分叉）</p>
+  </div>
+  <div id="mainnav">
+    <ul>
+    <li><a href="index.html">主页</a></li>
+    <li><a href="features.html">功能与模块</a></li>
+    <li><a href="download.html">下载</a></li>
+    <li><a href="docs.html">文档</a></li>
+    <li><a href="roadmap.html">开发路线</a></li>
+    <li><a href="progress.html">接口进度</a></li>
+    <li><a href="development.html">开发与贡献</a></li>
+    </ul>
+  </div>
+  <div id="main">
+  <div id="content" class="wide">
+<p class="fn-dag-back"><a href="progress.html">&larr; 返回接口进度</a></p>
+<h2>函数级依赖 DAG（自上而下）</h2>
+<p class="note">本页显示精确到函数/方法的依赖图，由接口进度页的“加载函数粒度DAG”按钮在新标签页打开。节点是 <code>include/</code> 与 <code>src/</code> 中实际定义的函数与方法（2215 个，来自 109 个源文件），依赖边 6899 条；箭头从被调用的函数指向调用它的函数，与接口进度页的 DAG 一样是“被依赖者在上、依赖者在下”。为保证图形是无环 DAG，互相递归的函数组（21 组）内部调用边已省略（共 327 条），每个函数仍单独显示为节点。数据由 <code>tools/gen_function_dag.py</code> 静态扫描 C++ 源码生成；重载与同名函数按所属类、文件和模块解析，无法确定的调用不计入。图在下方带边框区域内显示，可横向和纵向滚动；悬停查看完整函数名、签名与文件位置，点击有归属接口的节点可跳到接口进度页对应行。</p>
+<p class="fn-dag-legend">方框颜色沿用所属接口的状态：<span class="hp-legend-item"><i class="hp-dot hp-done"></i>已完成</span> <span class="hp-legend-item"><i class="hp-dot hp-active"></i>进行中</span> <span class="hp-legend-item"><i class="hp-dot hp-todo"></i>待开始</span></p>
+<div class="dag dag-fn dag-page" id="function-dag" role="region" aria-label="SymC++ 函数级依赖图" data-title="SymC++ 函数级依赖图" data-progress-href="progress.html" data-status-done="已完成" data-status-active="进行中" data-status-todo="待开始">正在加载函数粒度DAG…</div>
+<div id="function-dag-error" class="dag-error" hidden>函数粒度DAG加载失败，请刷新页面重试。</div>
+<noscript><p class="dag-error">函数粒度DAG加载失败，请刷新页面重试。</p></noscript>
+<script src="function-dag-data.js"></script>
+<script src="function-dag.js"></script>
+<script>
+(function () {
+  var box = document.getElementById("function-dag");
+  var err = document.getElementById("function-dag-error");
+  try {
+    if (!box) throw new Error("missing function DAG container");
+    if (!window.symcppRenderFunctionDag) throw new Error("renderer missing");
+    window.symcppRenderFunctionDag(box);
+    if (box.getAttribute("data-rendered") !== "1") throw new Error("renderer failed");
+  } catch (e) {
+    if (box) box.textContent = "";
+    if (err) err.hidden = false;
+  }
+})();
+</script>
+  </div>
+  </div>
+  <div id="footer">
+    <p>Copyright &copy; SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。</p>
+    <p>SymPy 是 SymPy Development Team 的项目，SymC++ 与其无官方隶属关系。本站源码托管在 <a href="https://github.com/Cream-CN/symc3page">GitHub</a>，可直接提交补丁。</p>
+    <p class="credit">By Cream-CN，感谢SymPy的各位开发者的贡献</p>
+  </div>
+</div>
+</body>
+</html>

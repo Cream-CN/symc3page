@@ -413,7 +413,7 @@ def build_progress_svg(items, tr, code, title):
     out.append('</svg>')
     return "\n".join(out)
 
-def build_progress_body(items, tr, root, code, fn_dag):
+def build_progress_body(items, tr, root, code):
     txt = tr["progress"]
     counts = {s: 0 for s in STATUS_ORDER}
     for it in items:
@@ -445,94 +445,13 @@ def build_progress_body(items, tr, root, code, fn_dag):
     parts.append(build_progress_svg(items, tr, code, txt["graph_title"]))
     parts.append("</div>")
 
-    # 函数粒度 DAG：按钮按需加载 progress/function_dag.json 生成的 JS 数据。
-    fn_stats = fn_dag.get("stats", {})
-    fn_total = len(fn_dag.get("nodes", []))
-    fn_edges = len(fn_dag.get("edges", []))
+    # 函数粒度 DAG：在新标签页打开独立的 function-dag.html。
     parts.append('<div class="dag-fn-load">')
     parts.append(
-        '<button type="button" id="load-function-dag" class="dag-button" '
-        'data-root="%s" data-loading="%s" data-loaded="%s" data-error="%s">%s</button>' % (
-            escape(root, quote=True),
-            escape(txt["fn_graph_loading"], quote=True),
-            escape(txt["fn_graph_loaded"], quote=True),
-            escape(txt["fn_graph_error"], quote=True),
-            escape(txt["fn_graph_button"])))
+        '<a id="load-function-dag" class="dag-button" href="%sfunction-dag.html" '
+        'target="_blank" rel="noopener">%s</a>' % (
+            escape(root, quote=True), escape(txt["fn_graph_button"])))
     parts.append('</div>')
-    parts.append('<section id="function-dag-section" class="fn-dag-section" hidden>')
-    parts.append('<h3>%s</h3>' % escape(txt["fn_graph_h3"]))
-    parts.append('<p class="note">%s</p>' % txt["fn_graph_note"].format(
-        total=fn_total, edges=fn_edges, files=fn_stats.get("files", 0),
-        groups=fn_stats.get("nontrivial_sccs", 0),
-        omitted=fn_stats.get("omitted_cycle_edges", 0)))
-    parts.append('<p class="fn-dag-legend">%s</p>' % txt["fn_graph_legend"])
-    parts.append(
-        '<div class="dag dag-fn" id="function-dag" role="region" aria-label="%s" '
-        'data-title="%s" data-status-done="%s" data-status-active="%s" '
-        'data-status-todo="%s"></div>' % (
-            escape(txt["fn_graph_title"], quote=True),
-            escape(txt["fn_graph_title"], quote=True),
-            escape(txt["status"]["done"], quote=True),
-            escape(txt["status"]["active"], quote=True),
-            escape(txt["status"]["todo"], quote=True)))
-    parts.append('</section>')
-    parts.append("""<script>
-(function () {
-  var btn = document.getElementById("load-function-dag");
-  if (!btn || !document.createElement) return;
-  var root = btn.getAttribute("data-root") || "";
-  var busy = false;
-  function loadScript(src, ok, fail) {
-    var script = document.createElement("script");
-    script.src = src;
-    script.onload = ok;
-    script.onerror = fail;
-    document.head.appendChild(script);
-  }
-  function showError() {
-    var box = document.getElementById("function-dag");
-    busy = false;
-    btn.disabled = false;
-    btn.textContent = btn.getAttribute("data-label") || btn.textContent;
-    if (box) box.textContent = btn.getAttribute("data-error") || "Error";
-  }
-  btn.setAttribute("data-label", btn.textContent);
-  btn.addEventListener("click", function () {
-    if (busy) return;
-    busy = true;
-    btn.disabled = true;
-    btn.textContent = btn.getAttribute("data-loading") || btn.textContent;
-    var section = document.getElementById("function-dag-section");
-    var box = document.getElementById("function-dag");
-    if (section) section.hidden = false;
-    if (box) box.textContent = btn.getAttribute("data-loading") || "";
-    function render() {
-      window.setTimeout(function () {
-        try {
-          if (!window.symcppRenderFunctionDag) throw new Error("renderer missing");
-          window.symcppRenderFunctionDag(box);
-          btn.textContent = btn.getAttribute("data-loaded") || btn.textContent;
-          busy = false;
-        } catch (err) {
-          showError();
-        }
-      }, 0);
-    }
-    if (window.symcppRenderFunctionDag && window.SYMCPP_FUNCTION_DAG) {
-      render();
-      return;
-    }
-    if (window.symcppRenderFunctionDag) {
-      loadScript(root + "function-dag-data.js", render, showError);
-      return;
-    }
-    loadScript(root + "function-dag.js", function () {
-      if (window.SYMCPP_FUNCTION_DAG) render();
-      else loadScript(root + "function-dag-data.js", render, showError);
-    }, showError);
-  });
-})();
-</script>""")
 
     # 接口列表
     parts.append("<h3>%s</h3>" % escape(txt["list_h3"]))
@@ -574,6 +493,55 @@ def build_progress_body(items, tr, root, code, fn_dag):
 # ---------------------------------------------------------------------------
 # 主页进度概览
 # ---------------------------------------------------------------------------
+
+def build_function_dag_body(fn_dag, tr, root, code):
+    """Build the standalone function-level DAG page (opened in a new tab)."""
+    txt = tr["progress"]
+    fn_stats = fn_dag.get("stats", {})
+    fn_total = len(fn_dag.get("nodes", []))
+    fn_edges = len(fn_dag.get("edges", []))
+    parts = []
+    parts.append('<p class="fn-dag-back"><a href="%sprogress.html">&larr; %s</a></p>' % (
+        escape(root, quote=True), escape(txt["fn_graph_back"])))
+    parts.append('<h2>%s</h2>' % escape(txt["fn_graph_h3"]))
+    parts.append('<p class="note">%s</p>' % txt["fn_graph_note"].format(
+        total=fn_total, edges=fn_edges, files=fn_stats.get("files", 0),
+        groups=fn_stats.get("nontrivial_sccs", 0),
+        omitted=fn_stats.get("omitted_cycle_edges", 0)))
+    parts.append('<p class="fn-dag-legend">%s</p>' % txt["fn_graph_legend"])
+    parts.append(
+        '<div class="dag dag-fn dag-page" id="function-dag" role="region" aria-label="%s" '
+        'data-title="%s" data-progress-href="%sprogress.html" '
+        'data-status-done="%s" data-status-active="%s" '
+        'data-status-todo="%s">%s</div>' % (
+            escape(txt["fn_graph_title"], quote=True),
+            escape(txt["fn_graph_title"], quote=True),
+            escape(root, quote=True),
+            escape(txt["status"]["done"], quote=True),
+            escape(txt["status"]["active"], quote=True),
+            escape(txt["status"]["todo"], quote=True),
+            escape(txt["fn_graph_loading"])))
+    parts.append('<div id="function-dag-error" class="dag-error" hidden>%s</div>' % escape(txt["fn_graph_error"]))
+    parts.append('<noscript><p class="dag-error">%s</p></noscript>' % escape(txt["fn_graph_error"]))
+    parts.append('<script src="%sfunction-dag-data.js"></script>' % escape(root))
+    parts.append('<script src="%sfunction-dag.js"></script>' % escape(root))
+    parts.append("""<script>
+(function () {
+  var box = document.getElementById("function-dag");
+  var err = document.getElementById("function-dag-error");
+  try {
+    if (!box) throw new Error("missing function DAG container");
+    if (!window.symcppRenderFunctionDag) throw new Error("renderer missing");
+    window.symcppRenderFunctionDag(box);
+    if (box.getAttribute("data-rendered") !== "1") throw new Error("renderer failed");
+  } catch (e) {
+    if (box) box.textContent = "";
+    if (err) err.hidden = false;
+  }
+})();
+</script>""")
+    return "\n".join(parts)
+
 
 def build_home_progress(items, tr, code):
     home = tr["home"]
@@ -803,7 +771,7 @@ def main():
             os.makedirs(outdir)
         for page in PAGES:
             if page == "progress":
-                body = build_progress_body(interfaces, tr, lang["root"], code, fn_dag)
+                body = build_progress_body(interfaces, tr, lang["root"], code)
                 if code == "en":
                     for it in interfaces:
                         for field in ("name", "summary"):
@@ -826,6 +794,11 @@ def main():
                 html = page_html(lang, tr, page, body)
             write_file(os.path.join(outdir, page + ".html"), html)
             print("wrote", os.path.relpath(os.path.join(outdir, page + ".html"), ROOT))
+        dag_body = build_function_dag_body(fn_dag, tr, lang["root"], code)
+        dag_html = page_html(lang, tr, "function-dag", dag_body, wide=True)
+        dag_path = os.path.join(outdir, "function-dag.html")
+        write_file(dag_path, dag_html)
+        print("wrote", os.path.relpath(dag_path, ROOT))
 
     # 404：GitHub Pages 只使用根目录 404.html，这里做成中英双语
     for code in ("zh-CN", "en"):
