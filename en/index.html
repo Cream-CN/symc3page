@@ -61,17 +61,17 @@ int main() {
     <h2 id="home-progress-title">Interface progress</h2>
     <a class="hp-all-link" href="progress.html">Full DAG and interface list</a>
   </div>
-  <div class="hp-bar" role="img" aria-label="32 interfaces in total (96 submodules): 25 done, 1 in progress, 6 not started.">
-    <span class="hp-seg hp-done" style="width:78.12%"></span><span class="hp-seg hp-active" style="width:3.12%"></span><span class="hp-seg hp-todo" style="width:18.75%"></span>
+  <div class="hp-bar" role="img" aria-label="32 interfaces in total (96 submodules): 26 done, 0 in progress, 6 not started.">
+    <span class="hp-seg hp-done" style="width:81.25%"></span><span class="hp-seg hp-active" style="width:0.00%"></span><span class="hp-seg hp-todo" style="width:18.75%"></span>
   </div>
-  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>Done <b>25</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>In progress <b>1</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>Not started <b>6</b></span></div>
-  <p class="hp-count">32 interfaces in total (96 submodules): 25 done, 1 in progress, 6 not started.</p>
+  <div class="hp-legend"><span class="hp-legend-item"><i class="hp-dot hp-done"></i>Done <b>26</b></span><span class="hp-legend-item"><i class="hp-dot hp-active"></i>In progress <b>0</b></span><span class="hp-legend-item"><i class="hp-dot hp-todo"></i>Not started <b>6</b></span></div>
+  <p class="hp-count">32 interfaces in total (96 submodules): 26 done, 0 in progress, 6 not started.</p>
   <div class="hp-next">
-    <h3>In progress</h3>
-    <ol class="hp-next-list"><li><a href="progress.html#if-simplify"><code>simplify</code></a> <span class="hp-item-name">Simplification</span></li></ol>
+    <h3>Ready for the next batch</h3>
+    <ol class="hp-next-list"><li><a href="progress.html#if-matrices"><code>matrices</code></a> <span class="hp-item-name">Matrices</span></li><li><a href="progress.html#if-solvers"><code>solvers</code></a> <span class="hp-item-name">Solvers</span></li><li><a href="progress.html#if-series"><code>series</code></a> <span class="hp-item-name">Series</span></li><li><a href="progress.html#if-codegen"><code>codegen</code></a> <span class="hp-item-name">Code printers</span></li></ol>
   </div>
 </section>
-<p>Honestly: early days. 25 of the 32 interfaces are committed (from core basics, printing, assumptions, evalf, Boolean algebra, elementary and combinatorial functions through the utilities toolkit, with the first sets-and-intervals slice added most recently), and work is now under way on interface 26, simplify: its first power-simplification slice (powsimp / powdenest), logcombine / inversecombine, signsimp, fraction / numer / denom, the radical helpers collect_sqrt / split_surds / rad_rationalize and the fraction-expansion helpers fraction_expand / numer_expand / denom_expand, collect / rcollect, clear_coefficients, collect_const, core gcd_terms and factor_terms pass 1470 + 196 + 153 + 236 + 28 + 110 + 294 + 165 + 66 + 73 + 360 + 686 golden comparisons and 42 + 31 + 53 + 45 + 23 + 24 + 13 + 24 + 27 + 29 API assertions, while the simplify main loop, trigsimp and radsimp remain for later slices. There is no release yet and nothing to download. The order of work is on the <a href="roadmap.html">Roadmap</a> page, the status of every interface in dependency-DAG order is on the <a href="progress.html">Interface Progress</a> page, and the module list is under <a href="features.html">Features</a>.</p>
+<p>Honestly: early days. 26 of the 32 interfaces are committed (from core basics, printing, assumptions, evalf, Boolean algebra, elementary and combinatorial functions through the utilities toolkit, with the simplify interface finished most recently). Interface 26, simplify, is complete for the node kinds the core currently represents: powsimp / powdenest, logcombine / inversecombine, signsimp, fraction and fraction-expansion helpers, collect_sqrt / split_surds / rad_rationalize, collect / rcollect, clear_coefficients, collect_const, gcd_terms, factor_terms, the radsimp main routine, and count_ops plus the simplify main loop (with ratio / rational / inverse / doit / measure options, univariate polynomial cancellation and together, and combinatorial ratio reduction), with 4084 golden comparisons and 350 API assertions passing in total. Parts that depend on core nodes or assumption-carrying Symbols not ported yet, such as trigsimp, ratsimp, sqrtdenest, posify and the general nsimplify path, are listed as boundaries on the Interface Progress page. There is no release yet and nothing to download. The order of work is on the <a href="roadmap.html">Roadmap</a> page, the status of every interface in dependency-DAG order is on the <a href="progress.html">Interface Progress</a> page, and the module list is under <a href="features.html">Features</a>.</p>
   </div>
   <div id="sidebar">
 <div class="sidebar-card">
