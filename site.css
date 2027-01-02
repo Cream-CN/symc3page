@@ -1038,3 +1038,66 @@ td.p-todo { color: #777777; }
     margin-top: 12px;
   }
 }
+
+/* ---- homepage performance comparison ---- */
+
+.perf-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px 0;
+}
+
+.perf-stat {
+  flex: 1 1 150px;
+  background: #ffffff;
+  border: 1px solid #c5d4b8;
+  border-top: 3px solid #3B5526;
+  padding: 7px 9px;
+  text-align: center;
+}
+
+.perf-stat b {
+  display: block;
+  color: #3B5526;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.perf-stat span {
+  display: block;
+  color: #555555;
+  font-size: 11px;
+}
+
+.perf-table-wrap {
+  overflow-x: auto;
+  margin: 8px 0 10px 0;
+}
+
+table.perf-table {
+  margin: 0;
+  font-size: 11px;
+  min-width: 560px;
+}
+
+table.perf-table th,
+table.perf-table td {
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+
+table.perf-table td code {
+  font-size: 11px;
+}
+
+table.perf-table th.num,
+table.perf-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-note {
+  color: #555555;
+  font-size: 12px;
+}
