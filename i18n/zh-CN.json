@@ -40,7 +40,7 @@
     "links_title": "快速链接",
     "links_html": "<ul><li><a href=\"https://github.com/Cream-CN/symc3page\">本主页源码</a></li><li><a href=\"https://github.com/Cream-CN/symc3page/issues\">问题反馈（网页仓库）</a></li><li><a href=\"https://github.com/Cream-CN/symcpp\">SymC++ 主代码仓库</a></li><li><a href=\"https://github.com/sympy/sympy\">上游 SymPy 仓库</a></li><li><a href=\"https://docs.sympy.org/\">SymPy 官方文档（供对照）</a></li><li><a href=\"https://github.com/symengine/symengine\">SymEngine（另一个 C++ 符号库）</a></li></ul>",
     "news_title": "近况",
-    "news_html": "<p>新增「接口进度」页：按依赖 DAG 从上到下列出各接口及状态；每次更新代码时同步更新这一页，不再使用具体日期。</p><p>主代码仓库定为 Cream-CN/symcpp；站点补充英文页面。</p><p>主页换为 SymC++ 内容，移除原 SymPy 模板和多语言构建脚本。</p><p>定下 C++14 路线与逐模块移植顺序，先做对照测试工具。</p>"
+    "news_html": "<p>新增 SymPy 风格缓存框架与缓存名映射：热循环相对缓存前 C++ 几何平均加速 19.38×，全量 CTest 81/81 通过。</p><p>新增「接口进度」页：按依赖 DAG 从上到下列出各接口及状态；每次更新代码时同步更新这一页，不再使用具体日期。</p><p>主代码仓库定为 Cream-CN/symcpp；站点补充英文页面。</p><p>主页换为 SymC++ 内容，移除原 SymPy 模板和多语言构建脚本。</p><p>定下 C++14 路线与逐模块移植顺序，先做对照测试工具。</p>"
   },
   "footer": {
     "copy": "Copyright &copy; SymC++ contributors. 本站按 BSD 许可证发布，与上游 SymPy 的许可证一致。",
