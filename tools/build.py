@@ -448,9 +448,8 @@ def build_progress_body(items, tr, root, code):
     # 函数粒度 DAG：在新标签页打开独立的 function-dag.html。
     parts.append('<div class="dag-fn-load">')
     parts.append(
-        '<a id="load-function-dag" class="dag-button" href="%sfunction-dag.html" '
-        'target="_blank" rel="noopener">%s</a>' % (
-            escape(root, quote=True), escape(txt["fn_graph_button"])))
+        '<a id="load-function-dag" class="dag-button" href="function-dag.html" '
+        'target="_blank" rel="noopener">%s</a>' % escape(txt["fn_graph_button"]))
     parts.append('</div>')
 
     # 接口列表
@@ -538,7 +537,7 @@ def build_function_dag_html(lang, tr, fn_dag):
 <body>
 <header class="fdb-bar">
   <h1 class="fdb-title">%s</h1>
-  <span class="fdb-back"><a href="%sprogress.html">&larr; %s</a></span>
+  <span class="fdb-back"><a href="progress.html">&larr; %s</a></span>
   <span class="fdb-stats">%s</span>
   <span class="fdb-legend">%s</span>
   <span class="fdb-spacer"></span>
@@ -551,7 +550,7 @@ def build_function_dag_html(lang, tr, fn_dag):
   <span class="fdb-lang">%s</span>
 </header>
 <main class="fdb-wrap" id="fdb-wrap">
-  <div class="dag dag-fn" id="function-dag" role="region" aria-label="%s" data-title="%s" data-progress-href="%sprogress.html" data-status-done="%s" data-status-active="%s" data-status-todo="%s">%s</div>
+  <div class="dag dag-fn" id="function-dag" role="region" aria-label="%s" data-title="%s" data-progress-href="progress.html" data-status-done="%s" data-status-active="%s" data-status-todo="%s">%s</div>
   <div id="function-dag-error" class="fdb-error" hidden>%s</div>
   <noscript><p class="fdb-error">%s</p></noscript>
 </main>
@@ -618,7 +617,6 @@ def build_function_dag_html(lang, tr, fn_dag):
         escape(tr["titles"]["function-dag"]),
         escape(root, quote=True),
         escape(txt["fn_graph_title"]),
-        escape(root, quote=True),
         escape(txt["fn_graph_back"]),
         escape(stats_text),
         txt["fn_graph_legend"],
@@ -632,7 +630,6 @@ def build_function_dag_html(lang, tr, fn_dag):
         lang_html,
         escape(txt["fn_graph_title"], quote=True),
         escape(txt["fn_graph_title"], quote=True),
-        escape(root, quote=True),
         escape(txt["status"]["done"], quote=True),
         escape(txt["status"]["active"], quote=True),
         escape(txt["status"]["todo"], quote=True),
@@ -717,10 +714,13 @@ def build_home_progress(items, tr, code):
 # ---------------------------------------------------------------------------
 
 def nav_html(lang, tr, active):
+    # Navigation targets are sibling pages in the current language directory.
+    # Only shared assets (site.css, function-dag*.js/css) use lang["root"] to
+    # climb back to the repository root for non-default languages.
     items = []
     for p in NAV_ORDER:
         cls = ' class="active"' if p == active else ""
-        items.append('    <li%s><a href="%s%s.html">%s</a></li>' % (cls, lang["root"], p, escape(tr["nav"][p])))
+        items.append('    <li%s><a href="%s.html">%s</a></li>' % (cls, p, escape(tr["nav"][p])))
     return '<div id="mainnav">\n    <ul>\n%s\n    </ul>\n  </div>' % "\n".join(items)
 
 
@@ -777,7 +777,7 @@ def page_html(lang, tr, page, body, wide=False):
 <body>
 <div id="container">
   <div id="masthead">
-    <h1><a href="{root}index.html">SymC++</a></h1>
+    <h1><a href="index.html">SymC++</a></h1>
     <span class="tagline">SymPy in C++14</span>
     {langbar}
     <p class="desc">{desc}</p>
